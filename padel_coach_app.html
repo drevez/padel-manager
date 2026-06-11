@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padel Coach Manager</title>
+<style>
+:root {
+  --green-dark: #0F6E56;
+  --green-mid: #1D9E75;
+  --green-light: #E1F5EE;
+  --green-pale: #f0faf6;
+  --blue-light: #E6F1FB;
+  --blue-dark: #185FA5;
+  --coral-light: #FAECE7;
+  --coral-dark: #993C1D;
+  --amber-light: #FAEEDA;
+  --amber-dark: #854F0B;
+  --purple-light: #EEEDFE;
+  --purple-dark: #3C3489;
+  --gray-100: #f8f8f6;
+  --gray-200: #f1efe8;
+  --gray-300: #D3D1C7;
+  --gray-600: #888780;
+  --gray-900: #2C2C2A;
+  --white: #ffffff;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--gray-200); color: var(--gray-900); min-height: 100vh; }
+
+/* TOPBAR */
+.topbar { background: var(--white); border-bottom: 1px solid var(--gray-300); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+.logo span { color: var(--green-mid); }
+.sheets-status { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gray-600); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-300); }
+.dot.connected { background: var(--green-mid); }
+
+/* TABS */
+.tabs { background: var(--white); border-bottom: 1px solid var(--gray-300); padding: 0 24px; display: flex; gap: 2px; overflow-x: auto; }
+.tab { padding: 14px 18px; font-size: 13px; font-weight: 500; color: var(--gray-600); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all .15s; }
+.tab:hover { color: var(--gray-900); }
+.tab.active { color: var(--green-dark); border-bottom-color: var(--green-mid); }
+
+/* LAYOUT */
+.content { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* CARDS & GRIDS */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+@media(max-width:700px) { .grid2,.grid3,.grid4 { grid-template-columns: 1fr 1fr; } }
+@media(max-width:480px) { .grid4 { grid-template-columns: 1fr 1fr; } }
+
+.card { background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius); padding: 16px 18px; }
+.card-title { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+.stat { background: var(--white); border: 1px solid var(--gray-300); border-radius: var(--radius); padding: 14px 16px; }
+.stat .n { font-size: 26px; font-weight: 700; color: var(--gray-900); line-height: 1; }
+.stat .l { font-size: 12px; color: var(--gray-600); margin-top: 4px; }
+.stat .sub { font-size: 11px; color: var(--green-mid); margin-top: 3px; font-weight: 500; }
+
+/* BADGES */
+.badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+.b-green { background: var(--green-light); color: var(--green-dark); }
+.b-blue { background: var(--blue-light); color: var(--blue-dark); }
+.b-coral { background: var(--coral-light); color: var(--coral-dark); }
+.b-amber { background: var(--amber-light); color: var(--amber-dark); }
+.b-purple { background: var(--purple-light); color: var(--purple-dark); }
+.b-gray { background: var(--gray-200); color: var(--gray-600); }
+
+/* AVATAR */
+.avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.av-0 { background: var(--green-light); color: var(--green-dark); }
+.av-1 { background: var(--blue-light); color: var(--blue-dark); }
+.av-2 { background: var(--coral-light); color: var(--coral-dark); }
+.av-3 { background: var(--purple-light); color: var(--purple-dark); }
+.av-4 { background: var(--amber-light); color: var(--amber-dark); }
+
+/* STUDENT ROW */
+.student-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
+.student-item:last-child { border-bottom: none; }
+.s-name { font-size: 13px; font-weight: 600; }
+.s-sub { font-size: 12px; color: var(--gray-600); margin-top: 1px; }
+.progress-wrap { display: flex; align-items: center; gap: 6px; }
+.progress-bar { width: 56px; height: 5px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--green-mid); border-radius: 3px; }
+.prog-num { font-size: 11px; font-weight: 600; color: var(--gray-600); }
+
+/* CLASS BLOCK */
+.class-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200); margin-bottom: 6px; background: var(--gray-100); }
+.class-time { font-size: 13px; font-weight: 700; color: var(--gray-900); min-width: 50px; }
+.class-name { font-size: 13px; font-weight: 500; flex: 1; }
+.class-meta { font-size: 12px; color: var(--gray-600); }
+
+/* ATTENDANCE */
+.att-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.att-table th { font-size: 11px; font-weight: 600; color: var(--gray-600); text-align: center; padding: 8px 6px; border-bottom: 2px solid var(--gray-300); }
+.att-table th:first-child { text-align: left; min-width: 120px; }
+.att-table td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--gray-200); }
+.att-table td:first-child { text-align: left; font-size: 13px; font-weight: 500; padding-left: 0; }
+.att-dot { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: transform .1s; }
+.att-dot:hover { transform: scale(1.15); }
+.att-p { background: #EAF3DE; color: #3B6D11; border-color: #C0DD97; }
+.att-a { background: #FCEBEB; color: #A32D2D; border-color: #F7C1C1; }
+.att-l { background: #FAEEDA; color: #854F0B; border-color: #FAC775; }
+.att-empty { background: var(--gray-200); color: var(--gray-600); border-color: var(--gray-300); }
+
+/* EXERCISES */
+.ex-item { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; background: var(--white); }
+.ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.ex-name { font-size: 13px; font-weight: 600; color: var(--gray-900); }
+.ex-dur { font-size: 11px; color: var(--gray-600); white-space: nowrap; }
+.ex-desc { font-size: 12px; color: var(--gray-600); line-height: 1.5; margin-bottom: 6px; }
+.ex-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.ex-tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: var(--gray-200); color: var(--gray-600); font-weight: 500; }
+
+/* AI BOX */
+.ai-box { background: var(--green-pale); border: 1px solid #9FE1CB; border-radius: var(--radius); padding: 16px 18px; margin-top: 16px; }
+.ai-label { font-size: 11px; font-weight: 700; color: var(--green-dark); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.ai-output { font-size: 13px; color: var(--gray-900); line-height: 1.7; min-height: 44px; white-space: pre-wrap; }
+.ai-placeholder { color: var(--gray-600); }
+.ai-input-row { display: flex; gap: 8px; margin-top: 12px; }
+.ai-input-row input { flex: 1; padding: 9px 12px; font-size: 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); outline: none; background: var(--white); }
+.ai-input-row input:focus { border-color: var(--green-mid); }
+.ai-btn { padding: 9px 18px; font-size: 13px; font-weight: 600; background: var(--green-mid); color: var(--white); border: none; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
+.ai-btn:hover { background: var(--green-dark); }
+.ai-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 16px; font-size: 13px; font-weight: 500; border-radius: var(--radius-sm); border: 1px solid var(--gray-300); background: var(--white); color: var(--gray-900); cursor: pointer; transition: all .15s; }
+.btn:hover { background: var(--gray-100); border-color: var(--gray-600); }
+.btn-primary { background: var(--green-mid); color: var(--white); border-color: var(--green-mid); }
+.btn-primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+/* SECTION HEADER */
+.sec-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+.sec-title { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+.sec-sub { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+
+/* DAY LABEL */
+.day-lbl { font-size: 11px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: .08em; margin: 16px 0 6px; }
+
+/* FILTER */
+select { padding: 7px 10px; font-size: 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--gray-900); cursor: pointer; }
+select:focus { outline: none; border-color: var(--green-mid); }
+
+/* SPINNER */
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #9FE1CB; border-top-color: var(--green-mid); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* SHEETS SETUP PANEL */
+.setup-step { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--gray-200); align-items: flex-start; }
+.setup-step:last-child { border-bottom: none; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--green-mid); color: var(--white); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.step-title { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+.step-desc { font-size: 12px; color: var(--gray-600); line-height: 1.6; }
+.code-block { background: var(--gray-900); color: #9FE1CB; font-family: 'Courier New', monospace; font-size: 11px; padding: 12px 14px; border-radius: var(--radius-sm); margin-top: 8px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+.tip-box { background: var(--amber-light); border: 1px solid #FAC775; border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; color: var(--amber-dark); line-height: 1.6; margin-top: 8px; }
+.url-input { width: 100%; padding: 9px 12px; font-size: 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); margin-top: 8px; }
+
+/* MOBILE ATTENDANCE */
+@media(max-width:600px) {
+  .att-table { font-size: 12px; }
+  .att-dot { width: 24px; height: 24px; font-size: 10px; }
+}
+
+/* WEEKLY SUMMARY */
+.summary-box { background: var(--green-light); border: 1px solid #9FE1CB; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; }
+.summary-title { font-size: 12px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.summary-text { font-size: 13px; color: var(--gray-900); line-height: 1.6; }
+
+/* SESSION LOG */
+.session-item { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; background: var(--white); }
+.session-hd { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+.session-date { font-size: 12px; color: var(--gray-600); }
+.session-exercises { font-size: 12px; color: var(--gray-600); margin-top: 4px; }
+.session-note { font-size: 12px; color: var(--gray-900); font-style: italic; margin-top: 4px; border-left: 3px solid var(--green-light); padding-left: 8px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">padel<span>coach</span></div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button onclick="toggleLang()" id="lang-btn" class="btn" style="padding:5px 12px;font-size:12px;font-weight:700;min-width:40px">EN</button>
+    <div class="sheets-status">
+      <div class="dot" id="sheets-dot"></div>
+      <span id="sheets-label">Não ligado ao Sheets</span>
+      <button class="btn" onclick="switchTab('setup')" style="padding:5px 10px;font-size:11px;">⚙ Ligar</button>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('dashboard')">Início</div>
+  <div class="tab" onclick="switchTab('students')">Alunos</div>
+  <div class="tab" onclick="switchTab('schedule')">Horário</div>
+  <div class="tab" onclick="switchTab('attendance')">Presenças</div>
+  <div class="tab" onclick="switchTab('sessions')">Sessões</div>
+  <div class="tab" onclick="switchTab('exercises')">Exercícios</div>
+  <div class="tab" onclick="switchTab('setup')">⚙ Google Sheets</div>
+</div>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<div class="panel active" id="tab-dashboard">
+  <div id="weekly-summary" class="summary-box" style="display:none"></div>
+  <div class="grid4">
+    <div class="stat"><div class="n" id="d-students">—</div><div class="l" id="lbl-stat-students">Alunos</div><div class="sub" id="lbl-stat-students-sub">—</div></div>
+    <div class="stat"><div class="n" id="d-classes">—</div><div class="l" id="lbl-stat-classes">Aulas/semana</div><div class="sub" id="lbl-stat-classes-sub">5 dias</div></div>
+    <div class="stat"><div class="n" id="d-att">—</div><div class="l" id="lbl-stat-att">Presença média</div><div class="sub" id="lbl-stat-att-sub">últimas 4 semanas</div></div>
+    <div class="stat"><div class="n" id="d-sessions">—</div><div class="l" id="lbl-stat-sessions">Sessões registadas</div><div class="sub" id="lbl-stat-sessions-sub">este mês</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><span id="lbl-today-classes">Aulas de hoje</span> <span id="today-day" class="badge b-gray"></span></div>
+      <div id="today-classes"></div>
+    </div>
+    <div class="card">
+      <div class="card-title" id="lbl-level-overview">Resumo por nível</div>
+      <div id="level-overview"></div>
+    </div>
+  </div>
+
+  <div class="ai-box">
+    <div class="ai-label" id="lbl-ai-dash">✦ Assistente IA</div>
+    <div id="ai-dash-out" class="ai-output ai-placeholder" id="lbl-ai-dash-ph">Pergunta-me o que quiseres — planear a aula, ideias de exercícios ou progresso de um aluno...</div>
+    <div class="ai-input-row">
+      <input id="ai-dash-in" placeholder="ex: sugere 3 exercícios de aquecimento para iniciantes..." onkeydown="if(event.key==='Enter')askAI('dash')">
+      <button class="ai-btn" id="btn-ai-dash" onclick="askAI('dash')">Perguntar ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENTS -->
+<div class="panel" id="tab-students">
+  <div class="sec-hd">
+    <div><div class="sec-title" id="lbl-all-students">Todos os alunos</div><div class="sec-sub" id="student-count-label"></div></div>
+    <select id="filter-level" onchange="renderStudents()">
+      <option value="" id="opt-all-levels">Todos os níveis</option>
+      <option value="Iniciante" id="opt-lvl-b">Iniciante</option>
+      <option value="Intermédio" id="opt-lvl-i">Intermédio</option>
+      <option value="Avançado" id="opt-lvl-a">Avançado</option>
+      <option value="Competição" id="opt-lvl-c">Competição</option>
+      <option value="Kids" id="opt-lvl-k">Kids</option>
+    </select>
+  </div>
+  <div id="student-list"></div>
+  <div class="ai-box">
+    <div class="ai-label" id="lbl-ai-stu">✦ Análise de alunos</div>
+    <div id="ai-stu-out" class="ai-output ai-placeholder">Pergunta sobre um aluno específico, quem está pronto para subir de nível, ou quem precisa de mais atenção...</div>
+    <div class="ai-input-row">
+      <input id="ai-stu-in" placeholder="ex: quais iniciantes estão prontos para intermédio?" onkeydown="if(event.key==='Enter')askAI('stu')">
+      <button class="ai-btn" id="btn-ai-stu" onclick="askAI('stu')">Perguntar ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="panel" id="tab-schedule">
+  <div class="sec-hd">
+    <div><div class="sec-title" id="lbl-weekly-sched">Horário semanal</div><div class="sec-sub" id="lbl-weekly-sched-sub">5 dias</div></div>
+    <select id="filter-day" onchange="renderSchedule()">
+      <option value="" id="opt-all-days">Todos os dias</option>
+      <option value="Monday" id="opt-day-1">Segunda</option>
+      <option value="Tuesday" id="opt-day-2">Terça</option>
+      <option value="Wednesday" id="opt-day-3">Quarta</option>
+      <option value="Thursday" id="opt-day-4">Quinta</option>
+      <option value="Friday" id="opt-day-5">Sexta</option>
+      <option value="Saturday" id="opt-day-6">Sábado</option>
+      <option value="Sunday" id="opt-day-7">Domingo</option>
+    </select>
+  </div>
+  <div id="schedule-view"></div>
+</div>
+
+<!-- ATTENDANCE -->
+<div class="panel" id="tab-attendance">
+  <div class="sec-hd">
+    <div><div class="sec-title" id="lbl-att-tracker">Registo de Presenças</div><div class="sec-sub" id="lbl-att-sub">Clica para alternar: ✓ presente · ✗ falta · L atraso</div></div>
+    <select id="att-class" onchange="renderAttendance()">
+      <option value="N5/6 | Ter_18H">N5/6 | Ter_18H</option>
+      <option value="N3/4 | Ter_19H">N3/4 | Ter_19H</option>
+      <option value="Terça, 20H">Terça, 20H</option>
+      <option value="Quarta, 19H">Quarta, 19H</option>
+      <option value="Quarta, 20H">Quarta, 20H</option>
+      <option value="Quarta, 21H">Quarta, 21H</option>
+      <option value="Sexta, 16H">Sexta, 16H</option>
+      <option value="Sexta, 17H">Sexta, 17H</option>
+      <option value="Kids | Sex_18H">Kids | Sex_18H</option>
+      <option value="N3/4 | Sex_20H">N3/4 | Sex_20H</option>
+    </select>
+  </div>
+  <div id="att-grid"></div>
+  <div id="att-alert" style="display:none" class="tip-box"></div>
+  <div class="ai-box">
+    <div class="ai-label" id="lbl-ai-att">✦ Análise de presenças</div>
+    <div id="ai-att-out" class="ai-output ai-placeholder">Vou identificar alunos com faltas frequentes e sugerir como agir...</div>
+    <div class="ai-input-row">
+      <input id="ai-att-in" placeholder="ex: quem tem pior assiduidade este mês?" onkeydown="if(event.key==='Enter')askAI('att')">
+      <button class="ai-btn" id="btn-ai-att" onclick="askAI('att')">Perguntar ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- SESSIONS -->
+<div class="panel" id="tab-sessions">
+  <div class="sec-hd">
+    <div><div class="sec-title" id="lbl-session-log">Registo de Sessões</div><div class="sec-sub" id="lbl-session-sub">O que fizeste em cada aula</div></div>
+    <select id="filter-session-class" onchange="renderSessions()">
+      <option value="" id="opt-all-classes">Todas as turmas</option>
+      <option value="N5/6 | Ter_18H">N5/6 | Ter_18H</option>
+      <option value="N3/4 | Ter_19H">N3/4 | Ter_19H</option>
+      <option value="Terça, 20H">Terça, 20H</option>
+      <option value="Quarta, 19H">Quarta, 19H</option>
+      <option value="Quarta, 20H">Quarta, 20H</option>
+      <option value="Quarta, 21H">Quarta, 21H</option>
+      <option value="Sexta, 16H">Sexta, 16H</option>
+      <option value="Sexta, 17H">Sexta, 17H</option>
+      <option value="Kids | Sex_18H">Kids | Sex_18H</option>
+      <option value="N3/4 | Sex_20H">N3/4 | Sex_20H</option>
+    </select>
+  </div>
+  <div id="session-list"></div>
+  <div class="ai-box">
+    <div class="ai-label" id="lbl-ai-sess">✦ Planear próxima sessão</div>
+    <div id="ai-sess-out" class="ai-output ai-placeholder">Diz-me a turma e o foco e eu crio um plano completo com tempos...</div>
+    <div class="ai-input-row">
+      <input id="ai-sess-in" placeholder="ex: sessão de 60 min para Intermédio A, foco no remate e posicionamento..." onkeydown="if(event.key==='Enter')askAI('sess')">
+      <button class="ai-btn" id="btn-ai-sess" onclick="askAI('sess')">Planear sessão ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXERCISES -->
+<div class="panel" id="tab-exercises">
+  <div class="sec-hd">
+    <div><div class="sec-title" id="lbl-ex-library">Biblioteca de Exercícios</div><div class="sec-sub" id="lbl-ex-sub">A tua base de dados de drills</div></div>
+    <select id="ex-level" onchange="renderExercises()">
+      <option value="Iniciante" id="opt-ex-b">Iniciante</option>
+      <option value="Intermédio" id="opt-ex-i">Intermédio</option>
+      <option value="Avançado" id="opt-ex-a">Avançado</option>
+      <option value="Competição" id="opt-ex-c">Competição</option>
+      <option value="Kids" id="opt-ex-k">Kids</option>
+    </select>
+  </div>
+  <div id="exercise-list"></div>
+  <div class="ai-box">
+    <div class="ai-label" id="lbl-ai-ex">✦ Gerar novos drills</div>
+    <div id="ai-ex-out" class="ai-output ai-placeholder">Descreve o que precisas e gero novos drills com instruções, duração e progressões...</div>
+    <div class="ai-input-row">
+      <input id="ai-ex-in" placeholder="ex: 3 novos drills de parede para nível intermédio..." onkeydown="if(event.key==='Enter')askAI('ex')">
+      <button class="ai-btn" id="btn-ai-ex" onclick="askAI('ex')">Gerar ↗</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP / GOOGLE SHEETS -->
+<div class="panel" id="tab-setup">
+  <div class="sec-hd">
+    <div><div class="sec-title" id="lbl-setup-title">Ligar ao Google Sheets</div><div class="sec-sub" id="lbl-setup-sub">Configuração única · ~15 minutos · grátis para sempre</div></div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:20px">
+    <div class="stat">
+      <div class="n" style="font-size:18px">Passo 1</div>
+      <div class="l" id="lbl-setup-stat1">Carrega o ficheiro .xlsx para o Google Drive e abre com Google Sheets</div>
+    </div>
+    <div class="stat" style="background:var(--green-light);border-color:#9FE1CB">
+      <div class="n" style="font-size:18px;color:var(--green-dark)">~15 min</div>
+      <div class="l" id="lbl-setup-stat2">Tempo total de configuração. Sem necessidade de programar.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title" id="lbl-setup-guide">Guia de configuração — passo a passo</div>
+
+    <div class="setup-step">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title" id="lbl-step1-title">Carregar o ficheiro para o Google Drive</div>
+        <div class="step-desc" id="lbl-step1-desc">Vai a <strong>drive.google.com</strong> → arrasta o ficheiro <code>padel_coach_manager.xlsx</code> → clica com o botão direito → "Abrir com Google Sheets". Os dados, formatação e fórmulas transferem-se automaticamente.</div>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title" id="lbl-step2-title">Criar um Google Apps Script (a ligação)</div>
+        <div class="step-desc" id="lbl-step2-desc">Na tua Google Sheet, vai a <strong>Extensões → Apps Script</strong>. Apaga o código existente e cola este script exactamente:</div>
+        <div class="code-block">function doGet(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet();
+  const tab = e.parameter.sheet || 'Students';
+  const ws = sheet.getSheetByName(tab);
+  const data = ws.getDataRange().getValues();
+  const headers = data[1]; // row 2 = headers
+  const rows = data.slice(2).map(row => {
+    let obj = {};
+    headers.forEach((h, i) => obj[h] = row[i]);
+    return obj;
+  });
+  return ContentService
+    .createTextOutput(JSON.stringify(rows))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const payload = JSON.parse(e.postData.contents);
+  const sheet = SpreadsheetApp.getActiveSpreadsheet();
+  const ws = sheet.getSheetByName(payload.sheet);
+  ws.appendRow(payload.row);
+  return ContentService
+    .createTextOutput(JSON.stringify({status:'ok'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</div>
+        <div class="tip-box" id="lbl-step2-tip">💡 Este script permite à app ler e escrever na tua folha. Só é executado quando o chamas — o Google não partilha os teus dados com ninguém.</div>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title" id="lbl-step3-title">Publicar como Web App</div>
+        <div class="step-desc" id="lbl-step3-desc">No Apps Script: clica em <strong>Implementar → Nova implementação</strong> → escolhe <strong>"Aplicação web"</strong> → define "Quem tem acesso" como <strong>"Qualquer pessoa"</strong> → clica em Implementar. Copia o URL que aparece.</div>
+        <div class="tip-box" id="lbl-step3-tip">⚠️ O URL tem este aspecto: <code>https://script.google.com/macros/s/AKfyc.../exec</code> — copia tudo.</div>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title" id="lbl-step4-title">Cola aqui o URL do Apps Script</div>
+        <div class="step-desc" id="lbl-step4-desc">Uma vez ligado, esta app vai ler os teus alunos reais, turmas e presenças directamente da tua Google Sheet.</div>
+        <input class="url-input" id="sheets-url" placeholder="https://script.google.com/macros/s/YOUR_ID/exec" value="">
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn btn-primary" id="btn-test-conn" onclick="testSheetsConnection()">Testar ligação</button>
+          <button class="btn" id="btn-save-url" onclick="saveSheetsUrl()">Guardar URL</button>
+        </div>
+        <div id="connection-result" style="margin-top:8px;font-size:13px"></div>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title" id="lbl-step5-title">Preenche os teus dados reais de alunos</div>
+        <div class="step-desc" id="lbl-step5-desc">Abre o separador <strong>Students</strong> na tua Google Sheet. Substitui os alunos de exemplo pelos teus alunos reais. A app vai detectar as alterações automaticamente.</div>
+        <div class="tip-box" id="lbl-step5-tip">📱 Adiciona este ficheiro HTML aos favoritos no telemóvel. Uma vez ligado ao Sheets, podes registar presenças no court e ficam guardadas instantaneamente.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" id="lbl-conn-status">Estado da ligação</div>
+    <div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+      <div class="dot" id="setup-dot" style="width:12px;height:12px"></div>
+      <span id="setup-status" style="font-size:13px;color:var(--gray-600)">Não ligado — introduz o URL do Apps Script acima para começar</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+
+// ─── TRANSLATIONS ──────────────────────────────
+const LANGS = {
+  en: {
+    tabs:['Dashboard','Students','Schedule','Attendance','Sessions','Exercises','⚙ Google Sheets'],
+    notConnected:'Not connected to Sheets', connect:'⚙ Connect',
+    connectedTo:'Connected to Google Sheets',
+    noClassesToday:'No classes today',
+    statStudents:'Students', statClasses:'Classes/week', statAtt:'Avg attendance', statSessions:'Sessions logged',
+    acrossLevels: n=>`across ${n} levels`, days5:'5 days', last4:'last 4 weeks', thisMonth:'this month',
+    todayClasses:"Today's classes", levelOverview:'Level overview',
+    aiBtn:'Ask ↗', aiLabel:'✦ AI assistant',
+    aiPlaceholderDash:"Ask me anything — plan today's session, get drill ideas, or ask about a student's progress...",
+    aiInputDash:'e.g. suggest 3 warm-up drills for beginners today...',
+    allStudents:'All students', allLevels:'All levels', studentCountFn: n=>`${n} student${n!==1?'s':''}`,
+    aiStudentInsights:'✦ Student insights',
+    aiPlaceholderStu:"Ask about a specific student, who's ready to level up, or who needs extra attention...",
+    aiInputStu:'e.g. which beginners are ready to move to intermediate?',
+    weeklySchedule:'Weekly schedule', allDays:'All days',
+    dayNames:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+    court:'court',
+    attTracker:'Attendance tracker', attSub:'Click dots to toggle: ✓ present · ✗ absent · L late',
+    attStudent:'Student', attRate:'Rate',
+    atRisk: names=>`⚠ ${names} missed 2+ sessions this month — consider a follow-up.`,
+    aiAttInsights:'✦ Attendance insights',
+    aiPlaceholderAtt:"I'll flag students who are missing classes and suggest how to follow up...",
+    aiInputAtt:'e.g. who has the worst attendance this month?',
+    sessionLog:'Session log', sessionSub:'What you did in each class', allClasses:'All classes',
+    noSessions:'No sessions logged yet for this class',
+    exercisesLabel:'Exercises:', aiPlanSession:'Plan session ↗',
+    aiPlanLabel:'✦ Plan next session',
+    aiPlaceholderSess:"Tell me what class and what you want to focus on and I'll build a full session plan with timing...",
+    aiInputSess:'e.g. 60 min session for Intermediate A, focus on smash and positioning...',
+    exLibrary:'Exercise library', exSub:'Your growing drill database',
+    aiGenerate:'Generate ↗', aiDrillLabel:'✦ Generate new drills',
+    aiPlaceholderEx:"Describe what you need and I'll generate new drills with instructions, duration and progressions...",
+    aiInputEx:'e.g. 3 new drills for wall play for intermediate students...',
+    setupTitle:'Connect to Google Sheets', setupSub:'One-time setup · takes ~15 minutes · free forever',
+    testConn:'Test connection', saveUrl:'Save URL', connStatus:'Connection status',
+    notConnectedStatus:'Not connected — enter your Apps Script URL above to get started',
+    spotsFree: n => n===0 ? '🔴 Full' : n===1 ? '1 spot free' : `${n} spots free`,
+    attendance:'attendance',
+    levelNames:{Beginner:'Beginner',Iniciante:'Iniciante',Intermediate:'Intermediate','Intermédio':'Intermédio',Advanced:'Advanced','Avançado':'Avançado',Competition:'Competition','Competição':'Competição',Kids:'Kids','Crianças':'Kids'},
+    loadingData:'Loading your data from Google Sheets...',
+  },
+  pt: {
+    tabs:['Início','Alunos','Horário','Presenças','Sessões','Exercícios','⚙ Google Sheets'],
+    notConnected:'Não ligado ao Sheets', connect:'⚙ Ligar',
+    connectedTo:'Ligado ao Google Sheets',
+    noClassesToday:'Sem aulas hoje',
+    statStudents:'Alunos', statClasses:'Aulas/semana', statAtt:'Presença média', statSessions:'Sessões registadas',
+    acrossLevels: n=>`${n} níveis`, days5:'5 dias', last4:'últimas 4 semanas', thisMonth:'este mês',
+    todayClasses:'Aulas de hoje', levelOverview:'Resumo por nível',
+    aiBtn:'Perguntar ↗', aiLabel:'✦ Assistente IA',
+    aiPlaceholderDash:'Pergunta-me o que quiseres — planear a aula, ideias de exercícios ou progresso de um aluno...',
+    aiInputDash:'ex: sugere 3 exercícios de aquecimento para iniciantes...',
+    allStudents:'Todos os alunos', allLevels:'Todos os níveis', studentCountFn: n=>`${n} aluno${n!==1?'s':''}`,
+    aiStudentInsights:'✦ Análise de alunos',
+    aiPlaceholderStu:'Pergunta sobre um aluno específico, quem está pronto para subir de nível, ou quem precisa de mais atenção...',
+    aiInputStu:'ex: quais iniciantes estão prontos para intermédio?',
+    weeklySchedule:'Horário semanal', allDays:'Todos os dias',
+    dayNames:['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],
+    court:'Campo',
+    attTracker:'Registo de Presenças', attSub:'Clica para alternar: ✓ presente · ✗ falta · L atraso',
+    attStudent:'Aluno', attRate:'Taxa',
+    atRisk: names=>`⚠ ${names} faltou a 2+ sessões este mês — considera fazer um seguimento.`,
+    aiAttInsights:'✦ Análise de presenças',
+    aiPlaceholderAtt:'Vou identificar alunos com faltas frequentes e sugerir como agir...',
+    aiInputAtt:'ex: quem tem pior assiduidade este mês?',
+    sessionLog:'Registo de Sessões', sessionSub:'O que fizeste em cada aula', allClasses:'Todas as turmas',
+    noSessions:'Ainda sem sessões registadas para esta turma',
+    exercisesLabel:'Exercícios:', aiPlanSession:'Planear sessão ↗',
+    aiPlanLabel:'✦ Planear próxima sessão',
+    aiPlaceholderSess:'Diz-me a turma e o foco e eu crio um plano completo com tempos...',
+    aiInputSess:'ex: sessão de 60 min para Intermédio A, foco no remate e posicionamento...',
+    exLibrary:'Biblioteca de Exercícios', exSub:'A tua base de dados de drills',
+    aiGenerate:'Gerar ↗', aiDrillLabel:'✦ Gerar novos drills',
+    aiPlaceholderEx:'Descreve o que precisas e gero novos drills com instruções, duração e progressões...',
+    aiInputEx:'ex: 3 novos drills de parede para nível intermédio...',
+    setupTitle:'Ligar ao Google Sheets', setupSub:'Configuração única · ~15 minutos · grátis para sempre',
+    testConn:'Testar ligação', saveUrl:'Guardar URL', connStatus:'Estado da ligação',
+    notConnectedStatus:'Não ligado — introduz o URL do Apps Script acima para começar',
+    spotsFree: n => n===0 ? '🔴 Completo' : n===1 ? '1 lugar livre' : `${n} lugares livres`,
+    attendance:'assiduidade',
+    levelNames:{Beginner:'Iniciante',Iniciante:'Iniciante',Intermediate:'Intermédio','Intermédio':'Intermédio',Advanced:'Avançado','Avançado':'Avançado',Competition:'Competição','Competição':'Competição',Kids:'Crianças','Crianças':'Crianças'},
+    loadingData:'A carregar os teus dados do Google Sheets...',
+  }
+};
+let lang = localStorage.getItem('padel_lang') || 'pt';
+const L = () => LANGS[lang];
+
+function toggleLang() {
+  lang = lang==='en'?'pt':'en';
+  localStorage.setItem('padel_lang', lang);
+  document.getElementById('lang-btn').textContent = lang==='en'?'PT':'EN';
+  renderAll();
+}
+
+function renderAll() {
+  const L_ = L();
+  const s = (id, val) => { const el=document.getElementById(id); if(el && val!==undefined) el.textContent=val; };
+  const ph = (id, val) => { const el=document.getElementById(id); if(el && val!==undefined) el.placeholder=val; };
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach((el,i) => { if(L_.tabs[i]) el.textContent = L_.tabs[i]; });
+
+  // Topbar sheets status
+  const dot = document.getElementById('sheets-dot');
+  document.getElementById('sheets-label').textContent = dot.classList.contains('connected') ? L_.connectedTo : L_.notConnected;
+
+  // Dashboard stats
+  s('lbl-stat-students', L_.statStudents);
+  s('lbl-stat-classes', L_.statClasses);
+  s('lbl-stat-classes-sub', L_.days5);
+  s('lbl-stat-att', L_.statAtt);
+  s('lbl-stat-att-sub', L_.last4);
+  s('lbl-stat-sessions', L_.statSessions);
+  s('lbl-stat-sessions-sub', L_.thisMonth);
+  s('lbl-today-classes', L_.todayClasses);
+  s('lbl-level-overview', L_.levelOverview);
+  s('lbl-ai-dash', L_.aiLabel);
+
+  // Students
+  s('lbl-all-students', L_.allStudents);
+  s('lbl-ai-stu', L_.aiStudentInsights);
+  s('btn-ai-stu', L_.aiBtn);
+  ph('ai-stu-in', L_.aiInputStu);
+  document.getElementById('opt-all-levels') && (document.getElementById('opt-all-levels').textContent = L_.allLevels);
+  document.getElementById('opt-lvl-b') && (document.getElementById('opt-lvl-b').textContent = L_.levelNames.Beginner);
+  document.getElementById('opt-lvl-i') && (document.getElementById('opt-lvl-i').textContent = L_.levelNames.Intermediate);
+  document.getElementById('opt-lvl-a') && (document.getElementById('opt-lvl-a').textContent = L_.levelNames.Advanced);
+  document.getElementById('opt-lvl-c') && (document.getElementById('opt-lvl-c').textContent = L_.levelNames.Competition);
+  document.getElementById('opt-lvl-k') && (document.getElementById('opt-lvl-k').textContent = L_.levelNames.Kids);
+
+  // Schedule
+  s('lbl-weekly-sched', L_.weeklySchedule);
+  s('lbl-weekly-sched-sub', L_.days5);
+  document.getElementById('opt-all-days') && (document.getElementById('opt-all-days').textContent = L_.allDays);
+  [['Segunda','Monday'],['Terça','Tuesday'],['Quarta','Wednesday'],['Quinta','Thursday'],['Sexta','Friday'],['Sábado','Saturday'],['Domingo','Sunday']].forEach(([pt,en],i) => {
+    const el = document.getElementById('opt-day-'+(i+1));
+    if(el) el.textContent = lang==='pt' ? pt : en;
+  });
+
+  // Attendance
+  s('lbl-att-tracker', L_.attTracker);
+  s('lbl-att-sub', L_.attSub);
+  s('lbl-ai-att', L_.aiAttInsights);
+  s('btn-ai-att', L_.aiBtn);
+  ph('ai-att-in', L_.aiInputAtt);
+
+  // Sessions
+  s('lbl-session-log', L_.sessionLog);
+  s('lbl-session-sub', L_.sessionSub);
+  s('lbl-ai-sess', L_.aiPlanLabel);
+  s('btn-ai-sess', L_.aiPlanSession);
+  ph('ai-sess-in', L_.aiInputSess);
+  document.getElementById('opt-all-classes') && (document.getElementById('opt-all-classes').textContent = L_.allClasses);
+
+  // Exercises
+  s('lbl-ex-library', L_.exLibrary);
+  s('lbl-ex-sub', L_.exSub);
+  s('lbl-ai-ex', L_.aiDrillLabel);
+  s('btn-ai-ex', L_.aiGenerate);
+  ph('ai-ex-in', L_.aiInputEx);
+  document.getElementById('opt-ex-b') && (document.getElementById('opt-ex-b').textContent = L_.levelNames.Beginner);
+  document.getElementById('opt-ex-i') && (document.getElementById('opt-ex-i').textContent = L_.levelNames.Intermediate);
+  document.getElementById('opt-ex-a') && (document.getElementById('opt-ex-a').textContent = L_.levelNames.Advanced);
+  document.getElementById('opt-ex-c') && (document.getElementById('opt-ex-c').textContent = L_.levelNames.Competition);
+  document.getElementById('opt-ex-k') && (document.getElementById('opt-ex-k').textContent = L_.levelNames.Kids);
+
+  // AI dash button + placeholder
+  s('btn-ai-dash', L_.aiBtn);
+  ph('ai-dash-in', L_.aiInputDash);
+  // Update AI output placeholders only if still showing placeholder text
+  ['dash','stu','att','sess','ex'].forEach(ctx => {
+    const el = document.getElementById('ai-'+ctx+'-out');
+    if(el && el.classList.contains('ai-placeholder')) {
+      const key = {dash:'aiPlaceholderDash',stu:'aiPlaceholderStu',att:'aiPlaceholderAtt',sess:'aiPlaceholderSess',ex:'aiPlaceholderEx'}[ctx];
+      el.textContent = L_[key];
+    }
+  });
+
+  // Setup panel
+  s('lbl-setup-title', L_.setupTitle);
+  s('lbl-setup-sub', L_.setupSub);
+  s('lbl-setup-guide', lang==='pt' ? 'Guia de configuração — passo a passo' : 'Setup guide — step by step');
+  s('lbl-conn-status', L_.connStatus);
+  s('btn-test-conn', L_.testConn);
+  s('btn-save-url', L_.saveUrl);
+  s('lbl-step1-title', lang==='pt' ? 'Carregar o ficheiro para o Google Drive' : 'Upload the file to Google Drive');
+  s('lbl-step1-desc', lang==='pt' ? 'Vai a drive.google.com → arrasta o ficheiro padel_coach_manager.xlsx → clica com o botão direito → "Abrir com Google Sheets". Os dados, formatação e fórmulas transferem-se automaticamente.' : 'Go to drive.google.com → drag and drop the padel_coach_manager.xlsx file → right-click → "Open with Google Sheets". Your data, formatting, and formulas will all transfer automatically.');
+  s('lbl-step2-title', lang==='pt' ? 'Criar um Google Apps Script (a ligação)' : 'Create a Google Apps Script (the bridge)');
+  s('lbl-step2-desc', lang==='pt' ? 'Na tua Google Sheet, vai a Extensões → Apps Script. Apaga o código existente e cola este script exactamente:' : 'In your Google Sheet, go to Extensions → Apps Script. Delete any existing code and paste this script exactly:');
+  s('lbl-step2-tip', lang==='pt' ? '💡 Este script permite à app ler e escrever na tua folha. Só é executado quando o chamas — o Google não partilha os teus dados com ninguém.' : '💡 This script lets the app read from and write to your sheet. It only runs when you call it — Google does not share your data with anyone.');
+  s('lbl-step3-title', lang==='pt' ? 'Publicar como Web App' : 'Deploy as a Web App');
+  s('lbl-step3-desc', lang==='pt' ? 'No Apps Script: clica em Implementar → Nova implementação → escolhe "Aplicação web" → define "Quem tem acesso" como "Qualquer pessoa" → clica em Implementar. Copia o URL que aparece.' : 'In Apps Script: click Deploy → New deployment → choose type "Web app" → set "Who has access" to "Anyone" → click Deploy. Copy the URL it gives you.');
+  s('lbl-step3-tip', lang==='pt' ? '⚠️ O URL tem este aspecto: https://script.google.com/macros/s/AKfyc.../exec — copia tudo.' : '⚠️ The URL looks like: https://script.google.com/macros/s/AKfyc.../exec — copy the whole thing.');
+  s('lbl-step4-title', lang==='pt' ? 'Cola aqui o URL do Apps Script' : 'Paste your Apps Script URL here');
+  s('lbl-step4-desc', lang==='pt' ? 'Uma vez ligado, esta app vai ler os teus alunos reais, turmas e presenças directamente da tua Google Sheet.' : 'Once connected, this app will read your real students, classes, and attendance live from your Google Sheet.');
+  s('lbl-step5-title', lang==='pt' ? 'Preenche os teus dados reais de alunos' : 'Fill in your real student data');
+  s('lbl-step5-desc', lang==='pt' ? 'Abre o separador Students na tua Google Sheet. Substitui os alunos de exemplo pelos teus alunos reais. A app vai detectar as alterações automaticamente.' : 'Open the Students tab in your Google Sheet. Replace the sample students with your real students. The app will pick up the changes automatically.');
+  s('lbl-step5-tip', lang==='pt' ? '📱 Adiciona este ficheiro HTML aos favoritos no telemóvel. Uma vez ligado ao Sheets, podes registar presenças no court e ficam guardadas instantaneamente.' : '📱 Bookmark this HTML file on your phone. Once connected to Sheets, you can mark attendance from the court and it saves instantly to your spreadsheet.');
+  s('setup-status', lang==='pt' ? 'Não ligado — introduz o URL do Apps Script acima para começar' : 'Not connected — enter your Apps Script URL above to get started');
+
+  // Re-render all dynamic panels
+  renderDashboard();
+  renderStudents();
+  renderSchedule();
+  renderAttendance();
+  renderSessions();
+  renderExercises();
+}
+
+
+// ─── DATA ───────────────────────────────────
+const STUDENTS = [
+  {name:'Rita',level:'Iniciante',class:'N5/6 | Ter_18H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Susana',level:'Iniciante',class:'N5/6 | Ter_18H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Helder',level:'Iniciante',class:'N5/6 | Ter_18H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Erdin',level:'Intermédio',class:'N3/4 | Ter_19H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Tiago',level:'Intermédio',class:'N3/4 | Ter_19H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Joel',level:'Intermédio',class:'N3/4 | Ter_19H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Nuno',level:'Intermédio',class:'N3/4 | Ter_19H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Claudia',level:'Iniciante',class:'Terça, 20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Mónica',level:'Iniciante',class:'Terça, 20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Teresa',level:'Iniciante',class:'Terça, 20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Carlota',level:'Iniciante',class:'Quarta, 19H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Sónia',level:'Iniciante',class:'Quarta, 19H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Cristina',level:'Iniciante',class:'Quarta, 19H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Sandra',level:'Iniciante',class:'Quarta, 20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Luís',level:'Iniciante',class:'Quarta, 20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Miguel',level:'Iniciante',class:'Quarta, 20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Helder',level:'Iniciante',class:'Quarta, 20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Madalena',level:'Iniciante',class:'Quarta, 21H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Maria',level:'Iniciante',class:'Quarta, 21H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Daniela',level:'Iniciante',class:'Quarta, 21H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Margarida',level:'Iniciante',class:'Quarta, 21H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Sofia',level:'Iniciante',class:'Sexta, 16H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Mariana',level:'Iniciante',class:'Sexta, 16H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Maria',level:'Iniciante',class:'Sexta, 17H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Matilde',level:'Iniciante',class:'Sexta, 17H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Teresa',level:'Iniciante',class:'Sexta, 17H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Tomás',level:'Kids',class:'Kids | Sex_18H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Caetana',level:'Kids',class:'Kids | Sex_18H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Francisco',level:'Kids',class:'Kids | Sex_18H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Henrique',level:'Kids',class:'Kids | Sex_18H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Jorge',level:'Intermédio',class:'N3/4 | Sex_20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Pedro',level:'Intermédio',class:'N3/4 | Sex_20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Paulo',level:'Intermédio',class:'N3/4 | Sex_20H',club:'Arrábida Padel',att:85,notes:''},
+  {name:'Ricardo',level:'Intermédio',class:'N3/4 | Sex_20H',club:'Arrábida Padel',att:85,notes:''},
+];
+
+const SCHEDULE = {
+  Tuesday:[
+    {time:'18:00',name:'N5/6 | Ter_18H',level:'Iniciante',students:4,court:'7',club:'Arrábida Padel'},
+    {time:'19:00',name:'N3/4 | Ter_19H',level:'Intermédio',students:4,court:'7',club:'Arrábida Padel'},
+    {time:'20:00',name:'Terça, 20H',level:'Iniciante',students:4,court:'7',club:'Arrábida Padel'},
+  ],
+  Wednesday:[
+    {time:'19:00',name:'Quarta, 19H',level:'Iniciante',students:4,court:'7',club:'Arrábida Padel'},
+    {time:'20:00',name:'Quarta, 20H',level:'Iniciante',students:4,court:'7',club:'Arrábida Padel'},
+    {time:'21:00',name:'Quarta, 21H',level:'Iniciante',students:4,court:'7',club:'Arrábida Padel'},
+  ],
+  Friday:[
+    {time:'16:00',name:'Sexta, 16H',level:'Iniciante',students:4,court:'3',club:'Arrábida Padel'},
+    {time:'17:00',name:'Sexta, 17H',level:'Iniciante',students:4,court:'3',club:'Arrábida Padel'},
+    {time:'18:00',name:'Kids | Sex_18H',level:'Kids',students:4,court:'3',club:'Arrábida Padel'},
+    {time:'20:00',name:'N3/4 | Sex_20H',level:'Intermédio',students:4,court:'3',club:'Arrábida Padel'},
+  ],
+  Saturday:[
+    {time:'09:00',name:'M6 - Teste',level:'Iniciante',students:4,court:'Palomina',club:'Teste Clube'},
+  ],
+  Sunday:[
+    {time:'10:00',name:'F4 - Teste',level:'Intermédio',students:4,court:'Valkyria',club:'Teste Clube'},
+  ],
+};
+
+const EXERCISES = {
+  Iniciante:[
+    {name:'Aquecimento com bounce',dur:'10 min',focus:['coordenação','confiança'],desc:'Bater a bola na raquete de um lado e do outro. Ganha conforto com a raquete.'},
+    {name:'Rally direito cruzado',dur:'15 min',focus:['técnica','consistência'],desc:'Treinador alimenta do cesto. Alunos batem forehand cruzado para uma zona alvo.'},
+    {name:'Introdução à parede',dur:'10 min',focus:['jogo de parede','reacções'],desc:'Bola ressalta na parede de fundo. Aluno joga a devolução. Introdução simples à parede.'},
+    {name:'Jogos campo reduzido (2v2)',dur:'15 min',focus:['diversão','jogo real'],desc:'2v2 em meio campo, um ressalto. Estimula movimentação e escolha de pancada.'},
+  ],
+  Intermédio:[
+    {name:'Serviço e ataque 3ª bola',dur:'15 min',focus:['serviço','transição'],desc:'Servir, avançar para a rede e jogar a 3ª bola de forma agressiva para ganhar o ponto.'},
+    {name:'Padrões paralelo e cruzado',dur:'20 min',focus:['táctica','posicionamento'],desc:'Drill alternando padrões paralelo e cruzado. Foco na posição de recuperação.'},
+    {name:'Rotação remate e lob',dur:'15 min',focus:['remate','lob','defesa'],desc:'Um par remata do meio campo, o outro defende com lobs. Rodar a cada 5 pontos.'},
+    {name:'Drill de pressão 4 bolas',dur:'10 min',focus:['físico','pressão'],desc:'Treinador alimenta 4 bolas rapidamente. Jogador cobre o campo todo. Trabalha pressão física e mental.'},
+  ],
+  Avançado:[
+    {name:'Decisão víbora/bandeja',dur:'20 min',focus:['pancadas avançadas','decisão'],desc:'Alimentar bolas altas. Jogador escolhe entre víbora e bandeja conforme a posição no campo.'},
+    {name:'Domínio da rede',dur:'15 min',focus:['jogo de rede','volley'],desc:'Um par toma a rede, o outro tem de os desalojar. Trabalhar volleys, reflexos e posicionamento.'},
+    {name:'Jogo com paragens do treinador',dur:'25 min',focus:['táctica','jogo real'],desc:'Jogar pontos — o treinador chama "stop" em qualquer momento para discutir a decisão tomada.'},
+  ],
+  Competição:[
+    {name:'Análise de vídeo + replicação de padrões',dur:'30 min',focus:['estratégia','adversários'],desc:'Rever vídeo de jogo, depois replicar os padrões identificados em campo.'},
+    {name:'Simulação de jogo completo',dur:'45 min',focus:['competição','mental'],desc:'Jogo completo com pontuação, situações de pressão e análise pós-jogo com 3 melhorias chave.'},
+  ],
+  Kids:[
+    {name:'Jogos de coordenação',dur:'10 min',focus:['coordenação','diversão'],desc:'Exercícios lúdicos com a raquete: saltitar a bola, equilibrar, passar entre as pernas.'},
+    {name:'Rally com ressalto',dur:'15 min',focus:['técnica básica','confiança'],desc:'Pares de crianças em rally curto. Foco em deixar a bola ressaltar antes de bater.'},
+    {name:'Jogo do alvo',dur:'10 min',focus:['pontaria','motivação'],desc:'Colocar alvos (cones) no campo. Cada criança tem 5 tentativas de acertar. Pontuação.'},
+    {name:'Jogo livre campo reduzido',dur:'15 min',focus:['jogo real','entusiasmo'],desc:'2v2 em campo curto. Regras simples. Foco em divertir e manter a bola em jogo.'},
+  ],
+};
+
+const SESSIONS = [
+  {date:'07/04/2025',class:'M6 - Teste',level:'Iniciante',theme:'Deslocamento e Direito',exercises:['Aquecimento com bounce','Rally direito cruzado','Jogos campo reduzido (2v2)'],note:'Boa energia.'},
+  {date:'07/04/2025',class:'F4 - Teste',level:'Intermédio',theme:'Remates Aéreos',exercises:['Decisão víbora/bandeja','Domínio da rede','Jogo com paragens do treinador'],note:'Grupo a evoluir bem.'},
+  {date:'14/04/2025',class:'M6 - Teste',level:'Iniciante',theme:'Serviço e Rede',exercises:['Serviço e ataque 3ª bola','Padrões paralelo e cruzado'],note:''},
+  {date:'14/04/2025',class:'F4 - Teste',level:'Intermédio',theme:'Backhand e Parede',exercises:['Aquecimento com bounce','Introdução à parede'],note:''},
+  {date:'21/04/2025',class:'F4 - Teste',level:'Intermédio',theme:'Preparação de Jogo',exercises:['Análise de vídeo + replicação de padrões','Simulação de jogo completo'],note:''},
+];
+
+// ─── ATTENDANCE DATA ──────────────────────────
+const WEEKS = ['7 Abr','14 Abr','21 Abr','28 Abr'];
+const ATT = {};
+['N5/6 | Ter_18H','N3/4 | Ter_19H','Terça, 20H','Quarta, 19H','Quarta, 20H','Quarta, 21H','Sexta, 16H','Sexta, 17H','Kids | Sex_18H','N3/4 | Sex_20H'].forEach(cls => {
+  const studs = STUDENTS.filter(s => s.class === cls);
+  let seed = cls.length;
+  ATT[cls] = studs.slice(0,6).map(s => ({
+    name: s.name,
+    records: WEEKS.map(()=>{ seed=(seed*1103515245+12345)&0x7fffffff; return ['P','P','P','A','L'][seed%5]; })
+  }));
+  if(!ATT[cls].length) ATT[cls] = [{name:'Sem alunos nesta turma',records:['P','P','P','P']}];
+});
+
+// ─── HELPERS ───────────────────────────────────
+const levelBadge = l => ({Beginner:'b-green',Iniciante:'b-green',Intermediate:'b-blue','Intermédio':'b-blue',Advanced:'b-coral','Avançado':'b-coral',Competition:'b-purple','Competição':'b-purple',Kids:'b-blue'}[l]||'b-gray');
+const avClass = name => 'av-'+(name.charCodeAt(0)%5);
+const initials = name => name.split(' ').map(p=>p[0]).join('').slice(0,2).toUpperCase();
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+// ─── TABS ───────────────────────────────────────
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active',['dashboard','students','schedule','attendance','sessions','exercises','setup'][i]===t);
+  });
+  document.querySelectorAll('.panel').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  const renders = {students:renderStudents,schedule:renderSchedule,attendance:renderAttendance,sessions:renderSessions,exercises:renderExercises};
+  if(renders[t]) renders[t]();
+}
+
+// ─── DASHBOARD ─────────────────────────────────
+function renderDashboard() {
+  const L_ = L();
+  const dowMap = {'Sunday':0,'Monday':1,'Tuesday':2,'Wednesday':3,'Thursday':4,'Friday':5,'Saturday':6};
+  // Find today's schedule key regardless of language
+  const todayIdx = new Date().getDay();
+  const engDays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const todayEng = engDays[todayIdx];
+  const todayDisplay = L_.dayNames[todayIdx === 0 ? 6 : todayIdx - 1] || todayEng;
+  document.getElementById('today-day').textContent = todayDisplay;
+
+  const todayClasses = SCHEDULE[todayEng] || [];
+  const el = document.getElementById('today-classes');
+  if(!todayClasses.length) {
+    el.innerHTML = `<div style="font-size:13px;color:var(--gray-600);padding:8px 0">${L_.noClassesToday}</div>`;
+  } else {
+    el.innerHTML = todayClasses.map(c=>{
+      const enrolled = STUDENTS.filter(s=>s.class===c.name).length;
+      const free = Math.max(0, c.students - enrolled);
+      const freeLabel = L_.spotsFree(free);
+      const freeBadge = free===0?'b-coral':free===1?'b-amber':'b-green';
+      return `<div class="class-row">
+        <span class="class-time">${c.time}</span>
+        <span class="class-name">${c.name}</span>
+        <span class="badge ${freeBadge}">${freeLabel}</span>
+        <span class="badge ${levelBadge(c.level)}">${L_.levelNames[c.level]||c.level}</span>
+        ${(c.court||c.club) ? `<span class="badge b-gray">${[c.court?L_.court+' '+c.court:'',c.club||''].filter(Boolean).join(' · ')}</span>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  // Support both PT and EN level names from Sheets
+  const allLevelValues = [...new Set(STUDENTS.map(s=>s.level).filter(Boolean))];
+  const levels = allLevelValues.length ? allLevelValues : ['Iniciante','Intermédio','Avançado','Competição','Kids'];
+  document.getElementById('level-overview').innerHTML = levels.map(l=>{
+    const n = STUDENTS.filter(s=>s.level===l).length;
+    if(!n) return '';
+    return `<div class="student-item">
+      <div class="avatar ${avClass(l)}">${(L_.levelNames[l]||l)[0]}</div>
+      <div style="flex:1"><div class="s-name">${L_.levelNames[l]||l}</div></div>
+      <span class="badge ${levelBadge(l)}">${L_.studentCountFn(n)}</span>
+    </div>`;
+  }).join('');
+
+  // update stat labels
+  document.querySelector('#d-students').closest('.stat').querySelector('.l').textContent = L_.statStudents;
+  document.querySelector('#d-students').closest('.stat').querySelector('.sub').textContent = L_.acrossLevels(allLevelValues.length || levels.length);
+  document.querySelector('#d-classes').closest('.stat').querySelector('.l').textContent = L_.statClasses;
+  document.querySelector('#d-classes').closest('.stat').querySelector('.sub').textContent = L_.days5;
+  document.querySelector('#d-att').closest('.stat').querySelector('.l').textContent = L_.statAtt;
+  document.querySelector('#d-att').closest('.stat').querySelector('.sub').textContent = L_.last4;
+  document.querySelector('#d-sessions').closest('.stat').querySelector('.l').textContent = L_.statSessions;
+  document.querySelector('#d-sessions').closest('.stat').querySelector('.sub').textContent = L_.thisMonth;
+  document.querySelector('.card-title[data-today]') && (document.querySelector('.card-title[data-today]').childNodes[0].textContent = L_.todayClasses+' ');
+}
+
+// ─── STUDENTS ─────────────────────────────────
+function renderStudents() {
+  const L_ = L();
+  const filter = document.getElementById('filter-level').value;
+  const list = filter ? STUDENTS.filter(s=>s.level===filter) : STUDENTS;
+  document.getElementById('student-count-label').textContent = L_.studentCountFn(list.length);
+  document.getElementById('student-list').innerHTML = list.map(s=>`
+    <div class="card" style="padding:12px 16px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar ${avClass(s.name)}">${initials(s.name)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="s-name">${s.name}</span>
+            <span class="badge ${levelBadge(s.level)}">${L_.levelNames[s.level]||s.level}</span>
+          </div>
+          <div class="s-sub">${s.class} · ${s.notes}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" style="width:${s.att}%"></div></div>
+            <span class="prog-num">${s.att}%</span>
+          </div>
+          <div style="font-size:10px;color:var(--gray-600);margin-top:2px">${L_.attendance}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── SCHEDULE ─────────────────────────────────
+function renderSchedule() {
+  const L_ = L();
+  const filter = document.getElementById('filter-day').value;
+  const engDayOrder = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+  const ptDayOrder  = ['Segunda','Terça','Quarta','Quinta','Sexta'];
+  const days_ = filter ? [filter] : engDayOrder;
+  // Build display labels for days
+  document.getElementById('schedule-view').innerHTML = days_.map((day,di)=>{
+    const displayDay = lang==='pt' ? ptDayOrder[di] : day;
+    return `<div class="day-lbl">${displayDay}</div>
+    ${(SCHEDULE[day]||[]).map(c=>{
+      const enrolled = STUDENTS.filter(s=>s.class===c.name).length;
+      const free = Math.max(0, c.students - enrolled);
+      const freeLabel = L_.spotsFree(free);
+      const freeBadge = free===0?'b-coral':free===1?'b-amber':'b-green';
+      return `<div class="class-row">
+        <span class="class-time">${c.time}</span>
+        <span class="class-name">${c.name}</span>
+        <span class="badge ${freeBadge}">${freeLabel}</span>
+        <span class="badge ${levelBadge(c.level)}">${L_.levelNames[c.level]||c.level}</span>
+        ${(c.court||c.club) ? `<span class="badge b-gray">${[c.court?L_.court+' '+c.court:'',c.club||''].filter(Boolean).join(' · ')}</span>` : ''}
+      </div>`;
+    }).join('')}`;
+  }).join('');
+  // update day filter options
+  const sel = document.getElementById('filter-day');
+  sel.options[0].textContent = L_.allDays;
+  engDayOrder.forEach((d,i) => { if(sel.options[i+1]) sel.options[i+1].textContent = lang==='pt' ? ptDayOrder[i] : d; });
+}
+
+// ─── ATTENDANCE ────────────────────────────────
+function renderAttendance() {
+  const cls = document.getElementById('att-class').value;
+  const data = ATT[cls] || [];
+  
+  // Alert for low attendance
+  const alert = document.getElementById('att-alert');
+  const atRisk = data.filter(r => r.records.filter(x=>x==='A').length >= 2);
+  if(atRisk.length) {
+    alert.style.display='block';
+    alert.textContent = L().atRisk(atRisk.map(r=>r.name.split(' ')[0]).join(', '));
+  } else { alert.style.display='none'; }
+
+  const weeks4 = (data._weeks) || WEEKS;
+  const el = document.getElementById('att-grid');
+  el.innerHTML = `<table class="att-table">
+    <thead><tr>
+      <th>${L().attStudent}</th>
+      ${weeks4.map(w=>`<th>${w}</th>`).join('')}
+      <th>${L().attRate}</th>
+    </tr></thead>
+    <tbody>${data.map((row,si)=>{
+      const pct = Math.round(row.records.filter(r=>r==='P').length/row.records.length*100);
+      return `<tr>
+        <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar ${avClass(row.name)}" style="width:26px;height:26px;font-size:10px">${initials(row.name)}</div>${row.name.split(' ')[0]}</div></td>
+        ${row.records.slice(0,weeks4.length).map((r,ri)=>`<td><div class="att-dot att-${r.toLowerCase()}" onclick="toggleAtt('${cls}',${si},${ri})">${r==='P'?'✓':r==='A'?'✗':'L'}</div></td>`).join('')}
+        <td><span class="badge ${pct>=85?'b-green':pct>=70?'b-amber':'b-coral'}">${pct}%</span></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+
+function toggleAtt(cls,si,ri){
+  const cycle = {P:'A',A:'L',L:'P'};
+  ATT[cls][si].records[ri] = cycle[ATT[cls][si].records[ri]];
+  renderAttendance();
+}
+
+// ─── SESSIONS ─────────────────────────────────
+function renderSessions() {
+  const filter = document.getElementById('filter-session-class').value;
+  const list = filter ? SESSIONS.filter(s=>s.class===filter) : SESSIONS;
+  document.getElementById('session-list').innerHTML = list.length ? list.map(s=>`
+    <div class="session-item">
+      <div class="session-hd">
+        <span class="badge ${levelBadge(s.level)}">${s.level}</span>
+        <span style="font-size:13px;font-weight:600">${s.class}</span>
+        <span class="session-date">${s.date}</span>
+        <span class="badge b-gray">${s.theme}</span>
+      </div>
+      <div class="session-exercises">${L().exercisesLabel} ${s.exercises.join(' · ')}</div>
+      ${s.note?`<div class="session-note">${s.note}</div>`:''}
+    </div>`).join('') : '<div style="font-size:13px;color:var(--gray-600);padding:12px 0">No sessions logged yet for this class</div>';
+}
+
+// ─── EXERCISES ────────────────────────────────
+function renderExercises() {
+  const level = document.getElementById('ex-level').value;
+  // Try exact match first, then try mapping through levelNames
+  let exs = EXERCISES[level];
+  if (!exs) {
+    // Find key by checking if any EXERCISES key matches via levelNames
+    const allKeys = Object.keys(EXERCISES);
+    const match = allKeys.find(k => k === level || L().levelNames[k] === level || L().levelNames[level] === k);
+    exs = match ? EXERCISES[match] : [];
+  }
+  document.getElementById('exercise-list').innerHTML = exs.map(e=>`
+    <div class="ex-item">
+      <div class="ex-header"><span class="ex-name">${e.name}</span><span class="ex-dur">${e.dur}</span></div>
+      <div class="ex-desc">${e.desc}</div>
+      <div class="ex-tags">${e.focus.map(f=>`<span class="ex-tag">${f}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ─── GOOGLE SHEETS ────────────────────────────
+let sheetsUrl = localStorage.getItem('padel_sheets_url') || '';
+
+function setConnectedUI(msg) {
+  document.getElementById('sheets-dot').classList.add('connected');
+  document.getElementById('sheets-label').textContent = L().connectedTo;
+  document.getElementById('setup-dot').className = 'dot connected';
+  document.getElementById('setup-status').textContent = msg;
+}
+
+async function fetchSheet(tab) {
+  if (!sheetsUrl) return null;
+  try {
+    const r = await fetch(sheetsUrl + '?sheet=' + encodeURIComponent(tab));
+    const text = await r.text();
+    let json;
+    try { json = JSON.parse(text); } catch(e) {
+      console.error('fetchSheet(' + tab + ') — resposta não é JSON:', text.slice(0,200));
+      return { _erro: 'Resposta inválida (não é JSON): ' + text.slice(0,100) };
+    }
+    // O Apps Script retorna {erro:...} mesmo com HTTP 200
+    if (json && json.erro) {
+      console.warn('fetchSheet(' + tab + ') — erro do servidor:', json.erro);
+      return { _erro: json.erro };
+    }
+    if (!Array.isArray(json)) {
+      console.warn('fetchSheet(' + tab + ') — esperava array, recebeu:', typeof json);
+      return { _erro: 'Formato inesperado: ' + JSON.stringify(json).slice(0,80) };
+    }
+    console.log('fetchSheet(' + tab + ') — ' + json.length + ' linhas carregadas');
+    return json;
+  } catch(e) {
+    console.error('fetchSheet(' + tab + ') — erro de rede:', e.message);
+    return { _erro: 'Erro de rede: ' + e.message };
+  }
+}
+
+function showLoadingBanner() {
+  const banner = document.createElement('div');
+  banner.id = 'load-banner';
+  banner.style.cssText = 'position:fixed;top:56px;left:0;right:0;background:var(--green-mid);color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:600;z-index:200;';
+  banner.innerHTML = `<span class="spinner" style="border-color:rgba(255,255,255,.4);border-top-color:#fff;margin-right:8px"></span> ${L().loadingData}`;
+  document.body.appendChild(banner);
+}
+function hideLoadingBanner() {
+  const b = document.getElementById('load-banner');
+  if (b) b.remove();
+}
+
+// Map Sheets row objects → app format, tolerating any column name casing
+function normaliseStudents(rows) {
+  return rows.filter(r => r['Nome Completo'] || r['Nome'] || r['Full Name'] || r['Name']).map(r => ({
+    name:  r['Nome Completo'] || r['Nome'] || r['Full Name'] || r['Name'] || '',
+    level: r['Nível'] || r['N\u00edvel'] || r['Nivel'] || r['Level'] || r['level'] || 'Iniciante',
+    class: r['Turma'] || r['Class'] || r['class'] || '',
+    club:  r['🟢 Clube (auto)'] || r['Clube (auto)'] || r['Clube'] || r['Club'] || r['club'] || '',
+    att:   parseInt(r['Assiduidade'] || r['Attendance'] || r['Att'] || '85') || 85,
+    notes: r['Notas'] || r['Notes'] || r['notes'] || '',
+    phone: r['Telefone'] || r['Phone'] || r['phone'] || '',
+    active: (r['Ativo'] || r['Active'] || 'Sim').toString().trim(),
+  })).filter(s => s.name && s.name.toString().trim() !== '' && s.name !== 'undefined' && s.active !== 'Não' && s.active !== 'No' && s.active !== 'false');
+}
+
+function normaliseClasses(rows) {
+  // PT day names → EN keys used internally
+  const ptToEn = {'Segunda':'Monday','Terça':'Tuesday','Quarta':'Wednesday','Quinta':'Thursday','Sexta':'Friday','Sábado':'Saturday','Domingo':'Sunday'};
+  const sched = {};
+  rows.filter(r => r['Nome da Turma'] || r['Nome Turma'] || r['Class Name'] || r['name']).forEach(r => {
+    const dayRaw = r['Dia'] || r['Day'] || r['day'] || '';
+    const day = ptToEn[dayRaw] || dayRaw; // convert PT → EN key
+    const name  = r['Nome da Turma'] || r['Nome Turma'] || r['Class Name'] || r['name'] || '';
+    const level = r['Nível'] || r['N\u00edvel'] || r['Nivel'] || r['Level'] || r['level'] || 'Iniciante';
+    const time  = r['Hora'] || r['Time'] || r['time'] || '';
+    const court = r['Campo Nº'] || r['Campo'] || r['Court'] || r['court'] || '1';
+    const club  = r['🟢 Clube (auto)'] || r['Clube (auto)'] || r['Clube'] || r['Club'] || r['club'] || '';
+    const max   = parseInt(r['Nº Max'] || r['Nº Max Alunos'] || r['Max Students'] || r['max'] || '4') || 4;
+    if (!day || !name) return;
+    if (!sched[day]) sched[day] = [];
+    sched[day].push({ time, name, level, students: max, court, club });
+  });
+  Object.keys(sched).forEach(d => sched[d].sort((a,b) => a.time.localeCompare(b.time)));
+  return sched;
+}
+
+function normaliseAttendance(rows) {
+  const byClass = {};
+  rows.forEach(r => {
+    const cls    = r['🟢 Turma (auto)'] || r['Turma (auto)'] || r['Turma'] || r['Class'] || r['class'] || '';
+    const name   = r['🟢 Nome (auto)'] || r['Nome (auto)'] || r['Nome do Aluno'] || r['Student Name'] || r['Student'] || r['name'] || '';
+    const rawStatus = (r['Estado'] || r['Faltas'] || r['Status'] || r['status'] || 'P').toString().toUpperCase().trim();
+    // Map F→A (Falta→Absent) and A→L (Atraso→Late) for display dots
+    const statusMap = {'P':'P','F':'A','A':'L'};
+    const status = statusMap[rawStatus] || ((['P','A','L'].includes(rawStatus)) ? rawStatus : 'P');
+    const date   = excelDateToStr(r['Data'] || r['Date'] || r['date'] || '');
+    if (!cls || !name) return;
+    if (!byClass[cls]) byClass[cls] = {};
+    if (!byClass[cls][name]) byClass[cls][name] = [];
+    byClass[cls][name].push({ date, status });
+  });
+
+  // Convert to ATT format: { className: [ {name, records:[]} ] }
+  const result = {};
+  Object.keys(byClass).forEach(cls => {
+    const students = byClass[cls];
+    // Get unique sorted dates as week labels
+    const allDates = [...new Set(Object.values(students).flat().map(x=>x.date))].sort();
+    const weekLabels = allDates.slice(-4); // last 4 sessions
+    result[cls] = Object.keys(students).map(name => ({
+      name,
+      records: weekLabels.map(d => {
+        const found = students[name].find(x => x.date === d);
+        return found ? found.status : 'P';
+      })
+    }));
+    // Store week labels for this class
+    result[cls]._weeks = weekLabels.length ? weekLabels.map(d => {
+      const parts = d.toString().split('-');
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}` : d;
+    }) : ['Wk 1','Wk 2','Wk 3','Wk 4'];
+  });
+  return result;
+}
+
+function excelDateToStr(val) {
+  if (!val) return '';
+  if (typeof val === 'string') {
+    // ISO: 2025-04-06T23:00:00.000Z → 06/04/2025
+    const iso = val.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return iso[3]+'/'+iso[2]+'/'+iso[1];
+    // Already DD/MM/YYYY
+    if (val.match(/^\d{2}\/\d{2}\/\d{4}/)) return val;
+    // YYYY-MM-DD
+    const ymd = val.match(/^(\d{4})\/(\d{2})\/(\d{2})/);
+    if (ymd) return ymd[3]+'/'+ymd[2]+'/'+ymd[1];
+    return val;
+  }
+  // Date object
+  if (val && typeof val === 'object' && typeof val.getTime === 'function') {
+    const d = new Date(val);
+    return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  }
+  // Excel serial
+  if (typeof val === 'number' && val > 40000) {
+    const d = new Date(Math.round((val - 25569) * 86400 * 1000));
+    return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear();
+  }
+  return String(val);
+}
+
+function normaliseSessions(rows) {
+  return rows.filter(r => r['Data'] || r['Date'] || r['date']).map(r => ({
+    date:  excelDateToStr(r['Data'] || r['Date'] || r['date'] || ''),
+    class: r['Turma'] || r['Class'] || r['class'] || '',
+    level: r['Nível'] || r['Level'] || r['level'] || '',
+    theme: r['Tema/Foco'] || r['Foco / Tema'] || r['Focus / Theme'] || r['Theme'] || r['theme'] || '',
+    exercises: [
+      r['Exercício 1'] || r['Exercise 1'] || r['Exercicio 1'],
+      r['Exercício 2'] || r['Exercise 2'] || r['Exercicio 2'],
+      r['Exercício 3'] || r['Exercise 3'] || r['Exercicio 3'],
+    ].filter(Boolean),
+    note: r['Notas do Treinador'] || r['Notas do treino'] || r['Coach Notes'] || r['Notes'] || r['note'] || '',
+  }));
+}
+
+async function loadFromSheets() {
+  if (!sheetsUrl) return;
+  showLoadingBanner();
+
+  try {
+    // Fetch all tabs — only PT names (your Apps Script only accepts these)
+    const tryFetch = async (tab) => {
+      const r = await fetchSheet(tab);
+      if (!r) return null;
+      if (r._erro) { console.warn('Tab ' + tab + ' erro:', r._erro); return null; }
+      return r;
+    };
+    const [studRows, classRows, attRows, sessRows] = await Promise.all([
+      tryFetch('Alunos'),
+      tryFetch('Turmas'),
+      tryFetch('Presenças'),
+      tryFetch('Sessões'),
+    ]);
+
+    let loaded = 0;
+
+    if (studRows && studRows.length) {
+      const s = normaliseStudents(studRows);
+      if (s.length) { STUDENTS.length = 0; s.forEach(x => STUDENTS.push(x)); loaded++; }
+    }
+
+    if (classRows && classRows.length) {
+      const sched = normaliseClasses(classRows);
+      if (Object.keys(sched).length) {
+        Object.keys(SCHEDULE).forEach(k => delete SCHEDULE[k]);
+        Object.assign(SCHEDULE, sched);
+        loaded++;
+        // Update attendance class dropdown
+        const allClasses = [...new Set(STUDENTS.map(s=>s.class).filter(Boolean))].sort();
+        const sel = document.getElementById('att-class');
+        sel.innerHTML = allClasses.map(c=>`<option value="${c}">${c}</option>`).join('');
+        const selSess = document.getElementById('filter-session-class');
+        selSess.innerHTML = '<option value="" id="opt-all-classes">Todas as turmas</option>' + allClasses.map(c=>`<option value="${c}">${c}</option>`).join('');
+      }
+    }
+
+    if (attRows && attRows.length) {
+      const att = normaliseAttendance(attRows);
+      if (Object.keys(att).length) {
+        Object.keys(ATT).forEach(k => delete ATT[k]);
+        Object.assign(ATT, att);
+        loaded++;
+      }
+    }
+
+    if (sessRows && sessRows.length) {
+      const sess = normaliseSessions(sessRows);
+      if (sess.length) { SESSIONS.length = 0; sess.forEach(x => SESSIONS.push(x)); loaded++; }
+    }
+
+    setConnectedUI(`${L().connectedTo} ✓ — ${L().studentCountFn(STUDENTS.length)} carregados`);
+
+    // Update stats
+    document.getElementById('d-students').textContent = STUDENTS.length;
+    const totalClasses = Object.values(SCHEDULE).reduce((a,b)=>a+b.length,0);
+    document.getElementById('d-classes').textContent = totalClasses;
+    document.getElementById('d-sessions').textContent = SESSIONS.length;
+    // Calculate avg attendance from ATT data
+    let totalRec=0, totalP=0;
+    Object.values(ATT).forEach(cls => cls.forEach && cls.forEach(s => { if(Array.isArray(s.records)) { totalRec+=s.records.length; totalP+=s.records.filter(r=>r==='P').length; }}));
+    document.getElementById('d-att').textContent = totalRec ? Math.round(totalP/totalRec*100)+'%' : '—';
+
+    // Re-render everything with live data + update all translations
+    renderAll();
+
+    if (loaded === 0) {
+      hideLoadingBanner();
+      document.getElementById('load-banner') && document.getElementById('load-banner').remove();
+      // Show which tabs failed
+      const tabStatus = [
+        ['Alunos', studRows],
+        ['Turmas', classRows],
+        ['Presenças', attRows],
+        ['Sessões', sessRows],
+      ].map(([name, data]) => name + ': ' + (data ? data.length + ' linhas' : '❌ sem dados')).join(' | ');
+      showError('Ligado mas sem dados válidos. Estado das tabs — ' + tabStatus);
+    }
+  } catch(e) {
+    showError('Erro ao carregar dados: ' + e.message);
+  } finally {
+    hideLoadingBanner();
+  }
+}
+
+function showError(msg) {
+  const b = document.createElement('div');
+  b.style.cssText = 'position:fixed;top:56px;left:0;right:0;background:#A32D2D;color:#fff;text-align:center;padding:8px;font-size:13px;z-index:200;cursor:pointer;';
+  b.textContent = '⚠ ' + msg + '  (click to dismiss)';
+  b.onclick = () => b.remove();
+  document.body.appendChild(b);
+}
+
+function saveSheetsUrl() {
+  sheetsUrl = document.getElementById('sheets-url').value.trim();
+  localStorage.setItem('padel_sheets_url', sheetsUrl);
+  document.getElementById('connection-result').innerHTML = '<span style="color:var(--green-dark)">✓ URL guardado — recarrega a app para carregar os teus dados</span>';
+}
+
+async function testSheetsConnection() {
+  const url = document.getElementById('sheets-url').value.trim();
+  const res = document.getElementById('connection-result');
+  if (!url) {
+    res.innerHTML = '<span style="color:#A32D2D">Introduz primeiro o URL do Apps Script</span>';
+    return;
+  }
+  if (!url.includes('script.google.com')) {
+    res.innerHTML = '<span style="color:#A32D2D">O URL não parece ser um Apps Script válido. Deve começar por https://script.google.com/...</span>';
+    return;
+  }
+  res.innerHTML = '<span class="spinner"></span> A testar ligação ao Google Sheets...';
+  try {
+    const tempUrl = url;
+    const r = await fetch(tempUrl + '?sheet=Alunos');
+    const text = await r.text();
+    let json;
+    try { json = JSON.parse(text); } catch(e) {
+      res.innerHTML = '<span style="color:#A32D2D">✗ O servidor respondeu mas não com JSON válido.<br>Verifica se o Apps Script está implementado correctamente como Web App.<br>Resposta recebida: <code>' + text.slice(0,120) + '</code></span>';
+      return;
+    }
+    if (json && json.erro) {
+      res.innerHTML = '<span style="color:#A32D2D">✗ O Apps Script respondeu com erro: <strong>' + json.erro + '</strong><br>Confirma que a tab "Alunos" existe no teu Google Sheet.</span>';
+      return;
+    }
+    if (!Array.isArray(json)) {
+      res.innerHTML = '<span style="color:#A32D2D">✗ Resposta inesperada: ' + JSON.stringify(json).slice(0,100) + '</span>';
+      return;
+    }
+    // Sucesso!
+    sheetsUrl = tempUrl;
+    localStorage.setItem('padel_sheets_url', tempUrl);
+    document.getElementById('sheets-url').value = tempUrl;
+    res.innerHTML = '<span style="color:var(--green-dark)">✓ Ligado com sucesso! ' + json.length + ' alunos encontrados. A carregar todos os dados...</span>';
+    await loadFromSheets();
+  } catch(e) {
+    if (e.message.includes('Failed to fetch') || e.message.includes('NetworkError') || e.message.includes('CORS')) {
+      res.innerHTML = '<span style="color:#A32D2D">✗ Erro de CORS/Rede.<br>Solução: no Apps Script vai a <strong>Implementar → Gerir implementações</strong> → edita → muda "Quem tem acesso" para <strong>"Qualquer pessoa"</strong> → clica "Implementar".</span>';
+    } else {
+      res.innerHTML = '<span style="color:#A32D2D">✗ Erro: ' + e.message + '</span>';
+    }
+  }
+}
+
+// ─── AI ────────────────────────────────────────
+async function askAI(ctx) {
+  const map = { dash:['ai-dash-in','ai-dash-out'], stu:['ai-stu-in','ai-stu-out'], att:['ai-att-in','ai-att-out'], sess:['ai-sess-in','ai-sess-out'], ex:['ai-ex-in','ai-ex-out'] };
+  const [inId, outId] = map[ctx];
+  const input = document.getElementById(inId);
+  const out = document.getElementById(outId);
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  out.classList.remove('ai-placeholder');
+  out.innerHTML = '<span class="spinner"></span> A pensar...';
+
+  const level = ctx==='ex' ? (document.getElementById('ex-level')||{value:'Intermediate'}).value : '';
+  const cls   = ctx==='att' ? (document.getElementById('att-class')||{value:''}).value : '';
+
+  // Build a rich context string from real loaded data
+  const studentSummary = STUDENTS.slice(0,20).map(s=>`${s.name} (${s.level}, ${s.class}, ${s.att}% att, notes: ${s.notes})`).join('; ');
+  const system = `És um assistente especialista de treinador de padel. O treinador tem ${STUDENTS.length} alunos em ${Object.values(SCHEDULE).reduce((a,b)=>a+b.length,0)} turmas, em 5 níveis: Iniciante, Intermédio, Avançado, Competição, Kids. Dados dos alunos: ${studentSummary}. Responde sempre em português. Dá conselhos práticos e específicos. Máximo 5 frases ou uma lista curta. Sem introduções desnecessárias.`;
+
+  const userMsg = ctx==='ex' ? `Level: ${level}. Request: ${q}`
+    : ctx==='att' ? `Class: ${cls}. Question: ${q}`
+    : ctx==='sess' ? `Planeamento de sessão: ${q}. Formato: Tema → Aquecimento (tempo) → Drills com tempos → Retorno à calma.`
+    : q;
+
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:1000, system, messages:[{role:'user',content:userMsg}] })
+    });
+    const data = await r.json();
+    const text = data.content?.map(b=>b.text||'').join('') || 'Sem resposta.';
+    out.innerHTML = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  } catch(e) {
+    out.innerHTML = '<span style="color:#A32D2D">Erro de ligação. Tenta novamente.</span>';
+  }
+}
+
+// ─── INIT ─────────────────────────────────────
+(async () => {
+  // Set language button correctly: if lang=pt, show 'EN' (to switch to EN)
+  document.getElementById('lang-btn').textContent = lang==='en' ? 'PT' : 'EN';
+  // Render everything in correct language immediately
+  renderAll();
+  // Load from Sheets if URL saved
+  if (sheetsUrl) {
+    document.getElementById('sheets-url').value = sheetsUrl;
+    setConnectedUI(L().loadingData);
+    await loadFromSheets();
+    // After loading, re-apply all translations (loadFromSheets only re-renders panels)
+    renderAll();
+  }
+})()
+</script>
+</body>
+</html>
