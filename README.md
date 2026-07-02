@@ -59,6 +59,12 @@ Abrir:
 
 `http://127.0.0.1:8000/padel_coach_app.html`
 
+Também existe `index.html`, por isso `http://127.0.0.1:8000/` redireciona para a app.
+
+## Vercel
+
+O projeto é uma app estática. O ficheiro `vercel.json` encaminha o domínio raiz `/` para `padel_coach_app.html`, evitando erro 404 quando se abre o URL principal do deploy.
+
 ## Google Sheets
 
 A app lê e escreve através de um Google Apps Script publicado como Web App. O URL e o token são guardados apenas no `localStorage` do browser.
