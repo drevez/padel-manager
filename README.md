@@ -89,6 +89,18 @@ Para alterar emails permitidos, edita `allowedEmails` em `padel_coach_app.html`.
 
 Nota importante: Google Login na app impede o uso normal e evita carregar dados antes do login, mas a whitelist continua no browser. Para máxima proteção, a próxima evolução deve mover as chamadas ao Google Sheets para uma API no servidor.
 
+## Multi-app
+
+Depois do Google Login, a app pode apresentar uma lista de apps/organizações disponíveis por email.
+
+Neste momento:
+
+- `marisarevez@gmail.com` entra diretamente em `Padel Coach Daniela`.
+- `daniela.c.revez@gmail.com` entra diretamente em `Padel Coach Daniela`.
+- `danielasousacoutinho@gmail.com` vê um seletor de apps.
+
+As apps estão configuradas em `APP_CONFIGS` dentro de `padel_coach_app.html`. Cada app pode ter o seu próprio Google Sheet, Apps Script URL e lista de emails permitidos. A segunda app existe como placeholder e fica desativada até ter configurações próprias.
+
 ## Google Sheets
 
 A app lê e escreve através de um Google Apps Script publicado como Web App. O URL e o token são guardados apenas no `localStorage` do browser.

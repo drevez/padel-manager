@@ -53,6 +53,15 @@ body.locked { overflow: hidden; }
 .login-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-200); font-size: 11px !important; }
 .google-login-slot { min-height: 44px; display: flex; align-items: center; justify-content: center; margin: 14px 0 8px; }
 .login-user { font-size: 12px; color: var(--gray-600); margin-right: 4px; }
+.app-picker { display: none; margin-top: 16px; }
+.app-picker.open { display: block; }
+.app-picker-title { font-size: 12px; font-weight: 800; color: var(--gray-900); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }
+.app-choice { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; text-align: left; }
+.app-choice:hover { border-color: var(--green-mid); background: var(--green-pale); }
+.app-choice-name { font-size: 14px; font-weight: 800; color: var(--gray-900); }
+.app-choice-desc { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+.app-choice-disabled { opacity: .55; cursor: not-allowed; }
+.active-app-pill { font-size: 12px; font-weight: 700; color: var(--green-dark); background: var(--green-light); padding: 5px 9px; border-radius: 999px; }
 
 /* TABS */
 .tabs { background: var(--white); border-bottom: 1px solid var(--gray-300); padding: 0 24px; display: flex; gap: 2px; overflow-x: auto; }
@@ -610,6 +619,10 @@ body {
     <div class="login-brand">padel<span>coach</span></div>
     <p>Área privada. Entra com uma conta Google autorizada para carregar dados, presenças, alunos, packs e calendário.</p>
     <div class="google-login-slot" id="google-login-button"></div>
+    <div class="app-picker" id="app-picker">
+      <div class="app-picker-title">Escolhe a app</div>
+      <div id="app-picker-list"></div>
+    </div>
     <div class="login-error" id="login-error"></div>
     <p class="login-note">Acesso permitido apenas para emails autorizados. Se o botão Google não aparecer, configura o Google Client ID.</p>
   </div>
@@ -621,6 +634,7 @@ body {
   <div class="logo">padel<span>coach</span></div>
   <div style="display:flex;align-items:center;gap:10px">
     <button onclick="toggleLang()" id="lang-btn" class="btn" style="padding:5px 12px;font-size:12px;font-weight:700;min-width:40px">EN</button>
+    <span class="active-app-pill" id="active-app-label" style="display:none"></span>
     <span class="login-user" id="login-user"></span>
     <button onclick="logoutApp()" id="logout-btn" class="btn" style="padding:5px 12px;font-size:12px;font-weight:700">Sair</button>
     <div class="sheets-status">
@@ -1230,6 +1244,7 @@ const AUTH_CONFIG = {
   enabled: true,
   sessionKey: 'padel_auth_ok',
   userKey: 'padel_auth_user',
+  appKey: 'padel_active_app',
   // Criar em Google Cloud Console > APIs & Services > Credentials > OAuth client ID.
   // Exemplo: '1234567890-abc.apps.googleusercontent.com'
   googleClientId: '59947087914-ru4h3vd4idgnjb5gcgppl1ghhlkf419v.apps.googleusercontent.com',
@@ -1239,6 +1254,31 @@ const AUTH_CONFIG = {
     'danielasousacoutinho@gmail.com'
   ]
 };
+const APP_CONFIGS = [
+  {
+    id: 'daniela-padel',
+    name: 'Padel Coach Daniela',
+    description: 'Gestão principal de alunos, turmas, packs e presenças',
+    sheetsUrl: 'https://docs.google.com/spreadsheets/d/1Q1-5lIrgYSYZAdpHP0Zv4PmsDBhIovm3QIOBQZqj8Uw/edit?usp=sharing',
+    writeUrl: 'https://script.google.com/macros/s/AKfycbxDIq8hbTdFaMJwrUBifflNjEbRvBu0Fn1iBFtZpVQNAtQJDgxLqc9kwgfRUDtR-KSLBQ/exec',
+    allowedEmails: [
+      'marisarevez@gmail.com',
+      'daniela.c.revez@gmail.com',
+      'danielasousacoutinho@gmail.com'
+    ],
+  },
+  {
+    id: 'segunda-app',
+    name: 'Segunda app',
+    description: 'Reservada para outra escola/cliente quando tiver Google Sheets próprio',
+    sheetsUrl: '',
+    writeUrl: '',
+    allowedEmails: [
+      'danielasousacoutinho@gmail.com'
+    ],
+    disabled: true,
+  }
+];
 
 function decodeJwtPayload(token) {
   const payload = token.split('.')[1] || '';
@@ -1257,26 +1297,50 @@ function currentUserEmail() {
   return sessionStorage.getItem(AUTH_CONFIG.userKey) || '';
 }
 
+function currentAppId() {
+  return sessionStorage.getItem(AUTH_CONFIG.appKey) || '';
+}
+
+function currentAppConfig() {
+  const appId = currentAppId();
+  return APP_CONFIGS.find(app => app.id === appId) || null;
+}
+
+function appsForEmail(email) {
+  return APP_CONFIGS.filter(app => app.allowedEmails.includes(email));
+}
+
 function isGoogleClientConfigured() {
   return AUTH_CONFIG.googleClientId && !AUTH_CONFIG.googleClientId.includes('COLOCA_AQUI');
 }
 
 function setAuthUI() {
-  const locked = !isAuthenticated();
+  const locked = !isAuthenticated() || !currentAppConfig();
   document.body.classList.toggle('locked', locked);
   document.getElementById('app-shell')?.classList.toggle('locked', locked);
   document.getElementById('login-gate')?.classList.toggle('open', locked);
   const user = currentUserEmail();
   const userEl = document.getElementById('login-user');
   if (userEl) userEl.textContent = user;
+  const app = currentAppConfig();
+  const appEl = document.getElementById('active-app-label');
+  if (appEl) {
+    appEl.textContent = app ? app.name : '';
+    appEl.style.display = app ? '' : 'none';
+  }
   const logoutBtn = document.getElementById('logout-btn');
   if (logoutBtn) logoutBtn.style.display = locked ? 'none' : '';
-  if (locked) renderGoogleLogin();
+  if (locked) {
+    if (user && !app) renderAppPicker(user);
+    else renderGoogleLogin();
+  }
 }
 
 function renderGoogleLogin() {
   const error = document.getElementById('login-error');
   const target = document.getElementById('google-login-button');
+  document.getElementById('app-picker')?.classList.remove('open');
+  if (target) target.style.display = '';
   if (!target || !window.google?.accounts?.id) {
     setTimeout(renderGoogleLogin, 200);
     return;
@@ -1303,11 +1367,48 @@ function renderGoogleLogin() {
   });
 }
 
+function renderAppPicker(email) {
+  const target = document.getElementById('google-login-button');
+  const picker = document.getElementById('app-picker');
+  const list = document.getElementById('app-picker-list');
+  const error = document.getElementById('login-error');
+  if (target) target.style.display = 'none';
+  if (!picker || !list) return;
+  const apps = appsForEmail(email);
+  picker.classList.add('open');
+  error.textContent = apps.length ? '' : 'Este email não tem apps associadas.';
+  list.innerHTML = apps.map(app => `
+    <button class="app-choice ${app.disabled ? 'app-choice-disabled' : ''}" type="button" ${app.disabled ? 'disabled' : ''} onclick="selectManagedApp('${esc(app.id)}')">
+      <span>
+        <span class="app-choice-name">${esc(app.name)}</span>
+        <span class="app-choice-desc">${esc(app.description || '')}</span>
+      </span>
+      <span>${app.disabled ? 'Por configurar' : 'Abrir'}</span>
+    </button>
+  `).join('');
+}
+
+async function selectManagedApp(appId) {
+  const email = currentUserEmail();
+  const app = APP_CONFIGS.find(item => item.id === appId && item.allowedEmails.includes(email));
+  const error = document.getElementById('login-error');
+  if (!app || app.disabled) {
+    error.textContent = 'Esta app ainda não está configurada.';
+    return;
+  }
+  sessionStorage.setItem(AUTH_CONFIG.appKey, app.id);
+  applyAppConfig(app);
+  sessionStorage.setItem(AUTH_CONFIG.sessionKey, '1');
+  setAuthUI();
+  await bootAppAfterLogin();
+}
+
 async function handleGoogleCredential(response) {
   const error = document.getElementById('login-error');
+  let email = '';
   try {
     const payload = decodeJwtPayload(response.credential);
-    const email = String(payload.email || '').toLowerCase();
+    email = String(payload.email || '').toLowerCase();
     const verified = payload.email_verified === true || payload.email_verified === 'true';
     if (!verified) throw new Error('email-not-verified');
     if (!AUTH_CONFIG.allowedEmails.includes(email)) {
@@ -1319,14 +1420,21 @@ async function handleGoogleCredential(response) {
     error.textContent = 'Não foi possível validar o login Google.';
     return;
   }
-  sessionStorage.setItem(AUTH_CONFIG.sessionKey, '1');
-  setAuthUI();
-  await bootAppAfterLogin();
+  const apps = appsForEmail(email).filter(app => !app.disabled);
+  if (email === 'danielasousacoutinho@gmail.com' || apps.length !== 1) {
+    sessionStorage.removeItem(AUTH_CONFIG.sessionKey);
+    sessionStorage.removeItem(AUTH_CONFIG.appKey);
+    setAuthUI();
+    renderAppPicker(email);
+    return;
+  }
+  await selectManagedApp(apps[0].id);
 }
 
 function logoutApp() {
   sessionStorage.removeItem(AUTH_CONFIG.sessionKey);
   sessionStorage.removeItem(AUTH_CONFIG.userKey);
+  sessionStorage.removeItem(AUTH_CONFIG.appKey);
   if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
   setAuthUI();
 }
@@ -1348,7 +1456,8 @@ function renderAll() {
 
   // Topbar sheets status
   const dot = document.getElementById('sheets-dot');
-  document.getElementById('sheets-label').textContent = dot.classList.contains('connected') ? L_.connectedTo : L_.notConnected;
+  const app = currentAppConfig();
+  document.getElementById('sheets-label').textContent = app ? app.name : (dot.classList.contains('connected') ? L_.connectedTo : L_.notConnected);
 
   // Dashboard stats
   s('lbl-stat-students', L_.statStudents);
@@ -2916,22 +3025,26 @@ function renderExercises() {
 // ─── GOOGLE SHEETS ────────────────────────────
 const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1Q1-5lIrgYSYZAdpHP0Zv4PmsDBhIovm3QIOBQZqj8Uw/edit?usp=sharing';
 const DEFAULT_WRITE_URL = 'https://script.google.com/macros/s/AKfycbxDIq8hbTdFaMJwrUBifflNjEbRvBu0Fn1iBFtZpVQNAtQJDgxLqc9kwgfRUDtR-KSLBQ/exec';
-const storedSheetsUrl = localStorage.getItem('padel_sheets_url') || '';
-const storedWriteUrl = localStorage.getItem('padel_sheets_write_url') || '';
 const LEGACY_WRITE_URLS = [
   'https://script.google.com/macros/s/AKfycbwckD0x4m8-1TNhPJb1eU2CZPPV7ms4JPWYY78T6us2lMOCewnzTHM6NLXBCX-sgXoN_Q/exec',
   'https://script.google.com/macros/s/AKfycbxL_p3cTz9Im35WAZu3iqWPQKtMe65GveUaPkHc0pL-98bIrVYO0AQ5M_9RsMv9rApEuQ/exec',
   'https://script.google.com/macros/s/AKfycby4rPV2QGa3-GFEcgtckUK2r20msijSTlBCTx9r82s1_xREZKCR47nkftukge4qCB0OvQ/exec',
 ];
-let sheetsWriteUrl = (!storedWriteUrl || LEGACY_WRITE_URLS.includes(storedWriteUrl))
-  ? DEFAULT_WRITE_URL
-  : storedWriteUrl;
-localStorage.setItem('padel_sheets_write_url', sheetsWriteUrl);
-let sheetsUrl = publicSheetId(storedSheetsUrl) ? storedSheetsUrl : DEFAULT_SHEET_URL;
+let sheetsWriteUrl = '';
+let sheetsUrl = '';
 let sheetsToken = localStorage.getItem('padel_sheets_token') || '';
 
 function publicSheetId(url) {
   return (url.match(/docs\.google\.com\/spreadsheets\/d\/([^/]+)/) || [])[1] || '';
+}
+
+function applyAppConfig(app) {
+  sheetsUrl = app?.sheetsUrl || DEFAULT_SHEET_URL;
+  sheetsWriteUrl = app?.writeUrl || DEFAULT_WRITE_URL;
+  if (LEGACY_WRITE_URLS.includes(sheetsWriteUrl)) sheetsWriteUrl = DEFAULT_WRITE_URL;
+  localStorage.setItem('padel_active_app_id', app?.id || '');
+  if (app?.sheetsUrl) localStorage.setItem(`padel_sheets_url_${app.id}`, sheetsUrl);
+  if (app?.writeUrl) localStorage.setItem(`padel_sheets_write_url_${app.id}`, sheetsWriteUrl);
 }
 
 function studentToSheet(student) {
@@ -3028,7 +3141,8 @@ function parseGoogleVisualisation(text) {
 
 function setConnectedUI(msg) {
   document.getElementById('sheets-dot').classList.add('connected');
-  document.getElementById('sheets-label').textContent = L().connectedTo;
+  const app = currentAppConfig();
+  document.getElementById('sheets-label').textContent = app ? app.name : L().connectedTo;
   document.getElementById('setup-dot').className = 'dot connected';
   document.getElementById('setup-status').textContent = msg;
 }
@@ -3481,6 +3595,8 @@ let appBooted = false;
 async function bootAppAfterLogin() {
   if (appBooted) return;
   appBooted = true;
+  const activeApp = currentAppConfig();
+  if (activeApp) applyAppConfig(activeApp);
   loadLocalData();
   hydrateRecords();
   Object.keys(SCHEDULE).forEach(day => (SCHEDULE[day] || []).forEach(item => ensureAttendanceRoster(item.name)));
