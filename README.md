@@ -67,23 +67,27 @@ O projeto é uma app estática. O ficheiro `vercel.json` encaminha o domínio ra
 
 ## Login
 
-A app tem uma barreira de login antes de carregar dados do Google Sheets.
+A app tem Google Login antes de carregar dados do Google Sheets.
 
-Password inicial:
+Emails permitidos:
 
-```text
-padelcoach2026!
-```
+- `marisarevez@gmail.com`
+- `daniela.c.revez@gmail.com`
+- `danielasousacoutinho@gmail.com`
 
-Para mudar a password:
+Para ativar:
 
-```bash
-node -e "crypto=require('crypto'); console.log(crypto.createHash('sha256').update('A_TUA_NOVA_PASSWORD').digest('hex'))"
-```
+1. Vai ao Google Cloud Console.
+2. Cria ou escolhe um projeto.
+3. Vai a `APIs & Services` > `Credentials`.
+4. Cria `OAuth client ID` do tipo `Web application`.
+5. Em `Authorized JavaScript origins`, adiciona o domínio do Vercel, por exemplo `https://o-teu-projeto.vercel.app`.
+6. Copia o `Client ID`.
+7. Em `padel_coach_app.html`, substitui `COLOCA_AQUI_O_GOOGLE_CLIENT_ID.apps.googleusercontent.com` pelo teu Client ID.
 
-Depois substitui o valor `passwordHash` em `padel_coach_app.html`.
+Para alterar emails permitidos, edita `allowedEmails` em `padel_coach_app.html`.
 
-Nota importante: esta barreira impede o uso normal da app e evita carregar dados antes do login, mas continua a ser uma proteção do lado do browser. Para bloquear mesmo o acesso ao ficheiro HTML no Vercel, ativa também a proteção de acesso/password protection no projeto Vercel.
+Nota importante: Google Login na app impede o uso normal e evita carregar dados antes do login, mas a whitelist continua no browser. Para máxima proteção, a próxima evolução deve mover as chamadas ao Google Sheets para uma API no servidor.
 
 ## Google Sheets
 

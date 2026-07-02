@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Padel Coach Manager</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root {
   --green-dark: #0F6E56;
@@ -48,10 +49,10 @@ body.locked { overflow: hidden; }
 .login-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 6px; }
 .login-brand span { color: var(--green-mid); }
 .login-card p { font-size: 13px; color: var(--gray-600); line-height: 1.45; margin-bottom: 18px; }
-.login-card label { display: block; font-size: 12px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
-.login-card input { width: 100%; padding: 12px 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 15px; margin-bottom: 12px; }
 .login-error { min-height: 18px; font-size: 12px; color: #A32D2D; margin-bottom: 10px; }
 .login-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-200); font-size: 11px !important; }
+.google-login-slot { min-height: 44px; display: flex; align-items: center; justify-content: center; margin: 14px 0 8px; }
+.login-user { font-size: 12px; color: var(--gray-600); margin-right: 4px; }
 
 /* TABS */
 .tabs { background: var(--white); border-bottom: 1px solid var(--gray-300); padding: 0 24px; display: flex; gap: 2px; overflow-x: auto; }
@@ -605,15 +606,13 @@ body {
 <body>
 
 <div class="login-gate" id="login-gate">
-  <form class="login-card" onsubmit="loginApp(event)">
+  <div class="login-card">
     <div class="login-brand">padel<span>coach</span></div>
-    <p>Área privada. Inicia sessão para carregar dados, presenças, alunos, packs e calendário.</p>
-    <label for="login-password">Palavra-passe</label>
-    <input id="login-password" type="password" autocomplete="current-password" placeholder="Introduz a palavra-passe" required>
+    <p>Área privada. Entra com uma conta Google autorizada para carregar dados, presenças, alunos, packs e calendário.</p>
+    <div class="google-login-slot" id="google-login-button"></div>
     <div class="login-error" id="login-error"></div>
-    <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Entrar</button>
-    <p class="login-note">Dica: altera a palavra-passe no código antes de usares em produção.</p>
-  </form>
+    <p class="login-note">Acesso permitido apenas para emails autorizados. Se o botão Google não aparecer, configura o Google Client ID.</p>
+  </div>
 </div>
 
 <div class="app-shell" id="app-shell">
@@ -622,6 +621,7 @@ body {
   <div class="logo">padel<span>coach</span></div>
   <div style="display:flex;align-items:center;gap:10px">
     <button onclick="toggleLang()" id="lang-btn" class="btn" style="padding:5px 12px;font-size:12px;font-weight:700;min-width:40px">EN</button>
+    <span class="login-user" id="login-user"></span>
     <button onclick="logoutApp()" id="logout-btn" class="btn" style="padding:5px 12px;font-size:12px;font-weight:700">Sair</button>
     <div class="sheets-status">
       <div class="dot" id="sheets-dot"></div>
@@ -1229,19 +1229,36 @@ const L = () => LANGS[lang];
 const AUTH_CONFIG = {
   enabled: true,
   sessionKey: 'padel_auth_ok',
-  // Password inicial: padelcoach2026!
-  // Para mudar: gera um SHA-256 da nova palavra-passe e substitui este valor.
-  passwordHash: '6f57275274311155d0b3667ff9dfa861c1735c2fd44b093c484c61a2cebac6e5'
+  userKey: 'padel_auth_user',
+  // Criar em Google Cloud Console > APIs & Services > Credentials > OAuth client ID.
+  // Exemplo: '1234567890-abc.apps.googleusercontent.com'
+  googleClientId: 'COLOCA_AQUI_O_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
+  allowedEmails: [
+    'marisarevez@gmail.com',
+    'daniela.c.revez@gmail.com',
+    'danielasousacoutinho@gmail.com'
+  ]
 };
 
-async function sha256Hex(text) {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+function decodeJwtPayload(token) {
+  const payload = token.split('.')[1] || '';
+  const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+  const json = decodeURIComponent(atob(normalized).split('').map(char => {
+    return '%' + ('00' + char.charCodeAt(0).toString(16)).slice(-2);
+  }).join(''));
+  return JSON.parse(json);
 }
 
 function isAuthenticated() {
   return !AUTH_CONFIG.enabled || sessionStorage.getItem(AUTH_CONFIG.sessionKey) === '1';
+}
+
+function currentUserEmail() {
+  return sessionStorage.getItem(AUTH_CONFIG.userKey) || '';
+}
+
+function isGoogleClientConfigured() {
+  return AUTH_CONFIG.googleClientId && !AUTH_CONFIG.googleClientId.includes('COLOCA_AQUI');
 }
 
 function setAuthUI() {
@@ -1249,29 +1266,68 @@ function setAuthUI() {
   document.body.classList.toggle('locked', locked);
   document.getElementById('app-shell')?.classList.toggle('locked', locked);
   document.getElementById('login-gate')?.classList.toggle('open', locked);
-  if (locked) setTimeout(() => document.getElementById('login-password')?.focus(), 50);
+  const user = currentUserEmail();
+  const userEl = document.getElementById('login-user');
+  if (userEl) userEl.textContent = user;
+  const logoutBtn = document.getElementById('logout-btn');
+  if (logoutBtn) logoutBtn.style.display = locked ? 'none' : '';
+  if (locked) renderGoogleLogin();
 }
 
-async function loginApp(event) {
-  event.preventDefault();
-  const input = document.getElementById('login-password');
+function renderGoogleLogin() {
   const error = document.getElementById('login-error');
+  const target = document.getElementById('google-login-button');
+  if (!target || !window.google?.accounts?.id) {
+    setTimeout(renderGoogleLogin, 200);
+    return;
+  }
+  if (!isGoogleClientConfigured()) {
+    target.innerHTML = '';
+    error.textContent = 'Falta configurar o Google Client ID no código.';
+    return;
+  }
   error.textContent = '';
-  const hash = await sha256Hex(input.value);
-  if (hash !== AUTH_CONFIG.passwordHash) {
-    error.textContent = lang === 'pt' ? 'Palavra-passe incorreta.' : 'Wrong password.';
-    input.value = '';
-    input.focus();
+  target.innerHTML = '';
+  google.accounts.id.initialize({
+    client_id: AUTH_CONFIG.googleClientId,
+    callback: handleGoogleCredential,
+    auto_select: false
+  });
+  google.accounts.id.renderButton(target, {
+    type: 'standard',
+    theme: 'outline',
+    size: 'large',
+    text: 'signin_with',
+    shape: 'pill',
+    width: 320
+  });
+}
+
+async function handleGoogleCredential(response) {
+  const error = document.getElementById('login-error');
+  try {
+    const payload = decodeJwtPayload(response.credential);
+    const email = String(payload.email || '').toLowerCase();
+    const verified = payload.email_verified === true || payload.email_verified === 'true';
+    if (!verified) throw new Error('email-not-verified');
+    if (!AUTH_CONFIG.allowedEmails.includes(email)) {
+      error.textContent = `Email sem acesso: ${email}`;
+      return;
+    }
+    sessionStorage.setItem(AUTH_CONFIG.userKey, email);
+  } catch (err) {
+    error.textContent = 'Não foi possível validar o login Google.';
     return;
   }
   sessionStorage.setItem(AUTH_CONFIG.sessionKey, '1');
-  input.value = '';
   setAuthUI();
   await bootAppAfterLogin();
 }
 
 function logoutApp() {
   sessionStorage.removeItem(AUTH_CONFIG.sessionKey);
+  sessionStorage.removeItem(AUTH_CONFIG.userKey);
+  if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
   setAuthUI();
 }
 
