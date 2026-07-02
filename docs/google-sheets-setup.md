@@ -1,107 +1,139 @@
-# Google Sheets Setup for Padel Coach Manager
+# Configuração do Google Sheets
 
-This document explains how to prepare Google Sheets and Apps Script to supply live data to `padel_coach_app.html`.
+## 1. Instalar o Apps Script
 
-## Required Sheets tabs
+1. Abrir a Google Sheet.
+2. Aceder a `Extensões → Apps Script`.
+3. Substituir todo o conteúdo de `Code.gs` pelo ficheiro [`apps-script/Code.gs`](../apps-script/Code.gs).
+4. Em `Definições do projeto → Propriedades do script`, criar:
+   - Nome: `APP_TOKEN`
+   - Valor: uma palavra-passe longa e privada.
+5. Guardar.
 
-Create these tabs in your Google Sheet:
-- `Alunos`
-- `Turmas`
-- `Presenças`
-- `Sessões`
+## 2. Publicar a Web App
 
-Each tab must contain a header row.
+1. `Implementar → Nova implementação`.
+2. Tipo: `Aplicação Web`.
+3. Executar como: `Eu`.
+4. Acesso: `Qualquer pessoa`.
+5. Copiar o URL completo terminado em `/exec`.
+6. Na app, abrir `Google Sheets`, colar o URL e o mesmo token.
 
-## Recommended column headers
+Depois de qualquer alteração ao `Code.gs`:
+
+1. `Implementar → Gerir implementações`.
+2. Editar a implementação.
+3. Selecionar **Nova versão**.
+4. Implementar novamente.
+
+Guardar o código sem criar uma nova versão não atualiza o endpoint.
+
+## 3. Folhas e colunas
 
 ### Alunos
 
-| Header (PT) | Header (EN) | Description |
-|---|---|---|
-| Nome Completo / Nome | Full Name / Name | Student full name |
-| Nível / Nivel / Level | Level | Student level |
-| Turma / Class | Class | Assigned class name |
-| Clube / Club | Club | Club or location |
-| Assiduidade / Attendance | Attendance | Attendance percentage |
-| Notas / Notes | Notes | Optional notes |
-| Telefone / Phone | Phone | Optional phone number |
-| Ativo / Active | Active | Use `Sim` / `Yes` to include or `Não` / `No` to exclude |
+| Coluna | Finalidade |
+|---|---|
+| `ID` ou `ALUNOS ID` | Identificador estável |
+| `Nome Completo` | Nome |
+| `Nível` | Nível atual |
+| `Turma` | Turma semanal |
+| `Clube` | Clube |
+| `Telefone` | Contacto |
+| `Email` | Contacto |
+| `Notas` | Informação interna |
+| `Ativo` | `Sim` ou `Não` |
+
+A assiduidade não deve ser preenchida nesta folha. É calculada através de `Presenças`.
 
 ### Turmas
 
-| Header (PT) | Header (EN) | Description |
-|---|---|---|
-| Nome da Turma / Nome Turma | Class Name | Class label displayed in the app |
-| Dia / Day | Day | Day of week (Segunda/Tuesday etc.) |
-| Hora / Time | Time | Class time |
-| Campo Nº / Campo / Court | Court | Court number or name |
-| Clube / Club | Club | Club or court location |
-| Nº Max / Max Students | Max Students | Maximum students in the class |
+| Coluna | Finalidade |
+|---|---|
+| `Nome da Turma` | Chave da turma |
+| `Nível` | Nível |
+| `Dia` | Dia semanal |
+| `Hora` | Hora de início |
+| `Duração` | Minutos |
+| `Clube` | Local |
+| `Campo` | Campo |
+| `Nº Max Alunos` | Capacidade |
+
+O Apps Script cria a coluna `Duração` se estiver ausente.
 
 ### Presenças
 
-| Header (PT) | Header (EN) | Description |
-|---|---|---|
-| Turma / Class | Class | Class name matching `Turmas` / student class |
-| Nome / Student Name | Student Name | Student name matching `Alunos` |
-| Estado / Status | Status | Attendance status codes: `P`, `A`, `L`, `F` |
-| Data / Date | Date | Date of attendance |
+| Coluna | Finalidade |
+|---|---|
+| `Data` | Data da ocorrência |
+| `Turma` | Nome da turma ou ocorrência |
+| `Nome do Aluno` | Participante |
+| `Aluno ID` | ID, quando é aluno existente |
+| `Nível` | Nível |
+| `Estado` | `P`, `F` ou `A` |
+| `Tipo Participante` | Turma, aluno externo, convidado, pack etc. |
+| `Motivo` | Compensação, pack, substituição etc. |
 
 ### Sessões
 
-| Header (PT) | Header (EN) | Description |
-|---|---|---|
-| Data / Date | Date | Session date |
-| Turma / Class | Class | Class name |
-| Nível / Level | Level | Session level |
-| Tema/Foco / Focus / Theme | Theme | Main session theme |
-| Exercício 1 / Exercise 1 | Exercise 1 | First exercise name |
-| Exercício 2 / Exercise 2 | Exercise 2 | Second exercise name |
-| Exercício 3 / Exercise 3 | Exercise 3 | Third exercise name |
-| Notas do Treinador / Coach Notes | Notes | Optional coach notes |
+Folha de histórico pedagógico. A app reconhece colunas como `Data`, `Turma`, `Nível`, `Tema/Foco`, `Exercício 1-3` e `Notas do Treinador`.
 
-## Apps Script code
+### Pedidos
 
-Use this Google Apps Script in `Extensões → Apps Script`:
+Criada automaticamente:
 
-```javascript
-function doGet(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet();
-  const tab = e.parameter.sheet || 'Alunos';
-  const ws = sheet.getSheetByName(tab);
-  const data = ws.getDataRange().getValues();
-  const headers = data[1]; // row 2 = headers
-  const rows = data.slice(2).map(row => {
-    let obj = {};
-    headers.forEach((h, i) => obj[h] = row[i]);
-    return obj;
-  });
-  return ContentService
-    .createTextOutput(JSON.stringify(rows))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+`ID`, `Data Pedido`, `Nome`, `Telefone`, `Email`, `Tipo`, `Nível`, `Turma Interesse`, `Estado`, `Notas`.
 
-function doPost(e) {
-  const payload = JSON.parse(e.postData.contents);
-  const sheet = SpreadsheetApp.getActiveSpreadsheet();
-  const ws = sheet.getSheetByName(payload.sheet);
-  ws.appendRow(payload.row);
-  return ContentService
-    .createTextOutput(JSON.stringify({status:'ok'}))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-```
+### Packs
 
-## Deploy as Web App
+Criada automaticamente:
 
-1. Click `Implementar` → `Nova implementação`.
-2. Choose `Aplicação web` / `Web app`.
-3. Set `Quem tem acesso` / `Who has access` to `Qualquer pessoa` / `Anyone`.
-4. Deploy and copy the `exec` URL.
-5. Paste the URL into the app setup tab and test the connection.
+`ID`, `Data Compra`, `Comprador`, `Telefone`, `Email`, `Nº Pessoas`, `Participantes`, `Nº Aulas`, `Estado`, `Notas`.
 
-## Notes
+### Calendário
 
-- The app reads each sheet via the `sheet` query string parameter.
-- The data normalization code accepts both Portuguese and English header names.
-- If the app returns a network or CORS error, ensure the Web App deployment access is set to `Anyone`.
+Criada automaticamente:
+
+| Coluna | Finalidade |
+|---|---|
+| `ID` | Identificador |
+| `Data` | Data específica |
+| `Tipo` | Alteração, Cancelamento, Aula extra, Pack, Substituição ou Turma pontual |
+| `Turma` | Nome apresentado |
+| `Hora` | Hora |
+| `Duração` | Minutos |
+| `Campo` | Campo |
+| `Dada por` | Eu, Outro professor ou Não dada |
+| `Motivo` | Férias, doença, feriado, Aula avulsa, Aula experimental, Evento etc. |
+| `Notas` | Local, participantes e observações |
+| `Pack ID` | Ligação opcional ao pack |
+
+### Avulsa, experimental e pack
+
+- `Aula avulsa`: uma sessão única paga. Em `Calendário`: `Tipo = Turma pontual`, `Motivo = Aula avulsa`.
+- `Aula experimental`: primeira experiência de um potencial aluno. Em `Calendário`: `Tipo = Turma pontual`, `Motivo = Aula experimental`; ou participante experimental numa turma existente.
+- `Pack`: pelo menos duas sessões compradas antecipadamente. A compra fica em `Packs`; cada sessão fica em `Calendário` com `Tipo = Pack` e `Pack ID`.
+- `Aula extra`: ocorrência adicional de uma turma semanal existente. Não cria pack nem representa uma avulsa.
+
+## 4. Segurança e comportamento
+
+- O token é obrigatório em todas as escritas.
+- As leituras não incluem o token.
+- O script usa bloqueio de documento para evitar escritas simultâneas.
+- Arquivar alunos preserva todos os campos.
+- Turmas com alunos ativos não podem ser apagadas.
+- As folhas e colunas operacionais são criadas automaticamente quando necessário.
+
+## 5. Diagnóstico
+
+Testar leitura:
+
+`<URL_EXEC>?sheet=Alunos`
+
+Deve devolver JSON.
+
+Se uma nova coluna ou funcionalidade não aparecer:
+
+- Confirmar que foi publicada uma **Nova versão**.
+- Confirmar que a app está ligada ao URL `/exec` correto.
+- Recarregar a app após guardar o URL.

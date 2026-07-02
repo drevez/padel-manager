@@ -1,107 +1,93 @@
 # Padel Coach Manager
 
-A single-file web app for padel coaches to manage students, weekly schedule, attendance, session notes, exercise drills, and live Google Sheets integration.
+Aplicação web para gerir alunos, turmas, calendário, presenças, packs e horas de aulas de padel, usando Google Sheets como base de dados.
 
-## What this app does
+## Funcionalidades
 
-- Displays a coaching dashboard with student/attendance/session metrics.
-- Shows today’s classes and level distribution.
-- Lets coaches browse students, schedules, attendance records, session logs, and exercises.
-- Supports English and Portuguese UI via a language toggle.
-- Connects to a Google Sheets backend for live data.
-- Includes built-in AI prompt panels for coaching guidance.
+- Dashboard com aulas do dia, assiduidade e horas dadas por semana/mês.
+- Alunos ativos e arquivados, sem apagar o histórico.
+- Turmas semanais com dia, hora, duração, nível, capacidade, clube e campo.
+- Assiduidade calculada automaticamente a partir da folha `Presenças`.
+- Chamada por data com presente, falta e atraso.
+- Inclusão de alunos de outras turmas e convidados.
+- Pedidos de interesse, lista de espera e aulas experimentais.
+- Packs para uma ou várias pessoas, com saldo de sessões.
+- Calendário real com alterações, cancelamentos, aulas extra e duração.
+- Substituições de colegas, incluindo várias datas.
+- Aulas pontuais: avulsa, experimental, evento ou clínica.
+- Registo do motivo de cancelamento e de aulas dadas por outro professor.
+- Biblioteca incorporada com 77 exercícios, pesquisa e filtros por nível e objetivo.
+- Interface responsiva em português e inglês.
 
-## Files
+## Tipos de aula
 
-- `padel_coach_app.html` — the entire app, including HTML, CSS, and JavaScript.
-- `README.md` — documentation for the app.
-- `docs/google-sheets-setup.md` — recommended Google Sheets setup and Apps Script schema.
+| Tipo | Utilização |
+|---|---|
+| Turma semanal | Aula recorrente criada no separador `Horário` |
+| Aula extra | Sessão adicional de uma turma semanal já existente |
+| Alteração | Mudança pontual de uma aula semanal |
+| Cancelamento | Cancela apenas uma ocorrência e guarda o motivo |
+| Aula avulsa | Uma única aula paga, sem saldo nem compromisso futuro |
+| Aula experimental | Primeira experiência de um potencial aluno, gratuita ou com regra própria |
+| Pack | Compra antecipada de várias aulas, com saldo de sessões |
+| Substituição | Aula de um colega coberta pelo utilizador |
+| Evento/clínica | Sessão única especial |
 
-## App structure
+Regras:
 
-### UI sections
+- Uma aula avulsa nunca cria saldo.
+- Um pack tem pelo menos duas aulas, guarda um saldo e cada marcação reduz as sessões por agendar.
+- Um pedido de aula experimental é apenas um contacto. Quando for marcado, pode entrar numa turma existente ou ser criada uma aula experimental própria.
+- Uma aula extra pertence a uma turma semanal existente; não é sinónimo de aula avulsa.
 
-- **Topbar** — app title, Sheets connection status, language switch.
-- **Tabs** — Dashboard, Students, Schedule, Attendance, Sessions, Exercises, Google Sheets setup.
-- **Panels** — each tab has a single panel that becomes visible when selected.
+No Google Sheets, aulas avulsas, experimentais, eventos e clínicas usam `Tipo = Turma pontual`; o campo `Motivo` guarda a categoria comercial.
 
-### Core features
+## Ficheiros
 
-- **Dashboard**: summary stats, classes today, level overview, AI coaching assistant.
-- **Students**: student cards with attendance progress and filtering by level.
-- **Schedule**: weekly schedule by day with class capacity and court details.
-- **Attendance**: interactive attendance table with toggleable present/absent/late markers.
-- **Sessions**: session log entries with date, class, theme, exercises, and notes.
-- **Exercises**: drill library by level with duration, description, and focus tags.
-- **Google Sheets setup**: step-by-step connection guide and Apps Script URL configuration.
+- `padel_coach_app.html`: aplicação completa.
+- `apps-script/Code.gs`: backend para Google Sheets.
+- `docs/google-sheets-setup.md`: instalação e estrutura das folhas.
+- `docs/PRODUCT_REVIEW.md`: estado atual e evolução recomendada.
 
-## Data flow
+## Executar localmente
 
-The app can run with sample data embedded in `padel_coach_app.html` or connect to live Google Sheets.
+```bash
+python3 -m http.server 8000
+```
 
-### Embedded sample data
+Abrir:
 
-The file contains default records for:
-- `STUDENTS`
-- `SCHEDULE`
-- `EXERCISES`
-- `SESSIONS`
-- `ATT` attendance data derived from students
+`http://127.0.0.1:8000/padel_coach_app.html`
 
-These sample records allow you to open the app immediately and verify functionality.
+## Google Sheets
 
-### Live Sheets data
+A app lê e escreve através de um Google Apps Script publicado como Web App. O URL e o token são guardados apenas no `localStorage` do browser.
 
-When a valid Google Apps Script URL is provided, the app fetches these tabs:
+Folhas utilizadas:
+
 - `Alunos`
 - `Turmas`
 - `Presenças`
 - `Sessões`
+- `Pedidos`
+- `Packs`
+- `Calendário`
 
-The app normalizes sheet rows from either Portuguese or English headers.
+`Pedidos`, `Packs` e `Calendário` são criadas automaticamente na primeira gravação. As colunas adicionais de `Turmas`, `Presenças` e `Calendário` também são acrescentadas automaticamente pelo Apps Script atualizado.
 
-## Google Sheets integration
+## Regras importantes
 
-Read `docs/google-sheets-setup.md` for the full setup guide.
+- Arquivar um aluno altera apenas `Ativo` para `Não`; não apaga a linha.
+- O botão de eliminação definitiva de alunos foi removido.
+- Presente (`P`) e atraso (`A`) contam como presença; falta (`F`) conta como ausência.
+- As horas dadas são calculadas a partir de chamadas guardadas.
+- Aulas canceladas, não dadas ou dadas por outro professor não entram nas horas pessoais.
+- A duração predefinida é 60 minutos, mas pode ser alterada.
+- Alterar apenas o código no editor do Apps Script não atualiza o endpoint: é obrigatório publicar uma **Nova versão**.
 
-### What the app expects
+## Limitações atuais
 
-- A Google Apps Script Web App returning JSON for the requested sheet.
-- A `sheet` query parameter to select the tab.
-- One row of headers followed by data rows in each sheet.
-- Case-insensitive normalization of common column names.
-
-## Localization
-
-The app supports:
-- Portuguese (`pt`)
-- English (`en`)
-
-The selected language is stored in `localStorage` so it persists between visits.
-
-## Important functions inside the app
-
-- `renderAll()` — updates UI text and re-renders each panel.
-- `renderDashboard()` — rebuilds the dashboard and class summary.
-- `renderStudents()` — displays the student list filtered by level.
-- `renderSchedule()` — renders the schedule with daily class cards.
-- `renderAttendance()` — draws the attendance table and at-risk alert.
-- `renderSessions()` — lists session log cards.
-- `renderExercises()` — displays the exercise library for a selected level.
-- `loadFromSheets()` — loads data from Google Sheets when configured.
-- `fetchSheet(tab)` — fetches JSON from the Apps Script endpoint.
-- `normaliseStudents()`, `normaliseClasses()`, `normaliseAttendance()`, `normaliseSessions()` — adapt sheet rows into app data.
-- `askAI(ctx)` — sends AI prompts to an external API endpoint.
-
-## Running locally
-
-1. Open `padel_coach_app.html` directly in a browser.
-2. Use the default sample data immediately.
-3. To use live data, set up the Google Sheets Apps Script and paste the deployment URL into the setup tab.
-
-## Notes
-
-- The app uses `localStorage` for language preference and saved Sheets URL.
-- The built-in AI feature uses an external API endpoint; a valid service and access method are required for it to work.
-- Because the current workspace directory is not a Git repository, this documentation has been added locally but cannot be committed or pushed from this environment.
-
+- Não existe autenticação nem separação entre vários treinadores.
+- O token do Apps Script protege escrita básica, mas não substitui autorização de servidor.
+- Google Sheets é adequado para uso individual ou equipa pequena, não para elevada concorrência.
+- O assistente de IA ainda não usa um endpoint seguro de produção.

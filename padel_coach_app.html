@@ -97,6 +97,13 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--gra
 .class-time { font-size: 13px; font-weight: 700; color: var(--gray-900); min-width: 50px; }
 .class-name { font-size: 13px; font-weight: 500; flex: 1; }
 .class-meta { font-size: 12px; color: var(--gray-600); }
+.today-class-card { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 13px; margin-bottom: 10px; background: var(--gray-100); }
+.today-class-head { display: flex; align-items: flex-start; gap: 10px; }
+.today-class-time { min-width: 54px; font-size: 17px; font-weight: 800; color: var(--green-dark); }
+.today-class-main { flex: 1; min-width: 0; }
+.today-class-name { font-size: 14px; font-weight: 700; }
+.today-class-info { font-size: 11px; color: var(--gray-600); margin-top: 3px; }
+.today-class-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 11px; }
 
 /* ATTENDANCE */
 .att-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
@@ -109,7 +116,18 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--gra
 .att-p { background: #EAF3DE; color: #3B6D11; border-color: #C0DD97; }
 .att-a { background: #FCEBEB; color: #A32D2D; border-color: #F7C1C1; }
 .att-l { background: #FAEEDA; color: #854F0B; border-color: #FAC775; }
+.att-c { background: var(--purple-light); color: var(--purple-dark); border-color: #AFA9EC; }
 .att-empty { background: var(--gray-200); color: var(--gray-600); border-color: var(--gray-300); }
+.attendance-roster { display: grid; gap: 8px; margin: 14px 0; }
+.attendance-person { display: flex; align-items: center; gap: 12px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 10px 12px; }
+.attendance-person .att-statuses { display: flex; gap: 5px; margin-left: auto; }
+.status-btn { width: 34px; height: 30px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; font-size: 11px; font-weight: 700; color: var(--gray-600); }
+.status-btn.active[data-status="P"] { background: #EAF3DE; border-color: #7CAC45; color: #3B6D11; }
+.status-btn.active[data-status="F"] { background: #FCEBEB; border-color: #D66A6A; color: #A32D2D; }
+.status-btn.active[data-status="A"] { background: #FAEEDA; border-color: #D99A38; color: #854F0B; }
+.guest-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; padding-top: 12px; border-top: 1px solid var(--gray-200); margin-top: 12px; }
+.extra-label { font-size: 10px; font-weight: 700; color: var(--purple-dark); text-transform: uppercase; letter-spacing: .04em; }
+@media(max-width:700px) { .guest-controls { grid-template-columns: 1fr; } }
 
 /* EXERCISES */
 .ex-item { border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; background: var(--white); }
@@ -119,6 +137,16 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--gra
 .ex-desc { font-size: 12px; color: var(--gray-600); line-height: 1.5; margin-bottom: 6px; }
 .ex-tags { display: flex; gap: 4px; flex-wrap: wrap; }
 .ex-tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: var(--gray-200); color: var(--gray-600); font-weight: 500; }
+.exercise-toolbar { display: grid; grid-template-columns: minmax(220px,1fr) 180px 160px; gap: 8px; margin-bottom: 14px; }
+.exercise-summary { font-size: 12px; color: var(--gray-600); margin: -4px 0 12px; }
+.ex-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.ex-item { margin-bottom: 0; }
+.ex-meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 7px 0; font-size: 11px; color: var(--gray-600); }
+.ex-steps { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--gray-200); font-size: 11px; color: var(--gray-600); line-height: 1.5; }
+@media(max-width:760px) {
+  .exercise-toolbar { grid-template-columns: 1fr; }
+  .ex-grid { grid-template-columns: 1fr; }
+}
 
 /* AI BOX */
 .ai-box { background: var(--green-pale); border: 1px solid #9FE1CB; border-radius: var(--radius); padding: 16px 18px; margin-top: 16px; }
@@ -137,6 +165,9 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--gra
 .btn:hover { background: var(--gray-100); border-color: var(--gray-600); }
 .btn-primary { background: var(--green-mid); color: var(--white); border-color: var(--green-mid); }
 .btn-primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
+.btn-danger { color: #A32D2D; border-color: #F7C1C1; }
+.btn-danger:hover { background: #FCEBEB; border-color: #A32D2D; }
+.btn-sm { padding: 5px 9px; font-size: 11px; }
 
 /* SECTION HEADER */
 .sec-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
@@ -149,6 +180,32 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--gra
 /* FILTER */
 select { padding: 7px 10px; font-size: 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--gray-900); cursor: pointer; }
 select:focus { outline: none; border-color: var(--green-mid); }
+.input { padding: 8px 11px; font-size: 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); background: var(--white); color: var(--gray-900); outline: none; }
+.input:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(29,158,117,.12); }
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.toolbar .input { min-width: 220px; }
+.empty-state { background: var(--white); border: 1px dashed var(--gray-300); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--gray-600); font-size: 13px; }
+
+/* MODALS & FORMS */
+.modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(20,30,26,.48); display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-backdrop.open { display: flex; }
+.modal { width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; background: var(--white); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.modal-hd { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--gray-200); }
+.modal-title { font-size: 16px; font-weight: 700; }
+.modal-body { padding: 20px; }
+.modal-ft { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--gray-200); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 11px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: .04em; }
+.field .input, .field select { width: 100%; }
+.student-actions { display: flex; gap: 5px; margin-left: 8px; }
+@media(max-width:600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .toolbar .input { min-width: 0; flex: 1; }
+  .student-actions { width: 100%; margin: 8px 0 0 46px; }
+}
 
 /* SPINNER */
 .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #9FE1CB; border-top-color: var(--green-mid); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
@@ -181,6 +238,354 @@ select:focus { outline: none; border-color: var(--green-mid); }
 .session-date { font-size: 12px; color: var(--gray-600); }
 .session-exercises { font-size: 12px; color: var(--gray-600); margin-top: 4px; }
 .session-note { font-size: 12px; color: var(--gray-900); font-style: italic; margin-top: 4px; border-left: 3px solid var(--green-light); padding-left: 8px; }
+
+/* 2026 UI REFRESH */
+:root {
+  --green-dark: #075e4a;
+  --green-mid: #0f8f6f;
+  --green-light: #dff7ee;
+  --green-pale: #f3fbf8;
+  --gray-100: #f7f9f8;
+  --gray-200: #edf1ef;
+  --gray-300: #d8e0dc;
+  --gray-600: #68736e;
+  --gray-900: #17231e;
+  --shadow: 0 2px 8px rgba(18, 48, 37, .06), 0 12px 32px rgba(18, 48, 37, .04);
+  --shadow-hover: 0 8px 24px rgba(18, 48, 37, .11);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+body {
+  background:
+    radial-gradient(circle at 10% -10%, rgba(15,143,111,.08), transparent 30%),
+    #f4f7f5;
+  font-size: 14px;
+}
+.topbar {
+  height: 64px;
+  padding: 0 max(24px, calc((100vw - 1240px) / 2));
+  border-bottom: 1px solid rgba(216,224,220,.8);
+  box-shadow: 0 1px 8px rgba(18,48,37,.04);
+}
+.logo { font-size: 20px; letter-spacing: -.7px; }
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 22px;
+  margin-right: 9px;
+  border-radius: 8px 2px 8px 2px;
+  background: linear-gradient(145deg, #26b98d, var(--green-dark));
+  vertical-align: -4px;
+  transform: rotate(18deg);
+}
+.sheets-status {
+  padding: 6px 7px 6px 10px;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+}
+.dot.connected { box-shadow: 0 0 0 4px rgba(15,143,111,.12); }
+.tabs {
+  position: sticky;
+  top: 64px;
+  z-index: 90;
+  padding: 8px max(24px, calc((100vw - 1240px) / 2));
+  gap: 4px;
+  border-bottom: 1px solid rgba(216,224,220,.8);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: background .18s, color .18s, transform .18s;
+}
+.tab:hover { background: var(--gray-100); color: var(--green-dark); }
+.tab.active {
+  color: var(--green-dark);
+  background: var(--green-light);
+  box-shadow: inset 0 0 0 1px rgba(15,143,111,.08);
+}
+.content { max-width: 1240px; padding: 30px 24px 56px; }
+.panel.active { animation: panel-in .2s ease-out; }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sec-hd {
+  align-items: flex-end;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-300);
+}
+.sec-title { font-size: 22px; letter-spacing: -.45px; }
+.sec-sub { font-size: 13px; margin-top: 4px; }
+.grid2 { gap: 18px; margin-bottom: 18px; }
+.grid4 { gap: 14px; margin-bottom: 24px; }
+.card, .stat {
+  border-color: rgba(216,224,220,.92);
+  box-shadow: var(--shadow);
+}
+.card { padding: 19px 20px; }
+.card:hover { border-color: #cbd8d2; }
+.card-title {
+  font-size: 14px;
+  margin-bottom: 14px;
+  letter-spacing: -.1px;
+}
+.stat {
+  position: relative;
+  overflow: hidden;
+  min-height: 116px;
+  padding: 19px 20px;
+}
+.stat::after {
+  content: "";
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  right: -17px;
+  bottom: -17px;
+  border-radius: 50%;
+  background: var(--green-light);
+}
+.stat .n { font-size: 30px; letter-spacing: -1.1px; color: var(--green-dark); }
+.stat .l { margin-top: 8px; font-size: 12px; font-weight: 650; color: var(--gray-900); }
+.stat .sub { margin-top: 5px; }
+.btn {
+  min-height: 36px;
+  justify-content: center;
+  border-color: var(--gray-300);
+  box-shadow: 0 1px 2px rgba(18,48,37,.03);
+  font-weight: 600;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(18,48,37,.08);
+}
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  background: linear-gradient(180deg, #149b78, #0b8063);
+  box-shadow: 0 4px 12px rgba(15,143,111,.18);
+}
+.btn-sm { min-height: 30px; padding: 5px 10px; }
+.input, select, .url-input, .ai-input-row input {
+  min-height: 39px;
+  border-color: var(--gray-300);
+  transition: border .15s, box-shadow .15s, background .15s;
+}
+.input:hover, select:hover, .url-input:hover { border-color: #aebdb6; }
+.input:focus, select:focus, .url-input:focus, .ai-input-row input:focus {
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 4px rgba(15,143,111,.12);
+}
+.toolbar {
+  padding: 5px;
+  background: rgba(255,255,255,.7);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+}
+.toolbar > .btn-primary { margin-left: 2px; }
+.badge { padding: 4px 9px; font-size: 10px; letter-spacing: .01em; }
+.student-item { padding: 13px 2px; }
+.avatar {
+  width: 39px;
+  height: 39px;
+  font-size: 12px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.s-name { font-size: 14px; }
+.s-sub { margin-top: 3px; line-height: 1.45; }
+.class-row {
+  min-height: 45px;
+  padding: 10px 12px;
+  background: #fbfcfb;
+  border-color: var(--gray-200);
+  transition: border .15s, background .15s;
+}
+.class-row:hover { background: var(--green-pale); border-color: #bcded1; }
+.class-time { color: var(--green-dark); }
+.today-class-card {
+  padding: 15px;
+  background: linear-gradient(135deg, #fbfdfc, var(--green-pale));
+  border-color: #d8ebe4;
+}
+.today-class-time { font-size: 18px; }
+.attendance-person { padding: 12px 14px; box-shadow: 0 1px 3px rgba(18,48,37,.03); }
+.status-btn { width: 38px; height: 34px; }
+.empty-state {
+  padding: 46px 24px;
+  background: rgba(255,255,255,.62);
+  border-color: #c9d5d0;
+}
+.empty-state::before {
+  content: "＋";
+  display: block;
+  margin: 0 auto 10px;
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  border-radius: 50%;
+  color: var(--green-dark);
+  background: var(--green-light);
+  font-size: 18px;
+}
+.modal-backdrop {
+  background: rgba(9,25,19,.58);
+  backdrop-filter: blur(5px);
+}
+.modal {
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(5,25,17,.28);
+}
+.modal-hd { padding: 20px 22px; background: linear-gradient(180deg,#fff,#fbfdfc); }
+.modal-title { font-size: 18px; letter-spacing: -.3px; }
+.modal-body { padding: 22px; }
+.modal-ft {
+  position: sticky;
+  bottom: 0;
+  padding: 15px 22px;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(8px);
+}
+.field label { color: #596660; }
+.ai-box {
+  background: linear-gradient(135deg, var(--green-pale), #e8f8f2);
+  box-shadow: inset 0 0 0 1px rgba(15,143,111,.04);
+}
+.summary-box { box-shadow: var(--shadow); }
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.calendar-day { min-width: 0; }
+.calendar-day.is-today { border-color: #89cdb5; box-shadow: 0 0 0 3px rgba(15,143,111,.08), var(--shadow); }
+.calendar-day .card-title { padding-bottom: 10px; border-bottom: 1px solid var(--gray-200); }
+.calendar-event {
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--gray-200);
+  border-radius: 11px;
+  background: #fbfcfb;
+}
+.calendar-event.pack-event { background: linear-gradient(135deg,#f2fbf7,#e7f7f1); border-color: #bfe3d5; }
+.calendar-event.cancelled-event { opacity: .7; background: #fff8f6; }
+.calendar-event-main { min-width: 0; }
+.calendar-event-name { font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.calendar-event-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.calendar-event-actions { display: flex; gap: 5px; grid-column: 2 / -1; justify-content: flex-end; }
+.calendar-empty-summary {
+  padding: 16px;
+  border: 1px dashed var(--gray-300);
+  border-radius: var(--radius);
+  color: var(--gray-600);
+  text-align: center;
+  background: rgba(255,255,255,.55);
+}
+.calendar-header {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-300);
+}
+.calendar-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 0; }
+.calendar-nav, .calendar-actions { display: flex; align-items: center; gap: 7px; }
+.calendar-nav .input { width: 155px; min-width: 0; }
+.calendar-actions .btn { min-height: 34px; padding: 7px 11px; }
+.calendar-more { position: relative; }
+.calendar-more > summary { list-style: none; }
+.calendar-more > summary::-webkit-details-marker { display: none; }
+.calendar-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 7px);
+  z-index: 50;
+  width: 270px;
+  padding: 6px;
+  border: 1px solid var(--gray-300);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: var(--shadow-hover);
+}
+.calendar-menu .btn { width: 100%; justify-content: flex-start; border: 0; box-shadow: none; white-space: normal; text-align: left; }
+
+@media(max-width:780px) {
+  .topbar { height: 58px; padding: 0 14px; }
+  .logo { font-size: 17px; }
+  .logo::before { height: 18px; width: 8px; margin-right: 7px; vertical-align: -3px; }
+  .sheets-status > span { display: none; }
+  .tabs { top: 58px; padding: 7px 12px; }
+  .tab { padding: 8px 12px; font-size: 12px; }
+  .content { padding: 20px 14px 90px; }
+  .sec-hd { align-items: stretch; margin-bottom: 16px; }
+  .sec-title { font-size: 20px; }
+  .toolbar { width: 100%; padding: 6px; }
+  .toolbar > * { flex: 1 1 140px; }
+  .toolbar > .btn-primary { flex-basis: 100%; }
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .grid4 { gap: 9px; }
+  .stat { min-height: 105px; padding: 15px; }
+  .stat .n { font-size: 26px; }
+  .card { padding: 16px; }
+  .student-actions {
+    margin-left: 51px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .attendance-person { align-items: flex-start; flex-wrap: wrap; }
+  .attendance-person .att-statuses { width: 100%; margin-left: 51px; }
+  .status-btn { flex: 1; }
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+  }
+  .modal-body { padding: 18px; }
+  .modal-ft .btn { flex: 1; }
+  .calendar-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .calendar-header { grid-template-columns: 1fr; align-items: stretch; }
+  .calendar-controls { align-items: stretch; }
+  .calendar-nav, .calendar-actions { width: 100%; }
+  .calendar-nav .input { flex: 1; width: auto; }
+  .calendar-actions { justify-content: flex-end; }
+}
+@media(max-width:560px) {
+  .calendar-grid { grid-template-columns: 1fr; }
+  .calendar-nav { display: grid; grid-template-columns: auto 1fr auto; }
+  .calendar-nav .btn { padding: 7px 10px; font-size: 0; }
+  .calendar-nav .btn:first-child::after { content: "←"; font-size: 16px; }
+  .calendar-nav .btn:last-child::after { content: "→"; font-size: 16px; }
+  .calendar-actions { display: grid; grid-template-columns: 1fr auto; }
+  .calendar-actions > label { grid-column: 1 / -1; }
+}
+@media(max-width:460px) {
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .sheets-status { background: transparent; border: 0; padding: 0; }
+  .sheets-status .btn { padding: 6px 9px !important; }
+  .sec-sub { max-width: 92%; }
+  .toolbar > * { flex-basis: 100%; width: 100%; }
+  .class-row { flex-wrap: wrap; }
+  .class-name { min-width: calc(100% - 70px); }
+  .class-meta { margin-left: 60px; }
+  .class-row .btn { flex: 1; }
+  .ai-input-row { flex-direction: column; }
+  .calendar-event { grid-template-columns: 52px minmax(0,1fr); }
+  .calendar-event > .badge { justify-self: start; grid-column: 2; }
+  .calendar-event-actions { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -200,6 +605,9 @@ select:focus { outline: none; border-color: var(--green-mid); }
 <div class="tabs">
   <div class="tab active" onclick="switchTab('dashboard')">Início</div>
   <div class="tab" onclick="switchTab('students')">Alunos</div>
+  <div class="tab" onclick="switchTab('requests')">Pedidos</div>
+  <div class="tab" onclick="switchTab('packs')">Packs</div>
+  <div class="tab" onclick="switchTab('calendar')">Calendário</div>
   <div class="tab" onclick="switchTab('schedule')">Horário</div>
   <div class="tab" onclick="switchTab('attendance')">Presenças</div>
   <div class="tab" onclick="switchTab('sessions')">Sessões</div>
@@ -217,10 +625,12 @@ select:focus { outline: none; border-color: var(--green-mid); }
     <div class="stat"><div class="n" id="d-classes">—</div><div class="l" id="lbl-stat-classes">Aulas/semana</div><div class="sub" id="lbl-stat-classes-sub">5 dias</div></div>
     <div class="stat"><div class="n" id="d-att">—</div><div class="l" id="lbl-stat-att">Presença média</div><div class="sub" id="lbl-stat-att-sub">últimas 4 semanas</div></div>
     <div class="stat"><div class="n" id="d-sessions">—</div><div class="l" id="lbl-stat-sessions">Sessões registadas</div><div class="sub" id="lbl-stat-sessions-sub">este mês</div></div>
+    <div class="stat"><div class="n" id="d-hours-week">—</div><div class="l">Horas dadas</div><div class="sub">esta semana</div></div>
+    <div class="stat"><div class="n" id="d-hours-month">—</div><div class="l">Horas dadas</div><div class="sub">este mês</div></div>
   </div>
 
   <div class="grid2">
-    <div class="card">
+    <div class="card" style="grid-column:span 1">
       <div class="card-title"><span id="lbl-today-classes">Aulas de hoje</span> <span id="today-day" class="badge b-gray"></span></div>
       <div id="today-classes"></div>
     </div>
@@ -232,7 +642,7 @@ select:focus { outline: none; border-color: var(--green-mid); }
 
   <div class="ai-box">
     <div class="ai-label" id="lbl-ai-dash">✦ Assistente IA</div>
-    <div id="ai-dash-out" class="ai-output ai-placeholder" id="lbl-ai-dash-ph">Pergunta-me o que quiseres — planear a aula, ideias de exercícios ou progresso de um aluno...</div>
+    <div id="ai-dash-out" class="ai-output ai-placeholder">Pergunta-me o que quiseres — planear a aula, ideias de exercícios ou progresso de um aluno...</div>
     <div class="ai-input-row">
       <input id="ai-dash-in" placeholder="ex: sugere 3 exercícios de aquecimento para iniciantes..." onkeydown="if(event.key==='Enter')askAI('dash')">
       <button class="ai-btn" id="btn-ai-dash" onclick="askAI('dash')">Perguntar ↗</button>
@@ -244,14 +654,23 @@ select:focus { outline: none; border-color: var(--green-mid); }
 <div class="panel" id="tab-students">
   <div class="sec-hd">
     <div><div class="sec-title" id="lbl-all-students">Todos os alunos</div><div class="sec-sub" id="student-count-label"></div></div>
-    <select id="filter-level" onchange="renderStudents()">
-      <option value="" id="opt-all-levels">Todos os níveis</option>
-      <option value="Iniciante" id="opt-lvl-b">Iniciante</option>
-      <option value="Intermédio" id="opt-lvl-i">Intermédio</option>
-      <option value="Avançado" id="opt-lvl-a">Avançado</option>
-      <option value="Competição" id="opt-lvl-c">Competição</option>
-      <option value="Kids" id="opt-lvl-k">Kids</option>
-    </select>
+    <div class="toolbar">
+      <input class="input" id="student-search" type="search" placeholder="Procurar aluno..." oninput="renderStudents()">
+      <select id="filter-level" onchange="renderStudents()">
+        <option value="" id="opt-all-levels">Todos os níveis</option>
+        <option value="Iniciante" id="opt-lvl-b">Iniciante</option>
+        <option value="Intermédio" id="opt-lvl-i">Intermédio</option>
+        <option value="Avançado" id="opt-lvl-a">Avançado</option>
+        <option value="Competição" id="opt-lvl-c">Competição</option>
+        <option value="Kids" id="opt-lvl-k">Kids</option>
+      </select>
+      <select id="filter-status" onchange="renderStudents()">
+        <option value="active">Ativos</option>
+        <option value="all">Todos</option>
+        <option value="inactive">Arquivados</option>
+      </select>
+      <button class="btn btn-primary" onclick="openStudentModal()">+ Novo aluno</button>
+    </div>
   </div>
   <div id="student-list"></div>
   <div class="ai-box">
@@ -264,20 +683,74 @@ select:focus { outline: none; border-color: var(--green-mid); }
   </div>
 </div>
 
+<!-- REQUESTS -->
+<div class="panel" id="tab-requests">
+  <div class="sec-hd">
+    <div><div class="sec-title">Lista de pedidos</div><div class="sec-sub">Interesse, lista de espera e aulas experimentais</div></div>
+    <div class="toolbar">
+      <select id="request-filter" onchange="renderRequests()"><option value="">Todos</option><option>Pendente</option><option>Contactado</option><option>Agendado</option><option>Concluído</option><option>Arquivado</option></select>
+      <button class="btn btn-primary" onclick="openRequestModal()">+ Novo pedido</button>
+    </div>
+  </div>
+  <div id="request-list"></div>
+</div>
+
+<!-- PACKS -->
+<div class="panel" id="tab-packs">
+  <div class="sec-hd">
+    <div><div class="sec-title">Packs de aulas</div><div class="sec-sub">Compras para individuais ou grupos, com saldo de sessões</div></div>
+    <div class="toolbar">
+      <select id="pack-filter" onchange="renderPacks()"><option value="">Todos</option><option>Ativo</option><option>Concluído</option><option>Cancelado</option></select>
+      <button class="btn btn-primary" onclick="openPackModal()">+ Novo pack</button>
+    </div>
+  </div>
+  <div id="pack-list"></div>
+</div>
+
+<!-- CALENDAR -->
+<div class="panel" id="tab-calendar">
+  <div class="calendar-header">
+    <div><div class="sec-title">Calendário</div><div class="sec-sub">Aulas reais, cancelamentos e alterações pontuais</div></div>
+    <div class="calendar-controls">
+      <div class="calendar-nav">
+        <button class="btn" onclick="changeCalendarWeek(-7)">← Anterior</button>
+        <input class="input" id="calendar-date" type="date" onchange="renderCalendar()">
+        <button class="btn" onclick="changeCalendarWeek(7)">Seguinte →</button>
+      </div>
+      <div class="calendar-actions">
+        <label class="btn" style="gap:7px"><input id="calendar-show-empty" type="checkbox" onchange="renderCalendar()"> Dias vazios</label>
+        <details class="calendar-more">
+          <summary class="btn btn-primary">+ Nova aula ▾</summary>
+          <div class="calendar-menu">
+            <button class="btn" onclick="this.closest('details').removeAttribute('open');openCalendarModal('','Aula extra')"><span class="badge b-green">1</span> Aula extra de turma existente</button>
+            <button class="btn" onclick="this.closest('details').removeAttribute('open');openSubstitutionModal()"><span class="badge b-blue">2</span> Substituição de colega</button>
+            <button class="btn" onclick="this.closest('details').removeAttribute('open');openOneOffClassModal()"><span class="badge b-amber">3</span> Aula avulsa / experimental</button>
+            <button class="btn" onclick="this.closest('details').removeAttribute('open');openPackFromCalendar()"><span class="badge b-purple">4</span> Novo pack + primeira aula</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+  <div id="calendar-view"></div>
+</div>
+
 <!-- SCHEDULE -->
 <div class="panel" id="tab-schedule">
   <div class="sec-hd">
     <div><div class="sec-title" id="lbl-weekly-sched">Horário semanal</div><div class="sec-sub" id="lbl-weekly-sched-sub">5 dias</div></div>
-    <select id="filter-day" onchange="renderSchedule()">
-      <option value="" id="opt-all-days">Todos os dias</option>
-      <option value="Monday" id="opt-day-1">Segunda</option>
-      <option value="Tuesday" id="opt-day-2">Terça</option>
-      <option value="Wednesday" id="opt-day-3">Quarta</option>
-      <option value="Thursday" id="opt-day-4">Quinta</option>
-      <option value="Friday" id="opt-day-5">Sexta</option>
-      <option value="Saturday" id="opt-day-6">Sábado</option>
-      <option value="Sunday" id="opt-day-7">Domingo</option>
-    </select>
+    <div class="toolbar">
+      <select id="filter-day" onchange="renderSchedule()">
+        <option value="" id="opt-all-days">Todos os dias</option>
+        <option value="Monday" id="opt-day-1">Segunda</option>
+        <option value="Tuesday" id="opt-day-2">Terça</option>
+        <option value="Wednesday" id="opt-day-3">Quarta</option>
+        <option value="Thursday" id="opt-day-4">Quinta</option>
+        <option value="Friday" id="opt-day-5">Sexta</option>
+        <option value="Saturday" id="opt-day-6">Sábado</option>
+        <option value="Sunday" id="opt-day-7">Domingo</option>
+      </select>
+      <button class="btn btn-primary" onclick="openClassModal()">+ Nova turma</button>
+    </div>
   </div>
   <div id="schedule-view"></div>
 </div>
@@ -285,8 +758,10 @@ select:focus { outline: none; border-color: var(--green-mid); }
 <!-- ATTENDANCE -->
 <div class="panel" id="tab-attendance">
   <div class="sec-hd">
-    <div><div class="sec-title" id="lbl-att-tracker">Registo de Presenças</div><div class="sec-sub" id="lbl-att-sub">Clica para alternar: ✓ presente · ✗ falta · L atraso</div></div>
-    <select id="att-class" onchange="renderAttendance()">
+    <div><div class="sec-title" id="lbl-att-tracker">Registo de Presenças</div><div class="sec-sub" id="lbl-att-sub">Seleciona a data e marca a chamada da turma</div></div>
+    <div class="toolbar">
+    <input class="input" id="att-date" type="date" onchange="renderDailyAttendance()">
+    <select id="att-class" onchange="renderAttendance();renderDailyAttendance()">
       <option value="N5/6 | Ter_18H">N5/6 | Ter_18H</option>
       <option value="N3/4 | Ter_19H">N3/4 | Ter_19H</option>
       <option value="Terça, 20H">Terça, 20H</option>
@@ -298,7 +773,48 @@ select:focus { outline: none; border-color: var(--green-mid); }
       <option value="Kids | Sex_18H">Kids | Sex_18H</option>
       <option value="N3/4 | Sex_20H">N3/4 | Sex_20H</option>
     </select>
+    </div>
   </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title"><span>Chamada da aula</span><span class="badge b-gray">P presente · F falta · A atraso</span></div>
+    <div id="daily-attendance"></div>
+    <div class="guest-controls">
+      <div class="field">
+        <label>Aluno de outra turma</label>
+        <input class="input" id="attendance-student-search" list="attendance-student-options" placeholder="Pesquisar aluno pelo nome">
+        <datalist id="attendance-student-options"></datalist>
+      </div>
+      <div class="field">
+        <label>Motivo</label>
+        <select id="attendance-extra-reason">
+          <option value="Compensação">Compensação</option>
+          <option value="Aula experimental">Aula experimental</option>
+          <option value="Encher turma">Encher turma</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <button class="btn" onclick="addExistingStudentToAttendance()">+ Adicionar aluno</button>
+      <div class="field">
+        <label>Convidado</label>
+        <input class="input" id="attendance-guest-name" placeholder="Nome do convidado">
+      </div>
+      <div class="field">
+        <label>Motivo</label>
+        <select id="attendance-guest-reason">
+          <option value="Convidado">Convidado</option>
+          <option value="Aula experimental">Aula experimental</option>
+          <option value="Encher turma">Encher turma</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <button class="btn" onclick="addGuestToAttendance()">+ Adicionar convidado</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" onclick="markAllAttendance('P')">Todos presentes</button>
+      <button class="btn btn-primary" id="save-attendance-btn" onclick="saveDailyAttendance()">Guardar presenças</button>
+    </div>
+  </div>
+  <div class="sec-title" style="margin:18px 0 8px">Histórico recente</div>
   <div id="att-grid"></div>
   <div id="att-alert" style="display:none" class="tip-box"></div>
   <div class="ai-box">
@@ -344,15 +860,23 @@ select:focus { outline: none; border-color: var(--green-mid); }
 <div class="panel" id="tab-exercises">
   <div class="sec-hd">
     <div><div class="sec-title" id="lbl-ex-library">Biblioteca de Exercícios</div><div class="sec-sub" id="lbl-ex-sub">A tua base de dados de drills</div></div>
+  </div>
+  <div class="exercise-toolbar">
+    <input class="input" id="ex-search" type="search" placeholder="Pesquisar nome, objetivo ou descrição..." oninput="renderExercises()">
     <select id="ex-level" onchange="renderExercises()">
+      <option value="">Todos os níveis</option>
       <option value="Iniciante" id="opt-ex-b">Iniciante</option>
       <option value="Intermédio" id="opt-ex-i">Intermédio</option>
       <option value="Avançado" id="opt-ex-a">Avançado</option>
       <option value="Competição" id="opt-ex-c">Competição</option>
       <option value="Kids" id="opt-ex-k">Kids</option>
     </select>
+    <select id="ex-focus" onchange="renderExercises()">
+      <option value="">Todos os objetivos</option>
+    </select>
   </div>
-  <div id="exercise-list"></div>
+  <div class="exercise-summary" id="exercise-summary"></div>
+  <div class="ex-grid" id="exercise-list"></div>
   <div class="ai-box">
     <div class="ai-label" id="lbl-ai-ex">✦ Gerar novos drills</div>
     <div id="ai-ex-out" class="ai-output ai-placeholder">Descreve o que precisas e gero novos drills com instruções, duração e progressões...</div>
@@ -395,32 +919,13 @@ select:focus { outline: none; border-color: var(--green-mid); }
       <div class="step-num">2</div>
       <div>
         <div class="step-title" id="lbl-step2-title">Criar um Google Apps Script (a ligação)</div>
-        <div class="step-desc" id="lbl-step2-desc">Na tua Google Sheet, vai a <strong>Extensões → Apps Script</strong>. Apaga o código existente e cola este script exactamente:</div>
-        <div class="code-block">function doGet(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet();
-  const tab = e.parameter.sheet || 'Students';
-  const ws = sheet.getSheetByName(tab);
-  const data = ws.getDataRange().getValues();
-  const headers = data[1]; // row 2 = headers
-  const rows = data.slice(2).map(row => {
-    let obj = {};
-    headers.forEach((h, i) => obj[h] = row[i]);
-    return obj;
-  });
-  return ContentService
-    .createTextOutput(JSON.stringify(rows))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+        <div class="step-desc" id="lbl-step2-desc">Na tua Google Sheet, vai a <strong>Extensões → Apps Script</strong>. Substitui o código existente pelo ficheiro <code>apps-script/Code.gs</code> incluído com a app.</div>
+        <div class="code-block">Usa o ficheiro apps-script/Code.gs incluído com esta app.
 
-function doPost(e) {
-  const payload = JSON.parse(e.postData.contents);
-  const sheet = SpreadsheetApp.getActiveSpreadsheet();
-  const ws = sheet.getSheetByName(payload.sheet);
-  ws.appendRow(payload.row);
-  return ContentService
-    .createTextOutput(JSON.stringify({status:'ok'}))
-    .setMimeType(ContentService.MimeType.JSON);
-}</div>
+1. Substitui todo o conteúdo atual de Code.gs.
+2. Muda APP_TOKEN para uma palavra-passe longa.
+3. Cria uma nova implementação da Web App.
+4. Cola o URL /exec e o mesmo token no passo 4.</div>
         <div class="tip-box" id="lbl-step2-tip">💡 Este script permite à app ler e escrever na tua folha. Só é executado quando o chamas — o Google não partilha os teus dados com ninguém.</div>
       </div>
     </div>
@@ -437,9 +942,10 @@ function doPost(e) {
     <div class="setup-step">
       <div class="step-num">4</div>
       <div>
-        <div class="step-title" id="lbl-step4-title">Cola aqui o URL do Apps Script</div>
-        <div class="step-desc" id="lbl-step4-desc">Uma vez ligado, esta app vai ler os teus alunos reais, turmas e presenças directamente da tua Google Sheet.</div>
-        <input class="url-input" id="sheets-url" placeholder="https://script.google.com/macros/s/YOUR_ID/exec" value="">
+        <div class="step-title" id="lbl-step4-title">Cola aqui o URL da Google Sheet ou Apps Script</div>
+        <div class="step-desc" id="lbl-step4-desc">Uma Google Sheet pública permite leitura direta. Para também escrever alterações na folha, usa o URL de um Apps Script.</div>
+        <input class="url-input" id="sheets-url" placeholder="https://docs.google.com/spreadsheets/d/... ou https://script.google.com/macros/s/.../exec" value="">
+        <input class="url-input" id="sheets-token" type="password" placeholder="Token definido no Apps Script (apenas para escrita)" value="">
         <div style="display:flex;gap:8px;margin-top:8px">
           <button class="btn btn-primary" id="btn-test-conn" onclick="testSheetsConnection()">Testar ligação</button>
           <button class="btn" id="btn-save-url" onclick="saveSheetsUrl()">Guardar URL</button>
@@ -469,12 +975,142 @@ function doPost(e) {
 
 </div><!-- /content -->
 
+<div class="modal-backdrop" id="student-modal" onclick="if(event.target===this)closeModal('student-modal')">
+  <form class="modal" onsubmit="saveStudent(event)">
+    <div class="modal-hd"><div class="modal-title" id="student-modal-title">Novo aluno</div><button type="button" class="btn btn-sm" onclick="closeModal('student-modal')">Fechar</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="student-id">
+      <div class="form-grid">
+        <div class="field full"><label>Nome *</label><input class="input" id="student-name" required maxlength="80"></div>
+        <div class="field"><label>Nível</label><select id="student-level"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option><option>Competição</option><option>Kids</option></select></div>
+        <div class="field"><label>Turma</label><select id="student-class"></select></div>
+        <div class="field"><label>Telefone</label><input class="input" id="student-phone" type="tel" maxlength="30"></div>
+        <div class="field"><label>Email</label><input class="input" id="student-email" type="email" maxlength="120"></div>
+        <div class="field"><label>Estado</label><select id="student-active"><option value="true">Ativo</option><option value="false">Arquivado</option></select></div>
+        <div class="field full"><label>Notas</label><textarea class="input" id="student-notes" rows="3" maxlength="500"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-ft"><button type="button" class="btn" onclick="closeModal('student-modal')">Cancelar</button><button class="btn btn-primary" type="submit">Guardar aluno</button></div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="class-modal" onclick="if(event.target===this)closeModal('class-modal')">
+  <form class="modal" onsubmit="saveClass(event)">
+    <div class="modal-hd"><div class="modal-title" id="class-modal-title">Nova turma</div><button type="button" class="btn btn-sm" onclick="closeModal('class-modal')">Fechar</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="class-original-name">
+      <input type="hidden" id="class-original-day">
+      <div class="form-grid">
+        <div class="field full"><label>Nome da turma *</label><input class="input" id="class-name" required maxlength="80"></div>
+        <div class="field"><label>Dia</label><select id="class-day"><option value="Monday">Segunda</option><option value="Tuesday">Terça</option><option value="Wednesday">Quarta</option><option value="Thursday">Quinta</option><option value="Friday">Sexta</option><option value="Saturday">Sábado</option><option value="Sunday">Domingo</option></select></div>
+        <div class="field"><label>Hora</label><input class="input" id="class-time" type="time" required></div>
+        <div class="field"><label>Duração (minutos)</label><input class="input" id="class-duration" type="number" min="15" step="15" value="60" required></div>
+        <div class="field"><label>Nível</label><select id="class-level"><option>Iniciante</option><option>Intermédio</option><option>Avançado</option><option>Competição</option><option>Kids</option></select></div>
+        <div class="field"><label>Capacidade</label><input class="input" id="class-capacity" type="number" min="1" max="20" value="4"></div>
+        <div class="field"><label>Clube</label><input class="input" id="class-club" maxlength="80"></div>
+        <div class="field"><label>Campo</label><input class="input" id="class-court" maxlength="30"></div>
+      </div>
+    </div>
+    <div class="modal-ft"><button type="button" class="btn" onclick="closeModal('class-modal')">Cancelar</button><button class="btn btn-primary" type="submit">Guardar turma</button></div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="request-modal" onclick="if(event.target===this)closeModal('request-modal')">
+  <form class="modal" onsubmit="saveRequest(event)">
+    <div class="modal-hd"><div class="modal-title" id="request-modal-title">Novo pedido</div><button type="button" class="btn btn-sm" onclick="closeModal('request-modal')">Fechar</button></div>
+    <div class="modal-body"><input type="hidden" id="request-id"><div class="form-grid">
+      <div class="field full"><label>Nome *</label><input class="input" id="request-name" required></div>
+      <div class="field"><label>Telefone</label><input class="input" id="request-phone"></div>
+      <div class="field"><label>Email</label><input class="input" id="request-email" type="email"></div>
+      <div class="field"><label>Tipo</label><select id="request-type"><option>Interesse</option><option>Lista de espera</option><option>Aula experimental</option></select></div>
+      <div class="field"><label>Nível</label><select id="request-level"><option>Não definido</option><option>Iniciante</option><option>Intermédio</option><option>Avançado</option><option>Kids</option></select></div>
+      <div class="field"><label>Turma de interesse</label><select id="request-class"></select></div>
+      <div class="field"><label>Estado</label><select id="request-status"><option>Pendente</option><option>Contactado</option><option>Agendado</option><option>Concluído</option><option>Arquivado</option></select></div>
+      <div class="field full"><label>Disponibilidade / notas</label><textarea class="input" id="request-notes" rows="3"></textarea></div>
+    </div></div>
+    <div class="modal-ft"><button type="button" class="btn" onclick="closeModal('request-modal')">Cancelar</button><button class="btn btn-primary">Guardar pedido</button></div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="pack-modal" onclick="if(event.target===this)closeModal('pack-modal')">
+  <form class="modal" onsubmit="savePack(event)">
+    <div class="modal-hd"><div class="modal-title" id="pack-modal-title">Novo pack</div><button type="button" class="btn btn-sm" onclick="closeModal('pack-modal')">Fechar</button></div>
+    <div class="modal-body"><input type="hidden" id="pack-id"><div class="form-grid">
+      <div class="field full"><label>Comprador / responsável *</label><input class="input" id="pack-buyer" required></div>
+      <div class="field"><label>Telefone</label><input class="input" id="pack-phone"></div>
+      <div class="field"><label>Email</label><input class="input" id="pack-email" type="email"></div>
+      <div class="field"><label>Número de pessoas *</label><input class="input" id="pack-people-count" type="number" min="1" max="30" value="1" required></div>
+      <div class="field"><label>Número de aulas *</label><input class="input" id="pack-session-count" type="number" min="2" max="100" value="5" required><div class="s-sub" style="margin-top:5px">Mínimo 2. Para uma única sessão, cria uma Aula avulsa no Calendário.</div></div>
+      <div class="field full"><label>Participantes</label><textarea class="input" id="pack-participants" rows="2" placeholder="Nomes separados por vírgulas"></textarea></div>
+      <div class="field"><label>Estado</label><select id="pack-status"><option>Ativo</option><option>Concluído</option><option>Cancelado</option></select></div>
+      <div class="field full"><label>Notas</label><textarea class="input" id="pack-notes" rows="3"></textarea></div>
+    </div></div>
+    <div class="modal-ft"><button type="button" class="btn" onclick="closeModal('pack-modal')">Cancelar</button><button class="btn btn-primary">Guardar pack</button></div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="oneoff-modal" onclick="if(event.target===this)closeModal('oneoff-modal')">
+  <form class="modal" onsubmit="saveOneOffClass(event)">
+    <div class="modal-hd"><div class="modal-title">Aula avulsa ou experimental</div><button type="button" class="btn btn-sm" onclick="closeModal('oneoff-modal')">Fechar</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="field full"><label>Nome ou descrição *</label><input class="input" id="oneoff-name" required placeholder="Ex.: Experimental iniciantes"></div>
+      <div class="field"><label>Tipo *</label><select id="oneoff-kind"><option>Aula avulsa</option><option>Aula experimental</option><option>Evento</option><option>Clínica</option><option>Outro</option></select></div>
+      <div class="field"><label>Data *</label><input class="input" id="oneoff-date" type="date" required></div>
+      <div class="field"><label>Hora *</label><input class="input" id="oneoff-time" type="time" required></div>
+      <div class="field"><label>Duração (minutos)</label><input class="input" id="oneoff-duration" type="number" min="15" step="15" value="60"></div>
+      <div class="field"><label>Clube / local</label><input class="input" id="oneoff-location"></div>
+      <div class="field"><label>Campo</label><input class="input" id="oneoff-court"></div>
+      <div class="field full"><label>Participantes conhecidos</label><textarea class="input" id="oneoff-participants" rows="2" placeholder="Nomes separados por vírgulas; opcional"></textarea></div>
+      <div class="field full"><label>Notas</label><textarea class="input" id="oneoff-notes" rows="2"></textarea></div>
+    </div></div>
+    <div class="modal-ft"><button type="button" class="btn" onclick="closeModal('oneoff-modal')">Cancelar</button><button class="btn btn-primary">Criar aula</button></div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="substitution-modal" onclick="if(event.target===this)closeModal('substitution-modal')">
+  <form class="modal" onsubmit="saveSubstitutions(event)">
+    <div class="modal-hd"><div class="modal-title">Cobrir colega</div><button type="button" class="btn btn-sm" onclick="closeModal('substitution-modal')">Fechar</button></div>
+    <div class="modal-body"><div class="form-grid">
+      <div class="field"><label>Colega</label><input class="input" id="sub-colleague" placeholder="Nome do professor"></div>
+      <div class="field"><label>Descrição da turma *</label><input class="input" id="sub-group" required placeholder="Ex.: Grupo iniciantes do João"></div>
+      <div class="field full"><label>Datas *</label><textarea class="input" id="sub-dates" rows="3" required placeholder="Uma data por linha: 2026-07-03&#10;2026-07-10"></textarea></div>
+      <div class="field"><label>Hora *</label><input class="input" id="sub-time" type="time" required></div>
+      <div class="field"><label>Duração (minutos)</label><input class="input" id="sub-duration" type="number" min="15" step="15" value="60"></div>
+      <div class="field"><label>Clube / local</label><input class="input" id="sub-location"></div>
+      <div class="field"><label>Campo</label><input class="input" id="sub-court"></div>
+      <div class="field full"><label>Motivo</label><select id="sub-reason"><option>Férias do colega</option><option>Doença do colega</option><option>Indisponibilidade do colega</option><option>Outro</option></select></div>
+      <div class="field full"><label>Participantes conhecidos</label><textarea class="input" id="sub-participants" rows="2" placeholder="Opcional; podem ser adicionados na chamada"></textarea></div>
+      <div class="field full"><label>Notas</label><textarea class="input" id="sub-notes" rows="2"></textarea></div>
+    </div></div>
+    <div class="modal-ft"><button type="button" class="btn" onclick="closeModal('substitution-modal')">Cancelar</button><button class="btn btn-primary">Criar substituições</button></div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="calendar-modal" onclick="if(event.target===this)closeModal('calendar-modal')">
+  <form class="modal" onsubmit="saveCalendarEvent(event)">
+    <div class="modal-hd"><div class="modal-title">Exceção de calendário</div><button type="button" class="btn btn-sm" onclick="closeModal('calendar-modal')">Fechar</button></div>
+    <div class="modal-body"><input type="hidden" id="calendar-event-id"><div class="form-grid">
+      <div class="field"><label>Data *</label><input class="input" id="calendar-event-date" type="date" required></div>
+      <div class="field"><label>Tipo</label><select id="calendar-event-type" onchange="syncCalendarEventFields()"><option>Alteração</option><option>Cancelamento</option><option>Aula extra</option><option hidden>Pack</option><option hidden>Substituição</option><option hidden>Turma pontual</option></select></div>
+      <div class="field full"><label>Turma / grupo *</label><input class="input" id="calendar-event-class" list="calendar-class-options" required><datalist id="calendar-class-options"></datalist></div>
+      <input type="hidden" id="calendar-event-pack-id">
+      <div class="field"><label>Hora</label><input class="input" id="calendar-event-time" type="time"></div>
+      <div class="field"><label>Duração (minutos)</label><input class="input" id="calendar-event-duration" type="number" min="15" step="15" value="60"></div>
+      <div class="field"><label>Campo</label><input class="input" id="calendar-event-court"></div>
+      <div class="field"><label>Dada por</label><select id="calendar-event-teacher" onchange="syncCalendarEventFields()"><option value="Eu">Eu</option><option value="Outro professor">Outro professor</option><option value="Não dada">Não dada</option></select></div>
+      <div class="field full"><label>Motivo</label><select id="calendar-event-reason"><option value="">Sem motivo</option><option>Alunos não vieram</option><option>Professor doente</option><option>Aula cancelada</option><option>Feriado</option><option>Dada por outro professor</option><option>Outro</option></select></div>
+      <div class="field full"><label>Notas</label><textarea class="input" id="calendar-event-notes" rows="3"></textarea></div>
+    </div></div>
+    <div class="modal-ft"><button type="button" class="btn" onclick="closeModal('calendar-modal')">Cancelar</button><button class="btn btn-primary">Guardar</button></div>
+  </form>
+</div>
+
 <script>
 
 // ─── TRANSLATIONS ──────────────────────────────
 const LANGS = {
   en: {
-    tabs:['Dashboard','Students','Schedule','Attendance','Sessions','Exercises','⚙ Google Sheets'],
+    tabs:['Dashboard','Students','Requests','Packs','Calendar','Schedule','Attendance','Sessions','Exercises','⚙ Google Sheets'],
     notConnected:'Not connected to Sheets', connect:'⚙ Connect',
     connectedTo:'Connected to Google Sheets',
     noClassesToday:'No classes today',
@@ -491,7 +1127,7 @@ const LANGS = {
     weeklySchedule:'Weekly schedule', allDays:'All days',
     dayNames:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
     court:'court',
-    attTracker:'Attendance tracker', attSub:'Click dots to toggle: ✓ present · ✗ absent · L late',
+    attTracker:'Attendance tracker', attSub:'Choose a date and take attendance for the class',
     attStudent:'Student', attRate:'Rate',
     atRisk: names=>`⚠ ${names} missed 2+ sessions this month — consider a follow-up.`,
     aiAttInsights:'✦ Attendance insights',
@@ -516,7 +1152,7 @@ const LANGS = {
     loadingData:'Loading your data from Google Sheets...',
   },
   pt: {
-    tabs:['Início','Alunos','Horário','Presenças','Sessões','Exercícios','⚙ Google Sheets'],
+    tabs:['Início','Alunos','Pedidos','Packs','Calendário','Horário','Presenças','Sessões','Exercícios','⚙ Google Sheets'],
     notConnected:'Não ligado ao Sheets', connect:'⚙ Ligar',
     connectedTo:'Ligado ao Google Sheets',
     noClassesToday:'Sem aulas hoje',
@@ -533,7 +1169,7 @@ const LANGS = {
     weeklySchedule:'Horário semanal', allDays:'Todos os dias',
     dayNames:['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],
     court:'Campo',
-    attTracker:'Registo de Presenças', attSub:'Clica para alternar: ✓ presente · ✗ falta · L atraso',
+    attTracker:'Registo de Presenças', attSub:'Seleciona a data e marca a chamada da turma',
     attStudent:'Aluno', attRate:'Taxa',
     atRisk: names=>`⚠ ${names} faltou a 2+ sessões este mês — considera fazer um seguimento.`,
     aiAttInsights:'✦ Análise de presenças',
@@ -662,23 +1298,27 @@ function renderAll() {
   s('lbl-step1-title', lang==='pt' ? 'Carregar o ficheiro para o Google Drive' : 'Upload the file to Google Drive');
   s('lbl-step1-desc', lang==='pt' ? 'Vai a drive.google.com → arrasta o ficheiro padel_coach_manager.xlsx → clica com o botão direito → "Abrir com Google Sheets". Os dados, formatação e fórmulas transferem-se automaticamente.' : 'Go to drive.google.com → drag and drop the padel_coach_manager.xlsx file → right-click → "Open with Google Sheets". Your data, formatting, and formulas will all transfer automatically.');
   s('lbl-step2-title', lang==='pt' ? 'Criar um Google Apps Script (a ligação)' : 'Create a Google Apps Script (the bridge)');
-  s('lbl-step2-desc', lang==='pt' ? 'Na tua Google Sheet, vai a Extensões → Apps Script. Apaga o código existente e cola este script exactamente:' : 'In your Google Sheet, go to Extensions → Apps Script. Delete any existing code and paste this script exactly:');
+  s('lbl-step2-desc', lang==='pt' ? 'Na tua Google Sheet, vai a Extensões → Apps Script. Substitui o código existente pelo ficheiro apps-script/Code.gs incluído com a app.' : 'In your Google Sheet, go to Extensions → Apps Script. Replace the existing code with the included apps-script/Code.gs file.');
   s('lbl-step2-tip', lang==='pt' ? '💡 Este script permite à app ler e escrever na tua folha. Só é executado quando o chamas — o Google não partilha os teus dados com ninguém.' : '💡 This script lets the app read from and write to your sheet. It only runs when you call it — Google does not share your data with anyone.');
   s('lbl-step3-title', lang==='pt' ? 'Publicar como Web App' : 'Deploy as a Web App');
-  s('lbl-step3-desc', lang==='pt' ? 'No Apps Script: clica em Implementar → Nova implementação → escolhe "Aplicação web" → define "Quem tem acesso" como "Qualquer pessoa" → clica em Implementar. Copia o URL que aparece.' : 'In Apps Script: click Deploy → New deployment → choose type "Web app" → set "Who has access" to "Anyone" → click Deploy. Copy the URL it gives you.');
+  s('lbl-step3-desc', lang==='pt' ? 'No Apps Script: Implementar → Nova implementação → Aplicação web → Executar como "Eu" → acesso "Qualquer pessoa". Implementa e copia o URL /exec completo.' : 'In Apps Script: Deploy → New deployment → Web app → Execute as "Me" → access "Anyone". Deploy and copy the complete /exec URL.');
   s('lbl-step3-tip', lang==='pt' ? '⚠️ O URL tem este aspecto: https://script.google.com/macros/s/AKfyc.../exec — copia tudo.' : '⚠️ The URL looks like: https://script.google.com/macros/s/AKfyc.../exec — copy the whole thing.');
-  s('lbl-step4-title', lang==='pt' ? 'Cola aqui o URL do Apps Script' : 'Paste your Apps Script URL here');
-  s('lbl-step4-desc', lang==='pt' ? 'Uma vez ligado, esta app vai ler os teus alunos reais, turmas e presenças directamente da tua Google Sheet.' : 'Once connected, this app will read your real students, classes, and attendance live from your Google Sheet.');
+  s('lbl-step4-title', lang==='pt' ? 'Cola aqui o URL da Google Sheet ou Apps Script' : 'Paste your Google Sheet or Apps Script URL here');
+  s('lbl-step4-desc', lang==='pt' ? 'Uma Google Sheet pública permite leitura direta. Para também escrever alterações na folha, usa o URL de um Apps Script.' : 'A public Google Sheet supports direct read-only access. To write changes back, use an Apps Script URL.');
   s('lbl-step5-title', lang==='pt' ? 'Preenche os teus dados reais de alunos' : 'Fill in your real student data');
   s('lbl-step5-desc', lang==='pt' ? 'Abre o separador Students na tua Google Sheet. Substitui os alunos de exemplo pelos teus alunos reais. A app vai detectar as alterações automaticamente.' : 'Open the Students tab in your Google Sheet. Replace the sample students with your real students. The app will pick up the changes automatically.');
   s('lbl-step5-tip', lang==='pt' ? '📱 Adiciona este ficheiro HTML aos favoritos no telemóvel. Uma vez ligado ao Sheets, podes registar presenças no court e ficam guardadas instantaneamente.' : '📱 Bookmark this HTML file on your phone. Once connected to Sheets, you can mark attendance from the court and it saves instantly to your spreadsheet.');
-  s('setup-status', lang==='pt' ? 'Não ligado — introduz o URL do Apps Script acima para começar' : 'Not connected — enter your Apps Script URL above to get started');
+  if (!document.getElementById('setup-dot').classList.contains('connected')) {
+    s('setup-status', lang==='pt' ? 'Não ligado — introduz o URL da Google Sheet ou Apps Script acima para começar' : 'Not connected — enter your Google Sheet or Apps Script URL above to get started');
+  }
 
   // Re-render all dynamic panels
+  refreshClassSelectors();
   renderDashboard();
   renderStudents();
   renderSchedule();
   renderAttendance();
+  renderDailyAttendance();
   renderSessions();
   renderExercises();
 }
@@ -749,33 +1389,104 @@ const SCHEDULE = {
 
 const EXERCISES = {
   Iniciante:[
-    {name:'Aquecimento com bounce',dur:'10 min',focus:['coordenação','confiança'],desc:'Bater a bola na raquete de um lado e do outro. Ganha conforto com a raquete.'},
-    {name:'Rally direito cruzado',dur:'15 min',focus:['técnica','consistência'],desc:'Treinador alimenta do cesto. Alunos batem forehand cruzado para uma zona alvo.'},
-    {name:'Introdução à parede',dur:'10 min',focus:['jogo de parede','reacções'],desc:'Bola ressalta na parede de fundo. Aluno joga a devolução. Introdução simples à parede.'},
-    {name:'Jogos campo reduzido (2v2)',dur:'15 min',focus:['diversão','jogo real'],desc:'2v2 em meio campo, um ressalto. Estimula movimentação e escolha de pancada.'},
+    {name:'Controlo de bola e raquete',dur:'8 min',players:'1-4',material:'1 bola por jogador',focus:['Aquecimento','Coordenação'],desc:'Sequência de ressaltos no chão e na raquete, alternando faces e alturas.',steps:'30 segundos por tarefa. Progressão: caminhar, mudar de mão e terminar num alvo.'},
+    {name:'Direita cruzada ao alvo',dur:'12 min',players:'2-4',material:'Cesto e cones',focus:['Fundo','Direita'],desc:'Alimentação confortável para jogar a direita cruzada com margem sobre a rede.',steps:'Cinco bolas por jogador. Pontuar profundidade e recuperação à posição inicial.'},
+    {name:'Revés paralelo simples',dur:'12 min',players:'2-4',material:'Cesto e cones',focus:['Fundo','Revés'],desc:'Preparação curta, contacto à frente e direção paralela para uma zona grande.',steps:'Começar parado, depois acrescentar um passo lateral antes de cada bola.'},
+    {name:'Primeiro serviço e avanço',dur:'12 min',players:'2-4',material:'Bolas e dois alvos',focus:['Serviço','Transição'],desc:'Servir com segurança e avançar controladamente até à posição de primeira voleia.',steps:'Duas tentativas de serviço. Progressão: treinador devolve uma bola fácil à rede.'},
+    {name:'Voleio bloqueado',dur:'10 min',players:'2-4',material:'Cesto',focus:['Rede','Voleio'],desc:'Voleios lentos com raquete estável, contacto à frente e direção ao centro.',steps:'Séries de oito bolas. Progressão: alternar direita e revés sem aumentar a força.'},
+    {name:'Saída de parede de fundo',dur:'12 min',players:'2-4',material:'Cesto',focus:['Parede','Defesa'],desc:'Deixar passar a bola, rodar com espaço e devolver depois do ressalto na parede.',steps:'Marcar no chão a zona de espera. Progressão: variar direita e revés.'},
+    {name:'Lob sobre o treinador',dur:'10 min',players:'2-4',material:'Cesto e alvo',focus:['Lob','Defesa'],desc:'Criar altura suficiente para ultrapassar um adversário colocado junto à rede.',steps:'O ponto só vale se a bola passar alta e cair para lá da linha de serviço.'},
+    {name:'Rally cooperativo no corredor',dur:'12 min',players:'2-4',material:'Cones',focus:['Consistência','Controlo'],desc:'Manter a bola em jogo dentro de um corredor largo, contando o melhor rally.',steps:'Objetivo inicial de seis bolas. Reduzir o corredor quando o grupo ganha controlo.'},
   ],
   Intermédio:[
-    {name:'Serviço e ataque 3ª bola',dur:'15 min',focus:['serviço','transição'],desc:'Servir, avançar para a rede e jogar a 3ª bola de forma agressiva para ganhar o ponto.'},
-    {name:'Padrões paralelo e cruzado',dur:'20 min',focus:['táctica','posicionamento'],desc:'Drill alternando padrões paralelo e cruzado. Foco na posição de recuperação.'},
-    {name:'Rotação remate e lob',dur:'15 min',focus:['remate','lob','defesa'],desc:'Um par remata do meio campo, o outro defende com lobs. Rodar a cada 5 pontos.'},
-    {name:'Drill de pressão 4 bolas',dur:'10 min',focus:['físico','pressão'],desc:'Treinador alimenta 4 bolas rapidamente. Jogador cobre o campo todo. Trabalha pressão física e mental.'},
+    {name:'Serviço, devolução e primeira voleia',dur:'15 min',players:'4',material:'Bolas',focus:['Serviço','Transição'],desc:'Construir os três primeiros contactos do ponto com posições reais.',steps:'Jogar apenas até à primeira voleia. Depois abrir o ponto livre.'},
+    {name:'Defesa de duas paredes',dur:'15 min',players:'2-4',material:'Cesto',focus:['Parede','Defesa'],desc:'Reconhecer parede lateral-fundo e fundo-lateral, ajustando distância e rotação.',steps:'Blocos por lado. Progressão: o treinador varia profundidade sem avisar.'},
+    {name:'Lob e conquista da rede',dur:'15 min',players:'4',material:'Bolas',focus:['Lob','Transição'],desc:'O par defensor usa o lob para obrigar os adversários a recuar e conquistar a rede.',steps:'O ponto começa no fundo. Só pode ser ganho depois de uma mudança de posição.'},
+    {name:'Voleios ao espaço',dur:'12 min',players:'3-4',material:'Cones',focus:['Rede','Tática'],desc:'Direcionar o voleio para o meio, pés ou espaço livre em vez de procurar potência.',steps:'Treinador indica a zona antes da alimentação; depois o jogador decide sozinho.'},
+    {name:'Bandeja de controlo',dur:'15 min',players:'2-4',material:'Cesto e alvos',focus:['Jogo aéreo','Bandeja'],desc:'Bandeja profunda, trajetória controlada e recuperação rápida da rede.',steps:'Cinco bolas por posição. Pontuar profundidade e equilíbrio final.'},
+    {name:'Chiquita e subida',dur:'15 min',players:'4',material:'Bolas',focus:['Chiquita','Transição'],desc:'Jogar baixo aos pés do voleador e aproveitar a resposta para avançar.',steps:'A defesa recebe uma bola confortável. O ponto abre após a chiquita.'},
+    {name:'Defesa sob pressão em quatro bolas',dur:'10 min',players:'2-4',material:'Cesto',focus:['Defesa','Físico'],desc:'Sequência rápida de bolas profundas, laterais e ao corpo mantendo controlo.',steps:'Quatro bolas e troca. Qualidade vale mais do que velocidade.'},
+    {name:'Ponto condicionado paralelo-cruzado',dur:'18 min',players:'4',material:'Bolas',focus:['Tática','Consistência'],desc:'O primeiro contacto é paralelo, o segundo cruzado e depois o ponto fica livre.',steps:'Rodar pares a cada quatro pontos e discutir a recuperação posicional.'},
   ],
   Avançado:[
-    {name:'Decisão víbora/bandeja',dur:'20 min',focus:['pancadas avançadas','decisão'],desc:'Alimentar bolas altas. Jogador escolhe entre víbora e bandeja conforme a posição no campo.'},
-    {name:'Domínio da rede',dur:'15 min',focus:['jogo de rede','volley'],desc:'Um par toma a rede, o outro tem de os desalojar. Trabalhar volleys, reflexos e posicionamento.'},
-    {name:'Jogo com paragens do treinador',dur:'25 min',focus:['táctica','jogo real'],desc:'Jogar pontos — o treinador chama "stop" em qualquer momento para discutir a decisão tomada.'},
+    {name:'Decisão bandeja ou víbora',dur:'18 min',players:'2-4',material:'Cesto',focus:['Jogo aéreo','Decisão'],desc:'Escolher a pancada pela altura, distância à rede e posição dos adversários.',steps:'O treinador varia os lobs. O jogador verbaliza a decisão antes do contacto.'},
+    {name:'Víbora à grade e ao meio',dur:'15 min',players:'2-4',material:'Cesto e alvos',focus:['Jogo aéreo','Víbora'],desc:'Alternar direção agressiva à grade com bola segura ao meio.',steps:'Duas bolas por direção. Progressão: esconder a direção até ao contacto.'},
+    {name:'Contra-ataque após parede',dur:'15 min',players:'4',material:'Bolas',focus:['Parede','Contra-ataque'],desc:'Defender profundo e reconhecer a bola curta que permite acelerar ou jogar chiquita.',steps:'O treinador inicia com duas bolas difíceis e uma neutra; depois ponto livre.'},
+    {name:'Transição em semáforo',dur:'15 min',players:'4',material:'Cones coloridos',focus:['Transição','Decisão'],desc:'Verde permite subir, amarelo pede neutralização e vermelho obriga a defender.',steps:'A cor é mostrada antes do contacto. Retirar as cores na progressão final.'},
+    {name:'Pressão de voleio e cobertura',dur:'15 min',players:'4',material:'Bolas',focus:['Rede','Posicionamento'],desc:'O par da rede pressiona em conjunto, fecha o meio e cobre o paralelo.',steps:'Ponto começa com voleio neutro. Par perde se abrir distância entre jogadores.'},
+    {name:'Defesa de smash por três saídas',dur:'18 min',players:'3-4',material:'Cesto',focus:['Defesa','Smash'],desc:'Treinar saída pela porta, recuperação junto à rede e defesa após parede de fundo.',steps:'Praticar cada solução isolada antes de o treinador escolher aleatoriamente.'},
+    {name:'Golden point com padrão definido',dur:'20 min',players:'4',material:'Bolas',focus:['Tática','Pressão'],desc:'Todos os pontos começam em 40-40 com um padrão de serviço previamente escolhido.',steps:'Trocar lado e padrão a cada quatro pontos. Registar conversão de cada dupla.'},
   ],
   Competição:[
-    {name:'Análise de vídeo + replicação de padrões',dur:'30 min',focus:['estratégia','adversários'],desc:'Rever vídeo de jogo, depois replicar os padrões identificados em campo.'},
-    {name:'Simulação de jogo completo',dur:'45 min',focus:['competição','mental'],desc:'Jogo completo com pontuação, situações de pressão e análise pós-jogo com 3 melhorias chave.'},
+    {name:'Tie-break sob pressão',dur:'20 min',players:'4',material:'Bolas',focus:['Competição','Mental'],desc:'Jogar tie-breaks começando em cenários diferentes de vantagem e desvantagem.',steps:'Antes de cada ponto, a dupla define serviço, devolução e primeira intenção.'},
+    {name:'Scout e exploração de fraqueza',dur:'25 min',players:'4',material:'Ficha de observação',focus:['Estratégia','Análise'],desc:'Uma dupla observa padrões do adversário e constrói um plano para os explorar.',steps:'Cinco minutos de observação, dez de jogo e revisão objetiva no final.'},
+    {name:'Side-out e break point',dur:'20 min',players:'4',material:'Bolas',focus:['Competição','Serviço'],desc:'Blocos apenas com pontos de break e pontos para fechar serviço.',steps:'Alternar servidor a cada três pontos e medir percentagem de conversão.'},
+    {name:'Ritmo de jogo com bola nova',dur:'18 min',players:'4',material:'Bolas novas',focus:['Velocidade','Adaptação'],desc:'Ajustar preparação e distância com condições rápidas e ressaltos mais vivos.',steps:'Primeiro bloco cooperativo, segundo condicionado e terceiro competitivo.'},
+    {name:'Jogo filmado com objetivos',dur:'35 min',players:'4',material:'Telemóvel/tripé',focus:['Análise','Tática'],desc:'Jogo real com dois indicadores individuais definidos antes do início.',steps:'Rever apenas pontos-chave e escolher uma ação concreta para o bloco seguinte.'},
+    {name:'Simulação de terceiro set',dur:'30 min',players:'4',material:'Bolas',focus:['Competição','Físico'],desc:'Começar após fadiga curta e jogar um set com rotinas entre pontos.',steps:'Controlar tempo entre pontos, comunicação da dupla e decisões em 30-30.'},
   ],
   Kids:[
-    {name:'Jogos de coordenação',dur:'10 min',focus:['coordenação','diversão'],desc:'Exercícios lúdicos com a raquete: saltitar a bola, equilibrar, passar entre as pernas.'},
-    {name:'Rally com ressalto',dur:'15 min',focus:['técnica básica','confiança'],desc:'Pares de crianças em rally curto. Foco em deixar a bola ressaltar antes de bater.'},
-    {name:'Jogo do alvo',dur:'10 min',focus:['pontaria','motivação'],desc:'Colocar alvos (cones) no campo. Cada criança tem 5 tentativas de acertar. Pontuação.'},
-    {name:'Jogo livre campo reduzido',dur:'15 min',focus:['jogo real','entusiasmo'],desc:'2v2 em campo curto. Regras simples. Foco em divertir e manter a bola em jogo.'},
+    {name:'Semáforo da raquete',dur:'8 min',players:'2-8',material:'Bola por criança',focus:['Coordenação','Aquecimento'],desc:'Verde: conduzir; amarelo: equilibrar; vermelho: parar a bola na raquete.',steps:'Trocar tarefas rapidamente e atribuir pontos por controlo, não por velocidade.'},
+    {name:'Caça aos cones',dur:'10 min',players:'2-8',material:'Cones e bolas',focus:['Deslocamento','Diversão'],desc:'Depois de bater a bola, a criança recolhe um cone da cor indicada.',steps:'Usar deslocamento lateral e recuperar sempre ao ponto de partida.'},
+    {name:'Bowling de serviço',dur:'10 min',players:'2-8',material:'Cones/garrafas',focus:['Serviço','Pontaria'],desc:'Servir para derrubar ou tocar alvos colocados na caixa de serviço.',steps:'Aproximar os alvos no início e aumentar gradualmente a distância.'},
+    {name:'Guardião da rede',dur:'10 min',players:'3-6',material:'Bolas leves',focus:['Rede','Reação'],desc:'Um jogador protege três portas de cones com voleios controlados.',steps:'Trocar o guardião após cinco bolas. Alimentações sempre seguras.'},
+    {name:'Rally recorde',dur:'12 min',players:'2-8',material:'Bolas',focus:['Consistência','Cooperação'],desc:'As duplas tentam bater o próprio recorde de trocas em campo reduzido.',steps:'Permitir dois ressaltos aos mais novos e retirar um quando ganham confiança.'},
+    {name:'Rei do mini-padel',dur:'15 min',players:'4-8',material:'Cones',focus:['Jogo','Diversão'],desc:'Pontos curtos em meio campo com rotação rápida de duplas.',steps:'Serviço por baixo, regras simples e prémio para o melhor espírito de equipa.'},
   ],
 };
+
+const EXERCISE_EXPANSION = [
+  ['Iniciante','Sombra com preparação curta','6 min','1-4','Cones',['Aquecimento','Técnica'],'Repetir direita e revés sem bola, coordenando rotação, contacto imaginário e recuperação.','Três séries lentas; depois o treinador aponta aleatoriamente o lado.'],
+  ['Iniciante','Direita depois de deslocamento lateral','10 min','2-4','Cesto e cones',['Fundo','Deslocamento'],'Partir do centro, ajustar com passos curtos e jogar uma direita controlada.','Alternar lados e premiar equilíbrio, não potência.'],
+  ['Iniciante','Devolução cruzada segura','12 min','2-4','Bolas',['Devolução','Consistência'],'Receber serviços moderados e devolver cruzado com margem, mantendo a bola baixa.','Começar com serviço previsível e depois variar profundidade.'],
+  ['Iniciante','Voleio em espelho','10 min','2-4','Bolas',['Rede','Coordenação'],'Dois jogadores próximos da rede imitam o movimento e cooperam com voleios suaves.','Contar sequências de dez sem perder posição.'],
+  ['Iniciante','Parede ou antes da parede','12 min','2-4','Cesto',['Parede','Decisão'],'Identificar bolas que devem ser jogadas antes do vidro e bolas que devem passar.','O jogador diz “antes” ou “parede” antes de se mover.'],
+  ['Iniciante','Circuito de quatro estações básicas','20 min','4-8','Cones, bolas e alvos',['Estações','Técnica'],'Rotação por controlo de bola, direita, serviço e mini-rally.','Quatro minutos por estação e um minuto para trocar.'],
+  ['Iniciante','Ponto só pelo meio','15 min','4','Bolas',['Jogo','Tática'],'Jogo normal, mas todas as bolas devem passar por uma zona central larga.','Ajuda a compreender margem e reduz procura prematura de ângulos.'],
+  ['Iniciante','Escada de consistência','12 min','2-4','Bolas',['Consistência','Objetivos'],'Completar rallies de 3, 5, 7 e 10 bolas para subir de nível.','Se falhar, repetir o mesmo patamar sem penalização.'],
+
+  ['Intermédio','Devolução baixa aos pés','12 min','2-4','Bolas e cones',['Devolução','Tática'],'Devolver serviço aos pés do servidor que avança, evitando altura confortável.','Alternar paralelo e cruzado conforme a posição do parceiro.'],
+  ['Intermédio','Bajada controlada depois da parede','15 min','2-4','Cesto',['Parede','Bajada'],'Atacar uma bola alta depois da parede de fundo sem perder controlo nem posição.','Primeiro ao meio; depois escolher pés ou grade.'],
+  ['Intermédio','Contraparede de emergência','12 min','2-4','Cesto',['Parede','Defesa'],'Usar a parede de fundo própria quando não há espaço para uma resposta convencional.','Treinar trajetória alta e recuperação imediata da posição.'],
+  ['Intermédio','Voleio, voleio e bandeja','15 min','2-4','Cesto',['Rede','Jogo aéreo'],'Sequência de dois voleios e uma bola alta, mantendo a rede após a bandeja.','Variar o último lob para obrigar a ajustar os pés.'],
+  ['Intermédio','Subida em bloco da dupla','15 min','4','Bolas',['Transição','Posicionamento'],'Os dois jogadores avançam juntos após bola profunda ou chiquita eficaz.','Parar o ponto quando a distância entre parceiros fica excessiva.'],
+  ['Intermédio','Defesa cruzada com troca de posições','15 min','4','Bolas',['Defesa','Comunicação'],'Defender bolas ao meio e decidir claramente quem joga e quem cobre.','Obrigar comunicação verbal antes do contacto.'],
+  ['Intermédio','Jogo sem lob','18 min','4','Bolas',['Tática','Transição'],'A dupla do fundo deve conquistar a rede através de chiquita, passe ou bola ao corpo.','Abrir o jogo após a primeira conquista bem-sucedida.'],
+  ['Intermédio','Jogo só com lob para mudar a rede','18 min','4','Bolas',['Lob','Tática'],'A posição de ataque apenas pode mudar através de um lob eficaz.','Pontuar também a qualidade da recuperação depois do lob.'],
+  ['Intermédio','Estações: defesa, transição e rede','24 min','4-8','Cestos e cones',['Estações','Jogo'],'Três estações específicas seguidas de pontos condicionados.','Seis minutos por estação e seis minutos de aplicação em jogo.'],
+
+  ['Avançado','Bajada com leitura do bloqueio','15 min','4','Bolas',['Bajada','Decisão'],'Depois da parede, escolher aceleração, chiquita ou bola ao meio conforme os voleadores.','Os defensores mudam discretamente a cobertura antes do contacto.'],
+  ['Avançado','Bandeja em movimento para trás','15 min','2-4','Cesto',['Bandeja','Deslocamento'],'Executar bandeja após recuo diagonal, mantendo o corpo equilibrado e a rede.','Variar profundidade e lado do lob.'],
+  ['Avançado','Smash por três ou recuperação','18 min','2-4','Cesto',['Smash','Decisão'],'Escolher entre smash por três e bandeja de recuperação conforme altura e posição.','A decisão errada não pontua mesmo que a execução resulte.'],
+  ['Avançado','Rulo à grade','15 min','2-4','Cesto e alvo',['Jogo aéreo','Rulo'],'Trabalhar impacto alto com efeito para procurar a grade lateral.','Começar sem oposição e terminar com defesa real.'],
+  ['Avançado','Bloqueio de bajada','12 min','3-4','Bolas',['Rede','Reação'],'Voleadores bloqueiam uma bajada rápida sem armar excessivamente a raquete.','Alimentador varia corpo, meio e paralelo.'],
+  ['Avançado','Saída de campo e cobertura do parceiro','18 min','4','Bolas',['Saída de campo','Comunicação'],'Um jogador sai pela porta para recuperar o smash enquanto o parceiro reorganiza a defesa.','Treinar chamada, trajetória de retorno e reposicionamento.'],
+  ['Avançado','Finta de chiquita e lob','15 min','4','Bolas',['Chiquita','Engano'],'Usar preparação semelhante para esconder chiquita e lob.','O par da rede tenta antecipar; ponto extra se escolher mal.'],
+  ['Avançado','Ponto com segunda oportunidade','18 min','4','Bolas',['Tática','Consistência'],'Após erro tático, o treinador repõe uma bola idêntica para corrigir imediatamente.','A dupla explica em uma frase o que mudou.'],
+  ['Avançado','Estações de alta intensidade','24 min','4-8','Cestos, cones e cronómetro',['Estações','Físico'],'Rotação por defesa rápida, voleio de reação, jogo aéreo e ponto condicionado.','Quatro minutos de trabalho e um de recuperação por estação.'],
+
+  ['Competição','Primeiros quatro golpes','20 min','4','Bolas',['Padrões','Competição'],'Treinar serviço, devolução, primeira voleia e resposta com intenção definida.','Registar qual padrão produz mais bolas neutras ou vantagem.'],
+  ['Competição','Devolução em break point','18 min','4','Bolas',['Devolução','Pressão'],'Todos os pontos começam em vantagem do servidor ou break point.','A dupla recebedora define zona e intenção antes do serviço.'],
+  ['Competição','Plano A, B e C','24 min','4','Bolas e quadro',['Estratégia','Adaptação'],'Jogar três blocos com estratégias diferentes contra a mesma dupla.','Comparar resultados e escolher o plano mais sustentável.'],
+  ['Competição','Comunicação entre pontos','18 min','4','Bolas',['Mental','Comunicação'],'Aplicar uma rotina curta: informação, decisão e mensagem positiva.','O treinador avalia clareza e utilidade, não quantidade de fala.'],
+  ['Competição','Set com restrição variável','30 min','4','Bolas',['Competição','Adaptação'],'A cada dois jogos surge uma condição: sem lob, só segundo serviço ou golden point.','Observar rapidez de adaptação e decisões sob incerteza.'],
+  ['Competição','Defesa após fadiga específica','20 min','2-4','Cones e cesto',['Físico','Defesa'],'Deslocamento curto intenso seguido de sequência defensiva real.','Manter blocos breves para preservar qualidade técnica.'],
+  ['Competição','Treino por indicadores','30 min','4','Bolas e ficha',['Análise','Competição'],'Jogar e medir lobs eficazes, erros de devolução, conquista da rede e conversão.','Selecionar apenas dois indicadores por sessão.'],
+  ['Competição','Match play com coaching limitado','35 min','4','Bolas',['Mental','Autonomia'],'Jogar set com apenas duas intervenções permitidas ao treinador.','A dupla deve resolver os restantes problemas autonomamente.'],
+
+  ['Kids','Animais do padel','8 min','2-8','Cones',['Aquecimento','Imaginação'],'Mover-se como caranguejo, sapo ou flamingo enquanto controla a bola.','Associar cada animal a um padrão de deslocamento.'],
+  ['Kids','Entrega do tesouro','10 min','2-8','Bolas e arcos',['Coordenação','Cooperação'],'Transportar bolas na raquete até arcos-alvo sem deixar cair.','Fazer em pares para evitar foco excessivo na velocidade.'],
+  ['Kids','Monstro da parede','10 min','2-8','Bolas leves',['Parede','Diversão'],'Enviar a bola à parede e apanhá-la depois do ressalto antes que o “monstro” acorde.','Progredir de apanhar para bater após o vidro.'],
+  ['Kids','Portas coloridas','10 min','2-8','Cones coloridos',['Pontaria','Decisão'],'O treinador chama uma cor e a criança direciona a bola pela porta correspondente.','Mais tarde chamar a cor apenas após o ressalto.'],
+  ['Kids','Equipa contra o treinador','12 min','3-8','Bolas',['Jogo','Cooperação'],'O grupo soma pontos por cada bola devolvida ao campo do treinador.','Definir metas coletivas e celebrar o recorde do grupo.'],
+  ['Kids','Circuito de aventura','15 min','3-8','Cones, arcos e bolas',['Estações','Coordenação'],'Percurso com equilíbrio, slalom, golpe ao alvo e mini-rally.','Adaptar dificuldade por idade sem eliminar ninguém.'],
+  ['Kids','Apanha e bate em dupla','10 min','2-8','Bolas',['Cooperação','Técnica'],'Uma criança lança, a outra deixa ressaltar e joga para uma zona grande.','Trocar funções a cada cinco bolas.'],
+  ['Kids','Mini-torneio de desafios','18 min','4-8','Cones e bolas',['Jogo','Motivação'],'Duplas rodam por desafios curtos de serviço, rally e alvo.','Pontuar esforço, cooperação e melhoria além do resultado.'],
+];
+
+EXERCISE_EXPANSION.forEach(([level,name,dur,players,material,focus,desc,steps]) => {
+  EXERCISES[level].push({name,dur,players,material,focus,desc,steps});
+});
 
 const SESSIONS = [
   {date:'07/04/2025',class:'M6 - Teste',level:'Iniciante',theme:'Deslocamento e Direito',exercises:['Aquecimento com bounce','Rally direito cruzado','Jogos campo reduzido (2v2)'],note:'Boa energia.'},
@@ -788,6 +1499,13 @@ const SESSIONS = [
 // ─── ATTENDANCE DATA ──────────────────────────
 const WEEKS = ['7 Abr','14 Abr','21 Abr','28 Abr'];
 const ATT = {};
+let ATTENDANCE_ROWS = [];
+let DAILY_ATTENDANCE = {};
+let DAILY_ATTENDANCE_EXTRAS = [];
+let REQUESTS = [];
+let PACKS = [];
+let CALENDAR_EVENTS = [];
+let PACK_AFTER_SAVE = '';
 ['N5/6 | Ter_18H','N3/4 | Ter_19H','Terça, 20H','Quarta, 19H','Quarta, 20H','Quarta, 21H','Sexta, 16H','Sexta, 17H','Kids | Sex_18H','N3/4 | Sex_20H'].forEach(cls => {
   const studs = STUDENTS.filter(s => s.class === cls);
   let seed = cls.length;
@@ -803,16 +1521,629 @@ const levelBadge = l => ({Beginner:'b-green',Iniciante:'b-green',Intermediate:'b
 const avClass = name => 'av-'+(name.charCodeAt(0)%5);
 const initials = name => name.split(' ').map(p=>p[0]).join('').slice(0,2).toUpperCase();
 const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const STORAGE_KEY = 'padel_manager_data_v1';
+const uid = prefix => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`;
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isActiveStudent = student => student.active !== false && student.active !== 'false' && student.active !== 'Não' && student.active !== 'No';
+
+function hydrateRecords() {
+  STUDENTS.forEach(student => {
+    if (!student.id) student.id = uid('student');
+    if (student.active === undefined) student.active = true;
+    if (student.email === undefined) student.email = '';
+    if (student.phone === undefined) student.phone = '';
+  });
+  Object.values(SCHEDULE).flat().forEach(item => {
+    if (!item.id) item.id = uid('class');
+  });
+}
+
+function loadLocalData() {
+  if (sheetsUrl) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (!saved) return;
+    if (Array.isArray(saved.students)) {
+      STUDENTS.length = 0;
+      saved.students.forEach(item => STUDENTS.push(item));
+    }
+    if (saved.schedule && typeof saved.schedule === 'object') {
+      Object.keys(SCHEDULE).forEach(key => delete SCHEDULE[key]);
+      Object.assign(SCHEDULE, saved.schedule);
+    }
+    if (saved.attendance && typeof saved.attendance === 'object') {
+      Object.keys(ATT).forEach(key => delete ATT[key]);
+      Object.assign(ATT, saved.attendance);
+    }
+  } catch (error) {
+    console.warn('Could not restore local data:', error);
+  }
+}
+
+function persistData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    students: STUDENTS,
+    schedule: SCHEDULE,
+    attendance: ATT,
+  }));
+}
+
+function getClassNames() {
+  return [...new Set(Object.values(SCHEDULE).flat().map(item => item.name).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+}
+
+function requireWritableData() {
+  if (!sheetsWriteUrl) {
+    alert(lang === 'pt'
+      ? 'Para guardar alterações, liga o URL do Google Apps Script no separador Google Sheets.'
+      : 'Connect the Google Apps Script URL to save changes.');
+    return false;
+  }
+  if (!sheetsToken) {
+    alert(lang === 'pt'
+      ? 'Introduz o token de escrita no separador Google Sheets.'
+      : 'Enter the write token in the Google Sheets tab.');
+    return false;
+  }
+  return true;
+}
+
+function refreshClassSelectors() {
+  const classes = getClassNames();
+  const attendanceSelect = document.getElementById('att-class');
+  const currentAttendance = attendanceSelect.value;
+  attendanceSelect.innerHTML = classes.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  if (classes.includes(currentAttendance)) attendanceSelect.value = currentAttendance;
+  else {
+    const firstActiveClass = classes.find(name => STUDENTS.some(student => isActiveStudent(student) && student.class === name));
+    if (firstActiveClass) attendanceSelect.value = firstActiveClass;
+  }
+
+  const sessionSelect = document.getElementById('filter-session-class');
+  const currentSession = sessionSelect.value;
+  sessionSelect.innerHTML = `<option value="">${esc(L().allClasses)}</option>` + classes.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  if (classes.includes(currentSession)) sessionSelect.value = currentSession;
+
+  const studentClass = document.getElementById('student-class');
+  const currentStudentClass = studentClass.value;
+  studentClass.innerHTML = '<option value="">Sem turma</option>' + classes.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  if (classes.includes(currentStudentClass)) studentClass.value = currentStudentClass;
+}
+
+function updateDashboardStats() {
+  const activeStudents = STUDENTS.filter(isActiveStudent);
+  const totalClasses = Object.values(SCHEDULE).reduce((total, list) => total + list.length, 0);
+  const records = ATTENDANCE_ROWS.length;
+  const present = ATTENDANCE_ROWS.filter(row => ['P','A','L'].includes(String(row.sheetStatus).toUpperCase())).length;
+  document.getElementById('d-students').textContent = activeStudents.length;
+  document.getElementById('d-classes').textContent = totalClasses;
+  document.getElementById('d-att').textContent = records ? `${Math.round(present / records * 100)}%` : '—';
+  document.getElementById('d-sessions').textContent = SESSIONS.length;
+  const hours = teachingHours();
+  document.getElementById('d-hours-week').textContent = formatHours(hours.week);
+  document.getElementById('d-hours-month').textContent = formatHours(hours.month);
+  const scheduledDays = Object.values(SCHEDULE).filter(list => list.length).length;
+  document.getElementById('lbl-stat-classes-sub').textContent = lang === 'pt' ? `${scheduledDays} dias` : `${scheduledDays} days`;
+}
+
+function formatHours(minutes) {
+  const hours = minutes / 60;
+  return Number.isInteger(hours) ? `${hours}h` : `${hours.toFixed(1).replace('.',',')}h`;
+}
+
+function teachingHours() {
+  const today = new Date(`${isoToday()}T12:00:00`);
+  const startWeek = weekStart(isoToday());
+  const startMonth = new Date(today.getFullYear(), today.getMonth(), 1, 12);
+  const calls = new Map();
+  ATTENDANCE_ROWS.forEach(row => {
+    const iso = displayDateToIso(row.date);
+    calls.set(`${iso}|${row.class}`, {date:iso,className:row.class});
+  });
+  let week = 0;
+  let month = 0;
+  calls.forEach(call => {
+    const date = new Date(`${call.date}T12:00:00`);
+    const exception = CALENDAR_EVENTS.find(item => item.date === call.date && item.className === call.className);
+    if (exception && (exception.type === 'Cancelamento' || exception.teacher === 'Outro professor' || exception.teacher === 'Não dada')) return;
+    const recurring = Object.values(SCHEDULE).flat().find(item => item.name === call.className);
+    const duration = Number(exception?.duration || recurring?.duration || 60);
+    if (date >= startWeek && date < new Date(startWeek.getTime()+7*86400000)) week += duration;
+    if (date >= startMonth && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear()) month += duration;
+  });
+  return {week, month};
+}
 
 // ─── TABS ───────────────────────────────────────
 function switchTab(t) {
   document.querySelectorAll('.tab').forEach((el,i)=>{
-    el.classList.toggle('active',['dashboard','students','schedule','attendance','sessions','exercises','setup'][i]===t);
+    el.classList.toggle('active',['dashboard','students','requests','packs','calendar','schedule','attendance','sessions','exercises','setup'][i]===t);
   });
   document.querySelectorAll('.panel').forEach(el=>el.classList.remove('active'));
   document.getElementById('tab-'+t).classList.add('active');
-  const renders = {students:renderStudents,schedule:renderSchedule,attendance:renderAttendance,sessions:renderSessions,exercises:renderExercises};
+  const renders = {students:renderStudents,requests:renderRequests,packs:renderPacks,calendar:renderCalendar,schedule:renderSchedule,attendance:renderAttendance,sessions:renderSessions,exercises:renderExercises};
   if(renders[t]) renders[t]();
+}
+
+function openAttendanceForClass(encodedClassName, date = isoToday()) {
+  const className = decodeURIComponent(encodedClassName);
+  switchTab('attendance');
+  refreshClassSelectors();
+  const attendanceSelect = document.getElementById('att-class');
+  if (![...attendanceSelect.options].some(option => option.value === className)) {
+    attendanceSelect.add(new Option(className, className));
+  }
+  document.getElementById('att-class').value = className;
+  document.getElementById('att-date').value = date;
+  renderAttendance();
+  renderDailyAttendance();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openStudentsForClass(encodedClassName) {
+  const className = decodeURIComponent(encodedClassName);
+  switchTab('students');
+  document.getElementById('student-search').value = className;
+  document.getElementById('filter-status').value = 'active';
+  renderStudents();
+}
+
+function refreshRequestClassOptions() {
+  const options = '<option value="">Sem turma específica</option>' + getClassNames().map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  document.getElementById('request-class').innerHTML = options;
+  document.getElementById('calendar-class-options').innerHTML = getClassNames().map(name => `<option value="${esc(name)}"></option>`).join('');
+}
+
+function renderRequests() {
+  const filter = document.getElementById('request-filter').value;
+  const list = REQUESTS.filter(item => !filter || item.status === filter).sort((a,b) => String(b.created).localeCompare(String(a.created)));
+  document.getElementById('request-list').innerHTML = list.length ? list.map(item => `
+    <div class="card" style="margin-bottom:8px">
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div class="avatar ${avClass(item.name)}">${initials(item.name)}</div>
+        <div style="flex:1"><div class="s-name">${esc(item.name)} <span class="badge b-purple">${esc(item.type)}</span> <span class="badge ${item.status==='Pendente'?'b-amber':item.status==='Concluído'?'b-green':'b-gray'}">${esc(item.status)}</span></div>
+        <div class="s-sub">${esc([item.phone,item.email,item.level,item.className].filter(Boolean).join(' · '))}</div>${item.notes?`<div class="session-note">${esc(item.notes)}</div>`:''}</div>
+        <button class="btn btn-sm" onclick="openRequestModal('${encodeURIComponent(item.id)}')">Editar</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteRequest('${encodeURIComponent(item.id)}')">Apagar</button>
+      </div>
+    </div>`).join('') : '<div class="empty-state">Sem pedidos neste estado.</div>';
+}
+
+function openRequestModal(encodedId = '') {
+  refreshRequestClassOptions();
+  const id = decodeURIComponent(encodedId);
+  const item = REQUESTS.find(entry => String(entry.id) === String(id));
+  document.getElementById('request-modal-title').textContent = item ? 'Editar pedido' : 'Novo pedido';
+  document.getElementById('request-id').value = item?.id || '';
+  document.getElementById('request-name').value = item?.name || '';
+  document.getElementById('request-phone').value = item?.phone || '';
+  document.getElementById('request-email').value = item?.email || '';
+  document.getElementById('request-type').value = item?.type || 'Interesse';
+  document.getElementById('request-level').value = item?.level || 'Não definido';
+  document.getElementById('request-class').value = item?.className || '';
+  document.getElementById('request-status').value = item?.status || 'Pendente';
+  document.getElementById('request-notes').value = item?.notes || '';
+  document.getElementById('request-modal').classList.add('open');
+}
+
+async function saveRequest(event) {
+  event.preventDefault();
+  if (!requireWritableData()) return;
+  const id = document.getElementById('request-id').value;
+  const values = {
+    'ID': id,
+    'Data Pedido': isoToday(),
+    'Nome': document.getElementById('request-name').value.trim(),
+    'Telefone': document.getElementById('request-phone').value.trim(),
+    'Email': document.getElementById('request-email').value.trim(),
+    'Tipo': document.getElementById('request-type').value,
+    'Nível': document.getElementById('request-level').value,
+    'Turma Interesse': document.getElementById('request-class').value,
+    'Estado': document.getElementById('request-status').value,
+    'Notas': document.getElementById('request-notes').value.trim(),
+  };
+  try {
+    await writeSheet({sheet:'Pedidos',action:id?'update':'create',key:id,values});
+    closeModal('request-modal');
+    await loadFromSheets();
+    switchTab('requests');
+    showSuccess('Pedido guardado.');
+  } catch (error) { showError(error.message); }
+}
+
+async function deleteRequest(encodedId) {
+  if (!requireWritableData()) return;
+  const id = decodeURIComponent(encodedId);
+  if (!confirm('Apagar este pedido?')) return;
+  try {
+    await writeSheet({sheet:'Pedidos',action:'delete',key:id});
+    await loadFromSheets();
+    switchTab('requests');
+  } catch (error) { showError(error.message); }
+}
+
+function scheduledPackSessions(packId) {
+  const pack = PACKS.find(item => String(item.id) === String(packId));
+  return CALENDAR_EVENTS.filter(item =>
+    String(item.packId) === String(packId) ||
+    (!item.packId && item.type === 'Pack' && pack && item.className.includes(`Pack - ${pack.buyer}`))
+  ).length;
+}
+
+function renderPacks() {
+  const filter = document.getElementById('pack-filter').value;
+  const list = PACKS.filter(item => !filter || item.status === filter);
+  document.getElementById('pack-list').innerHTML = list.length ? list.map(item => {
+    const scheduled = scheduledPackSessions(item.id);
+    const remaining = Math.max(0, item.sessions - scheduled);
+    const participantLabels = String(item.participants || item.buyer).split(/[,;\n]+/).map(name => name.trim()).filter(Boolean).map(name => {
+      const student = STUDENTS.find(entry => entry.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+      return `<span class="badge ${student?'b-blue':'b-gray'}">${esc(name)} · ${student?'Aluno':'Sem ficha'}</span>`;
+    }).join(' ');
+    return `<div class="card" style="margin-bottom:8px">
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div class="avatar ${avClass(item.buyer)}">${initials(item.buyer)}</div>
+        <div style="flex:1">
+          <div class="s-name">${esc(item.buyer)} <span class="badge ${item.status==='Ativo'?'b-green':'b-gray'}">${esc(item.status)}</span></div>
+          <div class="s-sub">${item.people} pessoa${item.people===1?'':'s'} · ${scheduled}/${item.sessions} aulas agendadas · <strong>${remaining} por agendar</strong></div>
+          ${participantLabels?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${participantLabels}</div>`:''}
+          ${item.notes?`<div class="session-note">${esc(item.notes)}</div>`:''}
+        </div>
+        ${item.status==='Ativo'&&remaining>0?`<button class="btn btn-primary btn-sm" onclick="schedulePack('${encodeURIComponent(item.id)}')">Agendar aula</button>`:''}
+        <button class="btn btn-sm" onclick="openPackModal('${encodeURIComponent(item.id)}')">Editar</button>
+        <button class="btn btn-sm btn-danger" onclick="deletePack('${encodeURIComponent(item.id)}')">Apagar</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty-state">Sem packs neste estado.</div>';
+}
+
+function openPackModal(encodedId = '', afterSave = '') {
+  PACK_AFTER_SAVE = afterSave;
+  const id = decodeURIComponent(encodedId);
+  const item = PACKS.find(entry => String(entry.id) === id);
+  document.getElementById('pack-modal-title').textContent = item ? 'Editar pack' : 'Novo pack';
+  document.getElementById('pack-id').value = item?.id || '';
+  document.getElementById('pack-buyer').value = item?.buyer || '';
+  document.getElementById('pack-phone').value = item?.phone || '';
+  document.getElementById('pack-email').value = item?.email || '';
+  document.getElementById('pack-people-count').value = item?.people || 1;
+  document.getElementById('pack-session-count').value = item?.sessions || 5;
+  document.getElementById('pack-participants').value = item?.participants || '';
+  document.getElementById('pack-status').value = item?.status || 'Ativo';
+  document.getElementById('pack-notes').value = item?.notes || '';
+  document.getElementById('pack-modal').classList.add('open');
+}
+
+function openPackFromCalendar() {
+  openPackModal('', 'calendar');
+}
+
+async function savePack(event) {
+  event.preventDefault();
+  if (!requireWritableData()) return;
+  const id = document.getElementById('pack-id').value;
+  const sessionCount = Number(document.getElementById('pack-session-count').value);
+  if (sessionCount < 2) {
+    showError('Um pack deve ter pelo menos 2 aulas. Para uma única sessão, usa Aula avulsa no Calendário.');
+    return;
+  }
+  const values = {
+    'ID':id, 'Data Compra':isoToday(),
+    'Comprador':document.getElementById('pack-buyer').value.trim(),
+    'Telefone':document.getElementById('pack-phone').value.trim(),
+    'Email':document.getElementById('pack-email').value.trim(),
+    'Nº Pessoas':Number(document.getElementById('pack-people-count').value),
+    'Participantes':document.getElementById('pack-participants').value.trim(),
+    'Nº Aulas':sessionCount,
+    'Estado':document.getElementById('pack-status').value,
+    'Notas':document.getElementById('pack-notes').value.trim(),
+  };
+  try {
+    const result = await writeSheet({sheet:'Packs',action:id?'update':'create',key:id,values});
+    const afterSave = !id ? PACK_AFTER_SAVE : '';
+    PACK_AFTER_SAVE = '';
+    closeModal('pack-modal');
+    await loadFromSheets();
+    if (afterSave === 'calendar') {
+      const created = PACKS.find(item => String(item.id) === String(result.key));
+      if (created) {
+        schedulePack(encodeURIComponent(created.id));
+        return;
+      }
+    }
+    switchTab('packs');
+    showSuccess('Pack guardado.');
+  } catch (error) { showError(error.message); }
+}
+
+async function deletePack(encodedId) {
+  if (!requireWritableData()) return;
+  const id = decodeURIComponent(encodedId);
+  if (scheduledPackSessions(id)) return showError('Apaga primeiro as aulas deste pack no calendário.');
+  if (!confirm('Apagar este pack?')) return;
+  try {
+    await writeSheet({sheet:'Packs',action:'delete',key:id});
+    await loadFromSheets();
+    switchTab('packs');
+  } catch (error) { showError(error.message); }
+}
+
+function schedulePack(encodedId) {
+  const id = decodeURIComponent(encodedId);
+  const item = PACKS.find(entry => String(entry.id) === id);
+  if (!item) return;
+  openCalendarModal();
+  document.getElementById('calendar-event-type').value = 'Pack';
+  document.getElementById('calendar-event-pack-id').value = item.id;
+  document.getElementById('calendar-event-class').value = `Pack - ${item.buyer} (${item.people} pessoa${item.people===1?'':'s'})`;
+  document.getElementById('calendar-event-notes').value = item.participants ? `Participantes: ${item.participants}` : '';
+}
+
+function packForClassName(className) {
+  const event = CALENDAR_EVENTS.find(item => item.type === 'Pack' && item.className === className);
+  if (!event) return null;
+  return PACKS.find(item =>
+    (event.packId && String(item.id) === String(event.packId)) ||
+    (!event.packId && className.includes(`Pack - ${item.buyer}`))
+  ) || null;
+}
+
+function packRoster(className) {
+  const pack = packForClassName(className);
+  if (!pack) return [];
+  const names = String(pack.participants || pack.buyer).split(/[,;\n]+/).map(name => name.trim()).filter(Boolean);
+  return names.map((name, index) => {
+    const student = STUDENTS.find(item => item.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+    return student || {
+      id:`pack_${pack.id}_${index}`,
+      name,
+      level:'',
+      class:'',
+      isPackGuest:true,
+    };
+  });
+}
+
+function openSubstitutionModal() {
+  document.getElementById('sub-colleague').value = '';
+  document.getElementById('sub-group').value = '';
+  document.getElementById('sub-dates').value = '';
+  document.getElementById('sub-time').value = '';
+  document.getElementById('sub-duration').value = 60;
+  document.getElementById('sub-location').value = '';
+  document.getElementById('sub-court').value = '';
+  document.getElementById('sub-reason').value = 'Férias do colega';
+  document.getElementById('sub-participants').value = '';
+  document.getElementById('sub-notes').value = '';
+  document.getElementById('substitution-modal').classList.add('open');
+}
+
+function openOneOffClassModal() {
+  document.getElementById('oneoff-name').value = '';
+  document.getElementById('oneoff-kind').value = 'Aula avulsa';
+  document.getElementById('oneoff-date').value = document.getElementById('calendar-date').value || isoToday();
+  document.getElementById('oneoff-time').value = '';
+  document.getElementById('oneoff-duration').value = 60;
+  document.getElementById('oneoff-location').value = '';
+  document.getElementById('oneoff-court').value = '';
+  document.getElementById('oneoff-participants').value = '';
+  document.getElementById('oneoff-notes').value = '';
+  document.getElementById('oneoff-modal').classList.add('open');
+}
+
+async function saveOneOffClass(event) {
+  event.preventDefault();
+  if (!requireWritableData()) return;
+  const name = document.getElementById('oneoff-name').value.trim();
+  const kind = document.getElementById('oneoff-kind').value;
+  const participants = document.getElementById('oneoff-participants').value.trim();
+  const className = `${kind === 'Aula experimental' ? 'Experimental' : kind === 'Aula avulsa' ? 'Avulsa' : kind} - ${name}`;
+  const notes = [
+    document.getElementById('oneoff-location').value.trim(),
+    participants ? `Participantes: ${participants}` : '',
+    document.getElementById('oneoff-notes').value.trim()
+  ].filter(Boolean).join(' · ');
+  try {
+    await writeSheet({sheet:'Calendário',action:'create',values:{
+      'Data':document.getElementById('oneoff-date').value,
+      'Tipo':'Turma pontual',
+      'Turma':className,
+      'Hora':document.getElementById('oneoff-time').value,
+      'Duração':Number(document.getElementById('oneoff-duration').value)||60,
+      'Campo':document.getElementById('oneoff-court').value.trim(),
+      'Dada por':'Eu',
+      'Motivo':kind,
+      'Notas':notes,
+      'Pack ID':''
+    }});
+    closeModal('oneoff-modal');
+    await loadFromSheets();
+    document.getElementById('calendar-date').value = document.getElementById('oneoff-date').value;
+    switchTab('calendar');
+    showSuccess(`${kind} criada.`);
+  } catch (error) { showError(error.message); }
+}
+
+async function saveSubstitutions(event) {
+  event.preventDefault();
+  if (!requireWritableData()) return;
+  const colleague = document.getElementById('sub-colleague').value.trim();
+  const group = document.getElementById('sub-group').value.trim();
+  const dates = document.getElementById('sub-dates').value.split(/[\n,;]+/).map(value => value.trim()).filter(Boolean);
+  const invalid = dates.find(date => !/^\d{4}-\d{2}-\d{2}$/.test(date));
+  if (invalid) return showError(`Data inválida: ${invalid}. Usa AAAA-MM-DD.`);
+  const participants = document.getElementById('sub-participants').value.trim();
+  const className = `Substituição - ${group}${colleague ? ` (${colleague})` : ''}`;
+  const notes = [participants ? `Participantes: ${participants}` : '', document.getElementById('sub-notes').value.trim()].filter(Boolean).join('\n');
+  try {
+    for (const date of dates) {
+      await writeSheet({sheet:'Calendário',action:'create',values:{
+        'Data':date, 'Tipo':'Substituição', 'Turma':className,
+        'Hora':document.getElementById('sub-time').value,
+        'Duração':Number(document.getElementById('sub-duration').value)||60,
+        'Campo':document.getElementById('sub-court').value.trim(),
+        'Dada por':'Eu', 'Motivo':document.getElementById('sub-reason').value,
+        'Notas':[document.getElementById('sub-location').value.trim(),notes].filter(Boolean).join(' · '),
+        'Pack ID':''
+      }});
+    }
+    closeModal('substitution-modal');
+    await loadFromSheets();
+    document.getElementById('calendar-date').value = dates[0];
+    switchTab('calendar');
+    showSuccess(`${dates.length} substituição${dates.length===1?' criada':'ões criadas'}.`);
+  } catch (error) { showError(error.message); }
+}
+
+function calendarEventRoster(className, type, prefix, date = '') {
+  const event = CALENDAR_EVENTS.find(item => item.type === type && item.className === className && (!date || item.date === date));
+  const match = event?.notes?.match(/Participantes:\s*([^·\n]+)/i);
+  if (!match) return [];
+  return match[1].split(/[,;]+/).map((name,index) => {
+    name = name.trim();
+    const student = STUDENTS.find(item => item.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+    return student || {id:`${prefix}_${event.id}_${index}`,name,level:'',class:'',isPackGuest:true};
+  }).filter(item => item.name);
+}
+
+function substitutionRoster(className, date = '') {
+  return calendarEventRoster(className, 'Substituição', 'sub', date);
+}
+
+function oneOffRoster(className, date = '') {
+  return calendarEventRoster(className, 'Turma pontual', 'oneoff', date);
+}
+
+function eventRoster(className, date = '') {
+  if (packRoster(className).length) return packRoster(className);
+  if (substitutionRoster(className, date).length) return substitutionRoster(className, date);
+  return oneOffRoster(className, date);
+}
+
+function weekStart(value) {
+  const date = new Date(`${value || isoToday()}T12:00:00`);
+  const day = date.getDay() || 7;
+  date.setDate(date.getDate() - day + 1);
+  return date;
+}
+
+function dateIso(date) {
+  return new Date(date.getTime() - date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+
+function changeCalendarWeek(days) {
+  const input = document.getElementById('calendar-date');
+  const date = new Date(`${input.value || isoToday()}T12:00:00`);
+  date.setDate(date.getDate() + days);
+  input.value = dateIso(date);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const input = document.getElementById('calendar-date');
+  if (!input.value) input.value = isoToday();
+  const showEmpty = document.getElementById('calendar-show-empty').checked;
+  const start = weekStart(input.value);
+  const engDays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const ptDays = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  const columns = [];
+  for (let index=0; index<7; index++) {
+    const date = new Date(start); date.setDate(start.getDate()+index);
+    const iso = dateIso(date);
+    const exceptions = CALENDAR_EVENTS.filter(item => item.date === iso);
+    const recurring = (SCHEDULE[engDays[index]] || []).map(item => {
+      const exception = exceptions.find(event => event.className === item.name);
+      return exception ? {...item,...exception,calendarEventId:exception.id,time:exception.time||item.time,court:exception.court||item.court} : {...item,type:'Recorrente',date:iso};
+    }).filter(item => item.type !== 'Cancelamento');
+    const extras = exceptions.filter(item => ['Aula extra','Pack','Substituição','Turma pontual'].includes(item.type)).map(item => ({...item,calendarEventId:item.id}));
+    const cancelled = exceptions.filter(item => item.type === 'Cancelamento');
+    const events = recurring.concat(extras).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+    if (!showEmpty && !events.length && !cancelled.length) continue;
+    const eventHtml = events.map(item => {
+      const oneOffBadge = item.reason === 'Aula experimental' ? 'Experimental' : item.reason === 'Aula avulsa' || item.reason === 'Utilização única' ? 'Avulsa' : item.reason || 'Pontual';
+      const badge = item.type==='Alteração' ? '<span class="badge b-amber">Alterada</span>' : item.type==='Aula extra' ? '<span class="badge b-purple">Extra</span>' : item.type==='Pack' ? '<span class="badge b-green">Pack</span>' : item.type==='Substituição' ? '<span class="badge b-blue">Substituição</span>' : item.type==='Turma pontual' ? `<span class="badge b-amber">${esc(oneOffBadge)}</span>` : '';
+      const actions = item.calendarEventId
+        ? `<div class="calendar-event-actions">${['Aula extra','Pack','Substituição','Turma pontual'].includes(item.type)?`<button class="btn btn-primary btn-sm" onclick="openAttendanceForClass('${encodeURIComponent(item.className)}','${iso}')">Fazer chamada</button>`:''}<button class="btn btn-sm" onclick="openCalendarModal('${encodeURIComponent(item.calendarEventId)}')">Editar</button><button class="btn btn-sm btn-danger" onclick="deleteCalendarEvent('${encodeURIComponent(item.calendarEventId)}')">Apagar</button></div>`
+        : `<div class="calendar-event-actions"><button class="btn btn-sm" onclick="manageCalendarOccurrence('${iso}','${encodeURIComponent(item.name)}','${item.time}','${encodeURIComponent(item.court||'')}',${Number(item.duration||60)})">Gerir</button></div>`;
+      const teacherBadge = item.teacher === 'Outro professor' ? '<span class="badge b-blue">Outro professor</span>' : '';
+      return `<div class="calendar-event ${item.type==='Pack'?'pack-event':''}">
+        <span class="class-time">${esc(item.time||'—')}</span>
+        <div class="calendar-event-main"><div class="calendar-event-name">${esc(item.className||item.name)}</div><div class="calendar-event-meta">${badge}${teacherBadge}<span class="badge b-gray">${Number(item.duration||60)} min</span>${item.court?`<span class="class-meta">${esc(String(item.court).toLowerCase().startsWith('campo')?item.court:'Campo '+item.court)}</span>`:''}${item.reason?`<span class="class-meta">${esc(item.reason)}</span>`:''}</div></div>
+        ${actions}
+      </div>`;
+    }).join('');
+    const cancelledHtml = cancelled.map(item=>`<div class="calendar-event cancelled-event"><span class="class-time">${esc(item.time||'—')}</span><div class="calendar-event-main"><div class="calendar-event-name"><s>${esc(item.className)}</s></div><div class="calendar-event-meta"><span class="badge b-coral">Cancelada</span>${item.reason?`<span class="class-meta">${esc(item.reason)}</span>`:''}</div></div><div class="calendar-event-actions"><button class="btn btn-sm" onclick="openCalendarModal('${encodeURIComponent(item.id)}')">Editar</button><button class="btn btn-sm btn-danger" onclick="deleteCalendarEvent('${encodeURIComponent(item.id)}')">Apagar</button></div></div>`).join('');
+    columns.push(`<div class="card calendar-day ${iso===isoToday()?'is-today':''}"><div class="card-title"><span>${ptDays[index]}</span><span class="badge b-gray">${String(date.getDate()).padStart(2,'0')}/${String(date.getMonth()+1).padStart(2,'0')}</span></div>${eventHtml}${cancelledHtml}${!events.length&&!cancelled.length?'<div class="s-sub">Sem aulas</div>':''}</div>`);
+  }
+  const hiddenCount = 7 - columns.length;
+  document.getElementById('calendar-view').innerHTML = `${hiddenCount && !showEmpty ? `<div class="calendar-empty-summary" style="margin-bottom:12px">${hiddenCount} dia${hiddenCount===1?'':'s'} sem aulas ocultado${hiddenCount===1?'':'s'} nesta semana</div>` : ''}<div class="calendar-grid">${columns.join('')}</div>`;
+}
+
+function openCalendarModal(encodedId = '', initialType = 'Alteração') {
+  refreshRequestClassOptions();
+  const id = decodeURIComponent(encodedId);
+  const item = CALENDAR_EVENTS.find(entry => String(entry.id) === id);
+  document.getElementById('calendar-event-id').value = item ? item.id : '';
+  document.getElementById('calendar-event-date').value = item ? item.date : (document.getElementById('calendar-date').value || isoToday());
+  document.getElementById('calendar-event-type').value = item ? item.type : initialType;
+  document.getElementById('calendar-event-class').value = item ? item.className : '';
+  document.getElementById('calendar-event-time').value = item ? item.time : '';
+  document.getElementById('calendar-event-duration').value = item ? item.duration : 60;
+  document.getElementById('calendar-event-court').value = item ? item.court : '';
+  document.getElementById('calendar-event-teacher').value = item ? item.teacher : 'Eu';
+  document.getElementById('calendar-event-reason').value = item ? item.reason : '';
+  document.getElementById('calendar-event-notes').value = item ? item.notes : '';
+  document.getElementById('calendar-event-pack-id').value = item ? item.packId : '';
+  document.getElementById('calendar-modal').classList.add('open');
+}
+
+function manageCalendarOccurrence(date, encodedClassName, time, encodedCourt, duration = 60) {
+  openCalendarModal();
+  document.getElementById('calendar-event-date').value = date;
+  document.getElementById('calendar-event-type').value = 'Alteração';
+  document.getElementById('calendar-event-class').value = decodeURIComponent(encodedClassName);
+  document.getElementById('calendar-event-time').value = time;
+  document.getElementById('calendar-event-duration').value = duration;
+  document.getElementById('calendar-event-court').value = decodeURIComponent(encodedCourt);
+}
+
+function syncCalendarEventFields() {
+  const type = document.getElementById('calendar-event-type').value;
+  const teacher = document.getElementById('calendar-event-teacher');
+  const reason = document.getElementById('calendar-event-reason');
+  if (type === 'Cancelamento') teacher.value = 'Não dada';
+  if (teacher.value === 'Outro professor' && !reason.value) reason.value = 'Dada por outro professor';
+  if (teacher.value === 'Não dada' && type !== 'Cancelamento') document.getElementById('calendar-event-type').value = 'Cancelamento';
+}
+
+async function saveCalendarEvent(event) {
+  event.preventDefault();
+  if (!requireWritableData()) return;
+  const id = document.getElementById('calendar-event-id').value;
+  const type = document.getElementById('calendar-event-type').value;
+  const className = document.getElementById('calendar-event-class').value.trim();
+  if (type === 'Aula extra' && !getClassNames().includes(className)) {
+    showError('Uma Aula extra tem de pertencer a uma turma semanal existente. Para uma sessão independente, usa Aula avulsa / experimental.');
+    return;
+  }
+  const values = {'ID':id,'Data':document.getElementById('calendar-event-date').value,'Tipo':type,'Turma':className,'Hora':document.getElementById('calendar-event-time').value,'Duração':Number(document.getElementById('calendar-event-duration').value)||60,'Campo':document.getElementById('calendar-event-court').value.trim(),'Dada por':document.getElementById('calendar-event-teacher').value,'Motivo':document.getElementById('calendar-event-reason').value,'Notas':document.getElementById('calendar-event-notes').value.trim(),'Pack ID':document.getElementById('calendar-event-pack-id').value};
+  try {
+    await writeSheet({sheet:'Calendário',action:id?'update':'create',key:id,values});
+    closeModal('calendar-modal');
+    await loadFromSheets();
+    switchTab('calendar');
+  } catch (error) { showError(error.message); }
+}
+
+async function deleteCalendarEvent(encodedId) {
+  if (!requireWritableData()) return;
+  const id = decodeURIComponent(encodedId);
+  if (!confirm('Apagar esta alteração do calendário?')) return;
+  try {
+    await writeSheet({sheet:'Calendário',action:'delete',key:id});
+    await loadFromSheets();
+    switchTab('calendar');
+  } catch (error) { showError(error.message); }
 }
 
 // ─── DASHBOARD ─────────────────────────────────
@@ -826,31 +2157,70 @@ function renderDashboard() {
   const todayDisplay = L_.dayNames[todayIdx === 0 ? 6 : todayIdx - 1] || todayEng;
   document.getElementById('today-day').textContent = todayDisplay;
 
-  const todayClasses = SCHEDULE[todayEng] || [];
+  const todayExceptions = CALENDAR_EVENTS.filter(item => item.date === isoToday());
+  const recurringToday = (SCHEDULE[todayEng] || []).map(item => {
+    const exception = todayExceptions.find(event => event.className === item.name);
+    return exception ? {...item,...exception,time:exception.time||item.time,court:exception.court||item.court,source:'schedule'} : {...item,source:'schedule'};
+  }).filter(item => item.type !== 'Cancelamento');
+  const packClassesToday = CALENDAR_EVENTS
+    .filter(item => item.date === isoToday() && ['Aula extra','Pack','Substituição','Turma pontual'].includes(item.type))
+    .map(item => ({
+      name:item.className,
+      time:item.time,
+      level:item.type,
+      club:'',
+      court:item.court,
+      students:item.type==='Pack' ? (packForClassName(item.className)?.people || packRoster(item.className).length || 1) : item.type==='Substituição' ? (substitutionRoster(item.className,isoToday()).length || 1) : item.type==='Turma pontual' ? (oneOffRoster(item.className,isoToday()).length || 1) : (STUDENTS.filter(student => isActiveStudent(student) && student.class === item.className).length || 1),
+      duration:item.duration || 60,
+      reason:item.reason || '',
+      teacher:item.teacher || 'Eu',
+      source:item.type==='Pack'?'pack':item.type==='Substituição'?'substitution':item.type==='Turma pontual'?'oneoff':'extra',
+    }));
+  const todayClasses = recurringToday.concat(packClassesToday).sort((a,b) => String(a.time).localeCompare(String(b.time)));
   const el = document.getElementById('today-classes');
   if(!todayClasses.length) {
     el.innerHTML = `<div style="font-size:13px;color:var(--gray-600);padding:8px 0">${L_.noClassesToday}</div>`;
   } else {
     el.innerHTML = todayClasses.map(c=>{
-      const enrolled = STUDENTS.filter(s=>s.class===c.name).length;
+      const enrolled = c.source === 'pack' ? packRoster(c.name).length : c.source === 'substitution' ? substitutionRoster(c.name,isoToday()).length : c.source === 'oneoff' ? oneOffRoster(c.name,isoToday()).length : STUDENTS.filter(s=>isActiveStudent(s) && s.class===c.name).length;
       const free = Math.max(0, c.students - enrolled);
       const freeLabel = L_.spotsFree(free);
       const freeBadge = free===0?'b-coral':free===1?'b-amber':'b-green';
-      return `<div class="class-row">
-        <span class="class-time">${c.time}</span>
-        <span class="class-name">${c.name}</span>
-        <span class="badge ${freeBadge}">${freeLabel}</span>
-        <span class="badge ${levelBadge(c.level)}">${L_.levelNames[c.level]||c.level}</span>
-        ${(c.court||c.club) ? `<span class="badge b-gray">${[c.court?L_.court+' '+c.court:'',c.club||''].filter(Boolean).join(' · ')}</span>` : ''}
+      const attendanceRows = ATTENDANCE_ROWS.filter(row => row.class === c.name && displayDateToIso(row.date) === isoToday());
+      const present = attendanceRows.filter(row => row.sheetStatus === 'P').length;
+      const extras = attendanceRows.filter(row => row.participantType && row.participantType !== 'Turma').length;
+      const attendanceDone = attendanceRows.length > 0;
+      const statusLabel = attendanceDone
+        ? `${present}/${attendanceRows.length} presentes${extras ? ` · ${extras} extra${extras!==1?'s':''}` : ''}`
+        : 'Chamada pendente';
+      const encodedName = encodeURIComponent(c.name);
+      return `<div class="today-class-card">
+        <div class="today-class-head">
+          <div class="today-class-time">${esc(c.time)}</div>
+          <div class="today-class-main">
+            <div class="today-class-name">${esc(c.name)}</div>
+            <div class="today-class-info">${esc([c.source==='pack'?'Pack de aulas':c.source==='substitution'?'Substituição de colega':c.source==='oneoff'?(c.reason==='Aula experimental'?'Aula experimental':c.reason==='Aula avulsa'||c.reason==='Utilização única'?'Aula avulsa':c.reason||'Aula pontual'):c.source==='extra'?'Aula extra':L_.levelNames[c.level]||c.level, `${Number(c.duration||60)} min`, c.teacher==='Outro professor'?'Dada por outro professor':'', c.club, c.court ? (String(c.court).toLowerCase().startsWith('campo')?c.court:L_.court+' '+c.court) : ''].filter(Boolean).join(' · '))}</div>
+          </div>
+          <span class="badge ${attendanceDone?'b-green':'b-amber'}">${esc(statusLabel)}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px">
+          ${c.source==='pack'?'<span class="badge b-purple">Pack</span>':c.source==='substitution'?'<span class="badge b-blue">Substituição</span>':c.source==='oneoff'?`<span class="badge b-amber">${esc(c.reason==='Aula experimental'?'Experimental':c.reason==='Aula avulsa'||c.reason==='Utilização única'?'Avulsa':c.reason||'Pontual')}</span>`:c.source==='extra'?'<span class="badge b-purple">Extra</span>':`<span class="badge ${freeBadge}">${freeLabel}</span>`}
+          <span class="badge b-gray">${enrolled}/${c.students} participantes</span>
+        </div>
+        <div class="today-class-actions">
+          <button class="btn btn-primary btn-sm" onclick="openAttendanceForClass('${encodedName}')">${attendanceDone?'Editar chamada':'Fazer chamada'}</button>
+          ${c.source!=='schedule'?'':`<button class="btn btn-sm" onclick="openStudentsForClass('${encodedName}')">Ver alunos</button>`}
+          ${c.source!=='schedule'?'':`<button class="btn btn-sm" onclick="switchTab('sessions');document.getElementById('filter-session-class').value=decodeURIComponent('${encodedName}');renderSessions()">Histórico de sessões</button>`}
+        </div>
       </div>`;
     }).join('');
   }
 
   // Support both PT and EN level names from Sheets
-  const allLevelValues = [...new Set(STUDENTS.map(s=>s.level).filter(Boolean))];
+  const allLevelValues = [...new Set(STUDENTS.filter(isActiveStudent).map(s=>s.level).filter(Boolean))];
   const levels = allLevelValues.length ? allLevelValues : ['Iniciante','Intermédio','Avançado','Competição','Kids'];
   document.getElementById('level-overview').innerHTML = levels.map(l=>{
-    const n = STUDENTS.filter(s=>s.level===l).length;
+    const n = STUDENTS.filter(s=>isActiveStudent(s) && s.level===l).length;
     if(!n) return '';
     return `<div class="student-item">
       <div class="avatar ${avClass(l)}">${(L_.levelNames[l]||l)[0]}</div>
@@ -869,60 +2239,244 @@ function renderDashboard() {
   document.querySelector('#d-sessions').closest('.stat').querySelector('.l').textContent = L_.statSessions;
   document.querySelector('#d-sessions').closest('.stat').querySelector('.sub').textContent = L_.thisMonth;
   document.querySelector('.card-title[data-today]') && (document.querySelector('.card-title[data-today]').childNodes[0].textContent = L_.todayClasses+' ');
+  updateDashboardStats();
 }
 
 // ─── STUDENTS ─────────────────────────────────
 function renderStudents() {
   const L_ = L();
   const filter = document.getElementById('filter-level').value;
-  const list = filter ? STUDENTS.filter(s=>s.level===filter) : STUDENTS;
+  const status = document.getElementById('filter-status').value;
+  const query = document.getElementById('student-search').value.trim().toLocaleLowerCase();
+  const list = STUDENTS.filter(student => {
+    const active = isActiveStudent(student);
+    const matchesStatus = status === 'all' || (status === 'active' ? active : !active);
+    const matchesLevel = !filter || student.level === filter;
+    const haystack = [student.name, student.class, student.phone, student.email, student.notes].join(' ').toLocaleLowerCase();
+    return matchesStatus && matchesLevel && (!query || haystack.includes(query));
+  }).sort((a,b) => a.name.localeCompare(b.name));
   document.getElementById('student-count-label').textContent = L_.studentCountFn(list.length);
-  document.getElementById('student-list').innerHTML = list.map(s=>`
+  document.getElementById('student-list').innerHTML = list.length ? list.map(s=>{
+    const attendance = studentAttendanceStats(s);
+    return `
     <div class="card" style="padding:12px 16px;margin-bottom:8px">
-      <div style="display:flex;align-items:center;gap:12px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <div class="avatar ${avClass(s.name)}">${initials(s.name)}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="s-name">${s.name}</span>
-            <span class="badge ${levelBadge(s.level)}">${L_.levelNames[s.level]||s.level}</span>
+            <span class="s-name">${esc(s.name)}</span>
+            <span class="badge ${levelBadge(s.level)}">${esc(L_.levelNames[s.level]||s.level)}</span>
+            ${isActiveStudent(s) ? '' : '<span class="badge b-gray">Arquivado</span>'}
           </div>
-          <div class="s-sub">${s.class} · ${s.notes}</div>
+          <div class="s-sub">${esc([s.class, s.phone, s.email].filter(Boolean).join(' · '))}${s.notes ? `<br>${esc(s.notes)}` : ''}</div>
         </div>
         <div style="text-align:right;flex-shrink:0">
           <div class="progress-wrap">
-            <div class="progress-bar"><div class="progress-fill" style="width:${s.att}%"></div></div>
-            <span class="prog-num">${s.att}%</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:${attendance.percentage ?? 0}%"></div></div>
+            <span class="prog-num">${attendance.percentage === null ? '—' : attendance.percentage+'%'}</span>
           </div>
-          <div style="font-size:10px;color:var(--gray-600);margin-top:2px">${L_.attendance}</div>
+          <div style="font-size:10px;color:var(--gray-600);margin-top:2px">${attendance.total ? `${attendance.attended}/${attendance.total} chamadas` : 'Sem registos'}</div>
+        </div>
+        <div class="student-actions">
+          <button class="btn btn-sm" onclick="openStudentModal('${s.id}')">Editar</button>
+          <button class="btn btn-sm ${isActiveStudent(s)?'btn-danger':''}" onclick="toggleStudentStatus('${s.id}')">${isActiveStudent(s)?'Arquivar':'Reativar'}</button>
         </div>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('') : '<div class="empty-state">Nenhum aluno corresponde aos filtros.</div>';
+}
+
+function studentAttendanceStats(student) {
+  const calls = new Map();
+  ATTENDANCE_ROWS.filter(row =>
+    (student.id && row.studentId && String(row.studentId) === String(student.id)) ||
+    (!row.studentId && row.student === student.name)
+  ).forEach(row => calls.set(`${displayDateToIso(row.date)}|${row.class}`, row));
+  const rows = [...calls.values()];
+  const total = rows.length;
+  const attended = rows.filter(row => ['P','A','L'].includes(String(row.sheetStatus).toUpperCase())).length;
+  return {total, attended, percentage: total ? Math.round(attended / total * 100) : null};
+}
+
+function openStudentModal(studentId = '') {
+  refreshClassSelectors();
+  const student = STUDENTS.find(item => item.id === studentId);
+  document.getElementById('student-modal-title').textContent = student ? 'Editar aluno' : 'Novo aluno';
+  document.getElementById('student-id').value = student?.id || '';
+  document.getElementById('student-name').value = student?.name || '';
+  document.getElementById('student-level').value = student?.level || 'Iniciante';
+  document.getElementById('student-class').value = student?.class || '';
+  document.getElementById('student-phone').value = student?.phone || '';
+  document.getElementById('student-email').value = student?.email || '';
+  document.getElementById('student-active').value = student && !isActiveStudent(student) ? 'false' : 'true';
+  document.getElementById('student-notes').value = student?.notes || '';
+  document.getElementById('student-modal').classList.add('open');
+  setTimeout(() => document.getElementById('student-name').focus(), 0);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+async function saveStudent(event) {
+  event.preventDefault();
+  if (!requireWritableData()) return;
+  const id = document.getElementById('student-id').value;
+  const existing = STUDENTS.find(item => item.id === id);
+  const record = {
+    id: existing?.id || uid('student'),
+    name: document.getElementById('student-name').value.trim(),
+    level: document.getElementById('student-level').value,
+    class: document.getElementById('student-class').value,
+    club: existing?.club || '',
+    phone: document.getElementById('student-phone').value.trim(),
+    email: document.getElementById('student-email').value.trim(),
+    active: document.getElementById('student-active').value === 'true',
+    notes: document.getElementById('student-notes').value.trim(),
+  };
+  try {
+    await writeSheet({
+      sheet: 'Alunos',
+      action: existing ? 'update' : 'create',
+      key: existing?.id || '',
+      values: studentToSheet(record),
+    });
+    closeModal('student-modal');
+    await loadFromSheets();
+    showSuccess(existing ? 'Aluno atualizado no Google Sheets.' : 'Aluno criado no Google Sheets.');
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+async function toggleStudentStatus(studentId) {
+  if (!requireWritableData()) return;
+  const student = STUDENTS.find(item => item.id === studentId);
+  if (!student) return;
+  try {
+    await writeSheet({
+      sheet: 'Alunos',
+      action: 'update',
+      key: student.id,
+      values: studentToSheet({...student, active: !isActiveStudent(student)}),
+    });
+    await loadFromSheets();
+    showSuccess(isActiveStudent(student) ? 'Aluno arquivado sem apagar os dados.' : 'Aluno reativado.');
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+function openClassModal(classId = '') {
+  const entry = Object.entries(SCHEDULE).flatMap(([day, classes]) => classes.map(item => ({day, item}))).find(({item}) => item.id === classId);
+  const item = entry?.item;
+  document.getElementById('class-modal-title').textContent = item ? 'Editar turma' : 'Nova turma';
+  document.getElementById('class-original-name').value = item?.name || '';
+  document.getElementById('class-original-day').value = entry?.day || '';
+  document.getElementById('class-name').value = item?.name || '';
+  document.getElementById('class-day').value = entry?.day || 'Monday';
+  document.getElementById('class-time').value = item?.time || '18:00';
+  document.getElementById('class-duration').value = item?.duration || 60;
+  document.getElementById('class-level').value = item?.level || 'Iniciante';
+  document.getElementById('class-capacity').value = item?.students || 4;
+  document.getElementById('class-club').value = item?.club || '';
+  document.getElementById('class-court').value = item?.court || '';
+  document.getElementById('class-modal').classList.add('open');
+  setTimeout(() => document.getElementById('class-name').focus(), 0);
+}
+
+async function saveClass(event) {
+  event.preventDefault();
+  if (!requireWritableData()) return;
+  const day = document.getElementById('class-day').value;
+  const name = document.getElementById('class-name').value.trim();
+  const originalName = document.getElementById('class-original-name').value;
+  if (name !== originalName && getClassNames().includes(name)) {
+    alert('Já existe uma turma com este nome.');
+    return;
+  }
+  const record = {
+    id: originalName || name,
+    name,
+    day,
+    time: document.getElementById('class-time').value,
+    duration: Math.max(15, Number(document.getElementById('class-duration').value) || 60),
+    level: document.getElementById('class-level').value,
+    students: Math.max(1, Number(document.getElementById('class-capacity').value) || 4),
+    club: document.getElementById('class-club').value.trim(),
+    court: document.getElementById('class-court').value.trim(),
+  };
+  try {
+    await writeSheet({
+      sheet: 'Turmas',
+      action: originalName ? 'update' : 'create',
+      key: originalName,
+      values: classToSheet(record),
+    });
+    closeModal('class-modal');
+    await loadFromSheets();
+    const savedClass = Object.values(SCHEDULE).flat().find(item => item.name === name);
+    if (savedClass && Number(savedClass.duration) !== Number(record.duration)) {
+      throw new Error('O Apps Script publicado ainda não suporta duração nas turmas. Publica o Code.gs mais recente como uma Nova versão.');
+    }
+    showSuccess(originalName ? 'Turma atualizada no Google Sheets.' : 'Turma criada no Google Sheets.');
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+async function deleteClass(classId) {
+  if (!requireWritableData()) return;
+  const item = Object.values(SCHEDULE).flat().find(entry => entry.id === classId);
+  if (!item || !confirm(`Apagar definitivamente a turma ${item.name}?`)) return;
+  try {
+    await writeSheet({sheet:'Turmas', action:'delete', key:item.name});
+    await loadFromSheets();
+    showSuccess('Turma apagada do Google Sheets.');
+  } catch (error) {
+    showError(error.message);
+  }
+}
+
+function ensureAttendanceRoster(className) {
+  if (!className) return;
+  const students = STUDENTS.filter(student => isActiveStudent(student) && student.class === className);
+  if (!Array.isArray(ATT[className])) ATT[className] = [];
+  students.forEach(student => {
+    if (!ATT[className].some(row => row.studentId === student.id || row.name === student.name)) {
+      ATT[className].push({ studentId: student.id, name: student.name, records: WEEKS.map(() => 'P') });
+    }
+  });
 }
 
 // ─── SCHEDULE ─────────────────────────────────
 function renderSchedule() {
   const L_ = L();
   const filter = document.getElementById('filter-day').value;
-  const engDayOrder = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
-  const ptDayOrder  = ['Segunda','Terça','Quarta','Quinta','Sexta'];
+  const engDayOrder = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const ptDayOrder  = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
   const days_ = filter ? [filter] : engDayOrder;
   // Build display labels for days
   document.getElementById('schedule-view').innerHTML = days_.map((day,di)=>{
-    const displayDay = lang==='pt' ? ptDayOrder[di] : day;
+    const dayIndex = engDayOrder.indexOf(day);
+    const displayDay = lang==='pt' ? ptDayOrder[dayIndex] : day;
     return `<div class="day-lbl">${displayDay}</div>
     ${(SCHEDULE[day]||[]).map(c=>{
-      const enrolled = STUDENTS.filter(s=>s.class===c.name).length;
+      const enrolled = STUDENTS.filter(s=>isActiveStudent(s) && s.class===c.name).length;
       const free = Math.max(0, c.students - enrolled);
       const freeLabel = L_.spotsFree(free);
       const freeBadge = free===0?'b-coral':free===1?'b-amber':'b-green';
       return `<div class="class-row">
-        <span class="class-time">${c.time}</span>
-        <span class="class-name">${c.name}</span>
+        <span class="class-time">${esc(c.time)}</span>
+        <span class="class-name">${esc(c.name)}</span>
+        <span class="badge b-gray">${Number(c.duration||60)} min</span>
         <span class="badge ${freeBadge}">${freeLabel}</span>
         <span class="badge ${levelBadge(c.level)}">${L_.levelNames[c.level]||c.level}</span>
-        ${(c.court||c.club) ? `<span class="badge b-gray">${[c.court?L_.court+' '+c.court:'',c.club||''].filter(Boolean).join(' · ')}</span>` : ''}
+        ${(c.court||c.club) ? `<span class="badge b-gray">${esc([c.court?L_.court+' '+c.court:'',c.club||''].filter(Boolean).join(' · '))}</span>` : ''}
+        <button class="btn btn-sm" onclick="openClassModal(decodeURIComponent('${encodeURIComponent(c.id)}'))">Editar</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteClass(decodeURIComponent('${encodeURIComponent(c.id)}'))">Apagar</button>
       </div>`;
-    }).join('')}`;
+    }).join('') || '<div class="empty-state">Sem turmas neste dia.</div>'}`;
   }).join('');
   // update day filter options
   const sel = document.getElementById('filter-day');
@@ -938,13 +2492,21 @@ function renderAttendance() {
   // Alert for low attendance
   const alert = document.getElementById('att-alert');
   const atRisk = data.filter(r => r.records.filter(x=>x==='A').length >= 2);
-  if(atRisk.length) {
+  const conflicts = data._conflicts || [];
+  if(conflicts.length) {
+    alert.style.display='block';
+    alert.textContent = (lang === 'pt' ? 'Conflitos na folha: ' : 'Sheet conflicts: ') + conflicts.join(', ') + (lang === 'pt' ? '. Corrige as linhas duplicadas em Presenças.' : '. Fix the duplicate rows in Attendance.');
+  } else if(atRisk.length) {
     alert.style.display='block';
     alert.textContent = L().atRisk(atRisk.map(r=>r.name.split(' ')[0]).join(', '));
   } else { alert.style.display='none'; }
 
   const weeks4 = (data._weeks) || WEEKS;
   const el = document.getElementById('att-grid');
+  if (!cls) {
+    el.innerHTML = '<div class="empty-state">Cria uma turma para começar a registar presenças.</div>';
+    return;
+  }
   el.innerHTML = `<table class="att-table">
     <thead><tr>
       <th>${L().attStudent}</th>
@@ -952,10 +2514,10 @@ function renderAttendance() {
       <th>${L().attRate}</th>
     </tr></thead>
     <tbody>${data.map((row,si)=>{
-      const pct = Math.round(row.records.filter(r=>r==='P').length/row.records.length*100);
+      const pct = row.records.length ? Math.round(row.records.filter(r=>r==='P').length/row.records.length*100) : 0;
       return `<tr>
-        <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar ${avClass(row.name)}" style="width:26px;height:26px;font-size:10px">${initials(row.name)}</div>${row.name.split(' ')[0]}</div></td>
-        ${row.records.slice(0,weeks4.length).map((r,ri)=>`<td><div class="att-dot att-${r.toLowerCase()}" onclick="toggleAtt('${cls}',${si},${ri})">${r==='P'?'✓':r==='A'?'✗':'L'}</div></td>`).join('')}
+        <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar ${avClass(row.name)}" style="width:26px;height:26px;font-size:10px">${initials(row.name)}</div>${esc(row.name.split(' ')[0])}</div></td>
+        ${row.records.slice(0,weeks4.length).map((r,ri)=>`<td><div class="att-dot att-${r.toLowerCase()}" data-class="${esc(cls)}" onclick="toggleAtt(this.dataset.class,${si},${ri})">${r==='P'?'✓':r==='A'?'✗':r==='L'?'L':'!'}</div></td>`).join('')}
         <td><span class="badge ${pct>=85?'b-green':pct>=70?'b-amber':'b-coral'}">${pct}%</span></td>
       </tr>`;
     }).join('')}</tbody>
@@ -963,9 +2525,212 @@ function renderAttendance() {
 }
 
 function toggleAtt(cls,si,ri){
-  const cycle = {P:'A',A:'L',L:'P'};
-  ATT[cls][si].records[ri] = cycle[ATT[cls][si].records[ri]];
-  renderAttendance();
+  alert('Para alterar presenças, usa a chamada por data no topo desta página.');
+}
+
+function isoToday() {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0,10);
+}
+
+function displayDateToIso(value) {
+  const match = String(value || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return match ? `${match[3]}-${match[2]}-${match[1]}` : String(value || '').slice(0,10);
+}
+
+function renderDailyAttendance() {
+  const cls = document.getElementById('att-class').value;
+  const date = document.getElementById('att-date').value || isoToday();
+  const eventMembers = eventRoster(cls, date);
+  const roster = (eventMembers.length ? eventMembers : STUDENTS.filter(student => isActiveStudent(student) && student.class === cls))
+    .sort((a,b) => a.name.localeCompare(b.name));
+  DAILY_ATTENDANCE = {};
+  DAILY_ATTENDANCE_EXTRAS = [];
+
+  roster.forEach(student => {
+    const existing = ATTENDANCE_ROWS.find(row =>
+      row.class === cls && row.student === student.name && displayDateToIso(row.date) === date
+    );
+    DAILY_ATTENDANCE[student.id] = existing?.sheetStatus || 'P';
+  });
+  const rosterNames = new Set(roster.map(student => student.name.toLocaleLowerCase()));
+  ATTENDANCE_ROWS.filter(row =>
+    row.class === cls && displayDateToIso(row.date) === date && row.participantType && row.participantType !== 'Turma' &&
+    !rosterNames.has(row.student.toLocaleLowerCase())
+  ).forEach(row => {
+    DAILY_ATTENDANCE_EXTRAS.push({
+      id: row.studentId || `extra_${row.student.toLocaleLowerCase().replace(/\s+/g,'_')}`,
+      name: row.student,
+      level: row.level || '',
+      status: row.sheetStatus || 'P',
+      participantType: row.participantType,
+      reason: row.reason || '',
+    });
+  });
+
+  const container = document.getElementById('daily-attendance');
+  if (!roster.length && !DAILY_ATTENDANCE_EXTRAS.length) {
+    container.innerHTML = '<div class="empty-state">Esta turma não tem alunos ativos.</div>';
+  } else {
+    renderAttendanceRoster();
+  }
+  refreshAttendanceStudentOptions();
+}
+
+function renderAttendanceRoster() {
+  const cls = document.getElementById('att-class').value;
+  const eventMembers = eventRoster(cls, document.getElementById('att-date').value || isoToday());
+  const roster = (eventMembers.length ? eventMembers : STUDENTS.filter(student => isActiveStudent(student) && student.class === cls))
+    .sort((a,b) => a.name.localeCompare(b.name));
+  const regularRows = roster.map(student => `
+    <div class="attendance-person">
+      <div class="avatar ${avClass(student.name)}">${initials(student.name)}</div>
+      <div><div class="s-name">${esc(student.name)}</div><div class="s-sub">${esc(eventMembers.length ? (student.isPackGuest ? 'Participante sem ficha' : `Aluno existente · ${student.class || 'sem turma'}`) : student.level)}</div></div>
+      <div class="att-statuses">
+        ${['P','F','A'].map(status => `<button class="status-btn ${DAILY_ATTENDANCE[student.id]===status?'active':''}" data-student-id="${esc(student.id)}" data-status="${status}" onclick="setDailyAttendance(this.dataset.studentId,this.dataset.status)">${status}</button>`).join('')}
+      </div>
+    </div>`).join('');
+  const extraRows = DAILY_ATTENDANCE_EXTRAS.map(extra => `
+    <div class="attendance-person">
+      <div class="avatar ${avClass(extra.name)}">${initials(extra.name)}</div>
+      <div style="flex:1">
+        <div class="s-name">${esc(extra.name)} <span class="extra-label">${esc(extra.participantType)}</span></div>
+        <div class="s-sub">${esc([extra.level, extra.reason].filter(Boolean).join(' · '))}</div>
+      </div>
+      <div class="att-statuses">
+        ${['P','F','A'].map(status => `<button class="status-btn ${extra.status===status?'active':''}" data-extra-id="${esc(extra.id)}" data-status="${status}" onclick="setExtraAttendance(this.dataset.extraId,this.dataset.status)">${status}</button>`).join('')}
+        <button class="btn btn-sm btn-danger" onclick="removeAttendanceExtra('${encodeURIComponent(extra.id)}')">Remover</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('daily-attendance').innerHTML = `<div class="attendance-roster">${regularRows}${extraRows}</div>`;
+}
+
+function setDailyAttendance(studentId, status) {
+  DAILY_ATTENDANCE[studentId] = status;
+  document.querySelectorAll('#daily-attendance .status-btn').forEach(button => {
+    if (button.dataset.studentId === studentId) button.classList.toggle('active', button.dataset.status === status);
+  });
+}
+
+function markAllAttendance(status) {
+  Object.keys(DAILY_ATTENDANCE).forEach(studentId => DAILY_ATTENDANCE[studentId] = status);
+  DAILY_ATTENDANCE_EXTRAS.forEach(extra => extra.status = status);
+  renderDailyAttendanceStatuses();
+}
+
+function renderDailyAttendanceStatuses() {
+  document.querySelectorAll('#daily-attendance .status-btn').forEach(button => {
+    const extra = DAILY_ATTENDANCE_EXTRAS.find(item => item.id === button.dataset.extraId);
+    const activeStatus = button.dataset.studentId ? DAILY_ATTENDANCE[button.dataset.studentId] : extra?.status;
+    button.classList.toggle('active', activeStatus === button.dataset.status);
+  });
+}
+
+function refreshAttendanceStudentOptions() {
+  const cls = document.getElementById('att-class').value;
+  const selectedIds = new Set(DAILY_ATTENDANCE_EXTRAS.map(extra => String(extra.id)));
+  document.getElementById('attendance-student-options').innerHTML = STUDENTS
+    .filter(student => isActiveStudent(student) && student.class !== cls && !selectedIds.has(String(student.id)))
+    .sort((a,b) => a.name.localeCompare(b.name))
+    .map(student => `<option value="${esc(student.name)} — ${esc(student.class)}" data-id="${esc(student.id)}"></option>`)
+    .join('');
+}
+
+function addExistingStudentToAttendance() {
+  const input = document.getElementById('attendance-student-search');
+  const query = input.value.trim();
+  const student = STUDENTS.find(item => `${item.name} — ${item.class}` === query || item.name.toLocaleLowerCase() === query.toLocaleLowerCase());
+  if (!student) {
+    alert('Seleciona um aluno da lista de pesquisa.');
+    return;
+  }
+  if (DAILY_ATTENDANCE_EXTRAS.some(extra => String(extra.id) === String(student.id))) return;
+  DAILY_ATTENDANCE_EXTRAS.push({
+    id: student.id,
+    name: student.name,
+    level: student.level,
+    status: 'P',
+    participantType: 'Aluno externo',
+    reason: document.getElementById('attendance-extra-reason').value,
+  });
+  input.value = '';
+  renderAttendanceRoster();
+  refreshAttendanceStudentOptions();
+}
+
+function addGuestToAttendance() {
+  const input = document.getElementById('attendance-guest-name');
+  const name = input.value.trim();
+  if (!name) return;
+  DAILY_ATTENDANCE_EXTRAS.push({
+    id: uid('guest'),
+    name,
+    level: '',
+    status: 'P',
+    participantType: 'Convidado',
+    reason: document.getElementById('attendance-guest-reason').value,
+  });
+  input.value = '';
+  renderAttendanceRoster();
+}
+
+function setExtraAttendance(extraId, status) {
+  const extra = DAILY_ATTENDANCE_EXTRAS.find(item => String(item.id) === String(extraId));
+  if (!extra) return;
+  extra.status = status;
+  renderDailyAttendanceStatuses();
+}
+
+function removeAttendanceExtra(encodedId) {
+  const id = decodeURIComponent(encodedId);
+  DAILY_ATTENDANCE_EXTRAS = DAILY_ATTENDANCE_EXTRAS.filter(extra => String(extra.id) !== String(id));
+  renderAttendanceRoster();
+  refreshAttendanceStudentOptions();
+}
+
+async function saveDailyAttendance() {
+  if (!requireWritableData()) return;
+  const cls = document.getElementById('att-class').value;
+  const date = document.getElementById('att-date').value;
+  const button = document.getElementById('save-attendance-btn');
+  const eventMembers = eventRoster(cls, date);
+  const calendarEvent = CALENDAR_EVENTS.find(item => item.className === cls && item.date === date);
+  const eventType = calendarEvent?.type;
+  const oneOffReason = calendarEvent?.reason === 'Aula experimental' ? 'Aula experimental' : 'Aula avulsa';
+  const baseRoster = eventMembers.length ? eventMembers : STUDENTS.filter(student => isActiveStudent(student) && student.class === cls);
+  const records = baseRoster.map(student => ({
+    studentId: student.isPackGuest ? '' : student.id,
+    student: student.name,
+    level: student.level,
+    status: DAILY_ATTENDANCE[student.id] || 'P',
+    participantType: eventMembers.length ? (student.isPackGuest ? (eventType==='Substituição'?'Participante da substituição':eventType==='Turma pontual'?`Participante - ${oneOffReason}`:'Participante do pack') : 'Aluno externo') : 'Turma',
+    reason: eventMembers.length ? (eventType==='Substituição'?'Substituição de colega':eventType==='Turma pontual'?oneOffReason:'Pack de aulas') : '',
+  })).concat(DAILY_ATTENDANCE_EXTRAS.map(extra => ({
+    studentId: extra.participantType === 'Aluno externo' ? extra.id : '',
+    student: extra.name,
+    level: extra.level,
+    status: extra.status,
+    participantType: extra.participantType,
+    reason: extra.reason,
+  })));
+  if (!date || !cls || !records.length) return;
+  button.disabled = true;
+  button.textContent = 'A guardar...';
+  try {
+    await writeSheet({sheet:'Presenças', action:'saveAttendance', date, className:cls, records});
+    await loadFromSheets();
+    document.getElementById('att-class').value = cls;
+    document.getElementById('att-date').value = date;
+    renderAttendance();
+    renderDailyAttendance();
+    showSuccess('Presenças guardadas no Google Sheets.');
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Guardar presenças';
+  }
 }
 
 // ─── SESSIONS ─────────────────────────────────
@@ -975,37 +2740,157 @@ function renderSessions() {
   document.getElementById('session-list').innerHTML = list.length ? list.map(s=>`
     <div class="session-item">
       <div class="session-hd">
-        <span class="badge ${levelBadge(s.level)}">${s.level}</span>
-        <span style="font-size:13px;font-weight:600">${s.class}</span>
-        <span class="session-date">${s.date}</span>
-        <span class="badge b-gray">${s.theme}</span>
+        <span class="badge ${levelBadge(s.level)}">${esc(s.level)}</span>
+        <span style="font-size:13px;font-weight:600">${esc(s.class)}</span>
+        <span class="session-date">${esc(s.date)}</span>
+        <span class="badge b-gray">${esc(s.theme)}</span>
       </div>
-      <div class="session-exercises">${L().exercisesLabel} ${s.exercises.join(' · ')}</div>
-      ${s.note?`<div class="session-note">${s.note}</div>`:''}
+      <div class="session-exercises">${L().exercisesLabel} ${esc(s.exercises.join(' · '))}</div>
+      ${s.note?`<div class="session-note">${esc(s.note)}</div>`:''}
     </div>`).join('') : '<div style="font-size:13px;color:var(--gray-600);padding:12px 0">No sessions logged yet for this class</div>';
 }
 
 // ─── EXERCISES ────────────────────────────────
 function renderExercises() {
   const level = document.getElementById('ex-level').value;
-  // Try exact match first, then try mapping through levelNames
-  let exs = EXERCISES[level];
-  if (!exs) {
-    // Find key by checking if any EXERCISES key matches via levelNames
-    const allKeys = Object.keys(EXERCISES);
-    const match = allKeys.find(k => k === level || L().levelNames[k] === level || L().levelNames[level] === k);
-    exs = match ? EXERCISES[match] : [];
+  const search = document.getElementById('ex-search').value.trim().toLocaleLowerCase('pt');
+  const focusSelect = document.getElementById('ex-focus');
+  const all = Object.entries(EXERCISES).flatMap(([exerciseLevel, items]) => items.map(item => ({...item,level:exerciseLevel})));
+  const focuses = [...new Set(all.flatMap(item => item.focus))].sort((a,b) => a.localeCompare(b,'pt'));
+  const selectedFocus = focusSelect.value;
+  if (focusSelect.options.length <= 1) {
+    focusSelect.innerHTML = '<option value="">Todos os objetivos</option>' + focuses.map(item => `<option value="${esc(item)}">${esc(item)}</option>`).join('');
+    focusSelect.value = selectedFocus;
   }
-  document.getElementById('exercise-list').innerHTML = exs.map(e=>`
+  const exs = all.filter(item => {
+    if (level && item.level !== level) return false;
+    if (selectedFocus && !item.focus.includes(selectedFocus)) return false;
+    if (!search) return true;
+    return [item.name,item.desc,item.steps,item.level,...item.focus].join(' ').toLocaleLowerCase('pt').includes(search);
+  });
+  document.getElementById('exercise-summary').textContent = `${exs.length} exercício${exs.length===1?'':'s'} encontrado${exs.length===1?'':'s'} · ${all.length} na biblioteca`;
+  document.getElementById('exercise-list').innerHTML = exs.length ? exs.map(e=>`
     <div class="ex-item">
-      <div class="ex-header"><span class="ex-name">${e.name}</span><span class="ex-dur">${e.dur}</span></div>
-      <div class="ex-desc">${e.desc}</div>
-      <div class="ex-tags">${e.focus.map(f=>`<span class="ex-tag">${f}</span>`).join('')}</div>
-    </div>`).join('');
+      <div class="ex-header"><span class="ex-name">${esc(e.name)}</span><span class="badge ${levelBadge(e.level)}">${esc(e.level)}</span></div>
+      <div class="ex-desc">${esc(e.desc)}</div>
+      <div class="ex-meta"><span>◷ ${esc(e.dur)}</span><span>${esc(e.players)} jogadores</span><span>${esc(e.material)}</span></div>
+      <div class="ex-tags">${e.focus.map(f=>`<span class="ex-tag">${esc(f)}</span>`).join('')}</div>
+      <div class="ex-steps"><strong>Como fazer:</strong> ${esc(e.steps)}</div>
+    </div>`).join('') : '<div class="card" style="grid-column:1/-1"><div class="s-sub">Nenhum exercício corresponde aos filtros.</div></div>';
 }
 
 // ─── GOOGLE SHEETS ────────────────────────────
-let sheetsUrl = localStorage.getItem('padel_sheets_url') || '';
+const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1Q1-5lIrgYSYZAdpHP0Zv4PmsDBhIovm3QIOBQZqj8Uw/edit?usp=sharing';
+const DEFAULT_WRITE_URL = 'https://script.google.com/macros/s/AKfycbxDIq8hbTdFaMJwrUBifflNjEbRvBu0Fn1iBFtZpVQNAtQJDgxLqc9kwgfRUDtR-KSLBQ/exec';
+const storedSheetsUrl = localStorage.getItem('padel_sheets_url') || '';
+const storedWriteUrl = localStorage.getItem('padel_sheets_write_url') || '';
+const LEGACY_WRITE_URLS = [
+  'https://script.google.com/macros/s/AKfycbwckD0x4m8-1TNhPJb1eU2CZPPV7ms4JPWYY78T6us2lMOCewnzTHM6NLXBCX-sgXoN_Q/exec',
+  'https://script.google.com/macros/s/AKfycbxL_p3cTz9Im35WAZu3iqWPQKtMe65GveUaPkHc0pL-98bIrVYO0AQ5M_9RsMv9rApEuQ/exec',
+  'https://script.google.com/macros/s/AKfycby4rPV2QGa3-GFEcgtckUK2r20msijSTlBCTx9r82s1_xREZKCR47nkftukge4qCB0OvQ/exec',
+];
+let sheetsWriteUrl = (!storedWriteUrl || LEGACY_WRITE_URLS.includes(storedWriteUrl))
+  ? DEFAULT_WRITE_URL
+  : storedWriteUrl;
+localStorage.setItem('padel_sheets_write_url', sheetsWriteUrl);
+let sheetsUrl = publicSheetId(storedSheetsUrl) ? storedSheetsUrl : DEFAULT_SHEET_URL;
+let sheetsToken = localStorage.getItem('padel_sheets_token') || '';
+
+function publicSheetId(url) {
+  return (url.match(/docs\.google\.com\/spreadsheets\/d\/([^/]+)/) || [])[1] || '';
+}
+
+function studentToSheet(student) {
+  return {
+    'ALUNOS ID': student.id,
+    'Nome Completo': student.name,
+    'Nível': student.level,
+    'Turma': student.class,
+    'Clube': student.club || '',
+    'Telefone': student.phone || '',
+    'Email': student.email || '',
+    'Notas': student.notes || '',
+    'Ativo': student.active ? 'Sim' : 'Não',
+  };
+}
+
+function classToSheet(item) {
+  const dayNames = {
+    Monday:'Segunda', Tuesday:'Terça', Wednesday:'Quarta', Thursday:'Quinta',
+    Friday:'Sexta', Saturday:'Sábado', Sunday:'Domingo'
+  };
+  return {
+    'Nome da Turma': item.name,
+    'Nível': item.level,
+    'Dia': dayNames[item.day] || item.day,
+    'Hora': item.time,
+    'Duração': item.duration || 60,
+    'Clube': item.club || '',
+    'Campo': item.court || '',
+    'Nº Max Alunos': item.students,
+  };
+}
+
+async function writeSheet(operation) {
+  if (!sheetsWriteUrl) throw new Error('Liga primeiro o URL do Apps Script para permitir escrita.');
+  if (!sheetsToken) throw new Error('Introduz o token de escrita definido no Apps Script.');
+  const response = await fetch(sheetsWriteUrl, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({...operation, token: sheetsToken}),
+  });
+  const text = await response.text();
+  let result;
+  try {
+    result = JSON.parse(text);
+  } catch (error) {
+    throw new Error('O Apps Script devolveu uma resposta inválida.');
+  }
+  if (result.status !== 'ok') throw new Error(result.erro || result.error || 'Não foi possível guardar no Google Sheets.');
+  return result;
+}
+
+async function probeWriteEndpoint(url, token) {
+  if (!token) throw new Error('Introduz o token de escrita definido no Apps Script.');
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({sheet:'Alunos', action:'probe', token}),
+  });
+  const text = await response.text();
+  let result;
+  try {
+    result = JSON.parse(text);
+  } catch (error) {
+    throw new Error('O deployment não devolveu JSON. Confirma as permissões da Aplicação Web.');
+  }
+  if (result.status !== 'ok') throw new Error(result.erro || 'O token de escrita foi rejeitado.');
+  return result;
+}
+
+function parseGoogleVisualisation(text) {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start < 0 || end < start) throw new Error('Resposta inválida da Google Sheet');
+  const payload = JSON.parse(text.slice(start, end + 1));
+  if (payload.status !== 'ok' || !payload.table) throw new Error(payload.errors?.[0]?.detailed_message || 'Não foi possível ler a folha');
+  const headers = payload.table.cols.map(col => {
+    const label = col.label || col.id;
+    if (label.includes('Nome da Turma')) return 'Nome da Turma';
+    if (label.includes('Nome Completo')) return 'Nome Completo';
+    if (label.includes(' ALUNOS ID') || label === 'ALUNOS ID') return 'ALUNOS ID';
+    if (label.endsWith(' Data')) return 'Data';
+    return label;
+  });
+  return payload.table.rows.map(row => {
+    const result = {};
+    headers.forEach((header, index) => {
+      const cell = row.c?.[index];
+      result[header] = cell ? (cell.f ?? cell.v ?? '') : '';
+    });
+    return result;
+  });
+}
 
 function setConnectedUI(msg) {
   document.getElementById('sheets-dot').classList.add('connected');
@@ -1015,14 +2900,18 @@ function setConnectedUI(msg) {
 }
 
 async function fetchSheet(tab) {
-  if (!sheetsUrl) return null;
+  if (!sheetsWriteUrl && !sheetsUrl) return null;
   try {
-    const r = await fetch(sheetsUrl + '?sheet=' + encodeURIComponent(tab));
+    const sheetId = publicSheetId(sheetsUrl);
+    const endpoint = sheetsWriteUrl
+      ? sheetsWriteUrl + '?sheet=' + encodeURIComponent(tab) + '&_=' + Date.now()
+      : `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tab)}`;
+    const r = await fetch(endpoint, {cache:'no-store'});
     const text = await r.text();
     let json;
-    try { json = JSON.parse(text); } catch(e) {
+    try { json = sheetsWriteUrl ? JSON.parse(text) : parseGoogleVisualisation(text); } catch(e) {
       console.error('fetchSheet(' + tab + ') — resposta não é JSON:', text.slice(0,200));
-      return { _erro: 'Resposta inválida (não é JSON): ' + text.slice(0,100) };
+      return { _erro: e.message || 'Resposta inválida: ' + text.slice(0,100) };
     }
     // O Apps Script retorna {erro:...} mesmo com HTTP 200
     if (json && json.erro) {
@@ -1056,15 +2945,16 @@ function hideLoadingBanner() {
 // Map Sheets row objects → app format, tolerating any column name casing
 function normaliseStudents(rows) {
   return rows.filter(r => r['Nome Completo'] || r['Nome'] || r['Full Name'] || r['Name']).map(r => ({
+    id:    String(r['ALUNOS ID'] || r['ID'] || r['Student ID'] || uid('student')),
     name:  r['Nome Completo'] || r['Nome'] || r['Full Name'] || r['Name'] || '',
     level: r['Nível'] || r['N\u00edvel'] || r['Nivel'] || r['Level'] || r['level'] || 'Iniciante',
     class: r['Turma'] || r['Class'] || r['class'] || '',
     club:  r['🟢 Clube (auto)'] || r['Clube (auto)'] || r['Clube'] || r['Club'] || r['club'] || '',
-    att:   parseInt(r['Assiduidade'] || r['Attendance'] || r['Att'] || '85') || 85,
     notes: r['Notas'] || r['Notes'] || r['notes'] || '',
     phone: r['Telefone'] || r['Phone'] || r['phone'] || '',
-    active: (r['Ativo'] || r['Active'] || 'Sim').toString().trim(),
-  })).filter(s => s.name && s.name.toString().trim() !== '' && s.name !== 'undefined' && s.active !== 'Não' && s.active !== 'No' && s.active !== 'false');
+    email: r['Email'] || r['E-mail'] || r['email'] || '',
+    active: !['Não','No','false','0'].includes((r['Ativo'] || r['Active'] || 'Sim').toString().trim()),
+  })).filter(s => s.name && s.name.toString().trim() !== '' && s.name !== 'undefined');
 }
 
 function normaliseClasses(rows) {
@@ -1076,13 +2966,14 @@ function normaliseClasses(rows) {
     const day = ptToEn[dayRaw] || dayRaw; // convert PT → EN key
     const name  = r['Nome da Turma'] || r['Nome Turma'] || r['Class Name'] || r['name'] || '';
     const level = r['Nível'] || r['N\u00edvel'] || r['Nivel'] || r['Level'] || r['level'] || 'Iniciante';
-    const time  = r['Hora'] || r['Time'] || r['time'] || '';
+    const time  = sheetTimeToStr(r['Hora'] || r['Time'] || r['time'] || '');
+    const duration = Number(r['Duração'] || r['Duracao'] || r['Duration'] || 60);
     const court = r['Campo Nº'] || r['Campo'] || r['Court'] || r['court'] || '1';
     const club  = r['🟢 Clube (auto)'] || r['Clube (auto)'] || r['Clube'] || r['Club'] || r['club'] || '';
     const max   = parseInt(r['Nº Max'] || r['Nº Max Alunos'] || r['Max Students'] || r['max'] || '4') || 4;
     if (!day || !name) return;
     if (!sched[day]) sched[day] = [];
-    sched[day].push({ time, name, level, students: max, court, club });
+    sched[day].push({ id: name, time, duration, name, level, students: max, court, club });
   });
   Object.keys(sched).forEach(d => sched[d].sort((a,b) => a.time.localeCompare(b.time)));
   return sched;
@@ -1109,15 +3000,28 @@ function normaliseAttendance(rows) {
   Object.keys(byClass).forEach(cls => {
     const students = byClass[cls];
     // Get unique sorted dates as week labels
-    const allDates = [...new Set(Object.values(students).flat().map(x=>x.date))].sort();
+    const allDates = [...new Set(Object.values(students).flat().map(x=>x.date))].sort((a,b) => {
+      const toTime = value => {
+        const match = String(value).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        return match ? new Date(`${match[3]}-${match[2]}-${match[1]}T00:00:00`).getTime() : new Date(value).getTime() || 0;
+      };
+      return toTime(a) - toTime(b);
+    });
     const weekLabels = allDates.slice(-4); // last 4 sessions
+    const conflicts = [];
     result[cls] = Object.keys(students).map(name => ({
       name,
       records: weekLabels.map(d => {
-        const found = students[name].find(x => x.date === d);
-        return found ? found.status : 'P';
+        const matches = students[name].filter(x => x.date === d);
+        const statuses = [...new Set(matches.map(item => item.status))];
+        if (statuses.length > 1) {
+          conflicts.push(`${name} (${d})`);
+          return 'C';
+        }
+        return statuses[0] || 'P';
       })
     }));
+    result[cls]._conflicts = conflicts;
     // Store week labels for this class
     result[cls]._weeks = weekLabels.length ? weekLabels.map(d => {
       const parts = d.toString().split('-');
@@ -1127,12 +3031,27 @@ function normaliseAttendance(rows) {
   return result;
 }
 
+function normaliseAttendanceRows(rows) {
+  return rows.map(row => ({
+    date: excelDateToStr(row['Data'] || row['Date'] || ''),
+    class: row['Turma'] || row['Class'] || '',
+    student: row['Nome do Aluno'] || row['Student Name'] || row['Student'] || '',
+    level: row['Nível'] || row['Nivel'] || row['Level'] || '',
+    sheetStatus: String(row['Estado'] || row['Status'] || 'P').toUpperCase().trim(),
+    studentId: String(row['Aluno ID'] || row['Student ID'] || ''),
+    participantType: row['Tipo Participante'] || row['Tipo'] || row['Participant Type'] || 'Turma',
+    reason: row['Motivo'] || row['Reason'] || '',
+  })).filter(row => row.date && row.class && row.student);
+}
+
 function excelDateToStr(val) {
   if (!val) return '';
   if (typeof val === 'string') {
-    // ISO: 2025-04-06T23:00:00.000Z → 06/04/2025
-    const iso = val.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (iso) return iso[3]+'/'+iso[2]+'/'+iso[1];
+    // Apps Script serializes a sheet date at local midnight, sometimes on the previous UTC day.
+    if (/^\d{4}-\d{2}-\d{2}T/.test(val)) {
+      const date = new Date(val);
+      if (!Number.isNaN(date.getTime())) return String(date.getDate()).padStart(2,'0')+'/'+String(date.getMonth()+1).padStart(2,'0')+'/'+date.getFullYear();
+    }
     // Already DD/MM/YYYY
     if (val.match(/^\d{2}\/\d{2}\/\d{4}/)) return val;
     // YYYY-MM-DD
@@ -1153,6 +3072,17 @@ function excelDateToStr(val) {
   return String(val);
 }
 
+function sheetTimeToStr(val) {
+  if (!val) return '';
+  const text = String(val);
+  if (/^\d{2}:\d{2}/.test(text)) return text.slice(0,5);
+  if (/^\d{4}-\d{2}-\d{2}T/.test(text)) {
+    const date = new Date(text);
+    if (!Number.isNaN(date.getTime())) return String(date.getHours()).padStart(2,'0')+':'+String(date.getMinutes()).padStart(2,'0');
+  }
+  return text;
+}
+
 function normaliseSessions(rows) {
   return rows.filter(r => r['Data'] || r['Date'] || r['date']).map(r => ({
     date:  excelDateToStr(r['Data'] || r['Date'] || r['date'] || ''),
@@ -1168,6 +3098,52 @@ function normaliseSessions(rows) {
   }));
 }
 
+function normaliseRequests(rows) {
+  return rows.map(row => ({
+    id:String(row.ID || ''),
+    created:excelDateToStr(row['Data Pedido'] || ''),
+    name:row.Nome || '',
+    phone:row.Telefone || '',
+    email:row.Email || '',
+    type:row.Tipo || 'Interesse',
+    level:row['Nível'] || row.Nivel || 'Não definido',
+    className:row['Turma Interesse'] || '',
+    status:row.Estado || 'Pendente',
+    notes:row.Notas || '',
+  })).filter(item => item.id && item.name);
+}
+
+function normalisePacks(rows) {
+  return rows.map(row => ({
+    id:String(row.ID || ''),
+    created:excelDateToStr(row['Data Compra'] || ''),
+    buyer:row.Comprador || '',
+    phone:row.Telefone || '',
+    email:row.Email || '',
+    people:Number(row['Nº Pessoas'] || 1),
+    participants:row.Participantes || '',
+    sessions:Number(row['Nº Aulas'] || 1),
+    status:row.Estado || 'Ativo',
+    notes:row.Notas || '',
+  })).filter(item => item.id && item.buyer);
+}
+
+function normaliseCalendarEvents(rows) {
+  return rows.map(row => ({
+    id:String(row.ID || ''),
+    date:displayDateToIso(excelDateToStr(row.Data || '')),
+    type:row.Tipo || 'Alteração',
+    className:row.Turma || '',
+    time:sheetTimeToStr(row.Hora || ''),
+    duration:Number(row['Duração'] || 60),
+    court:row.Campo || '',
+    teacher:row['Dada por'] || 'Eu',
+    reason:row.Motivo || '',
+    notes:row.Notas || '',
+    packId:String(row['Pack ID'] || ''),
+  })).filter(item => item.id && item.date);
+}
+
 async function loadFromSheets() {
   if (!sheetsUrl) return;
   showLoadingBanner();
@@ -1180,63 +3156,67 @@ async function loadFromSheets() {
       if (r._erro) { console.warn('Tab ' + tab + ' erro:', r._erro); return null; }
       return r;
     };
-    const [studRows, classRows, attRows, sessRows] = await Promise.all([
+    const [studRows, classRows, attRows, sessRows, requestRows, packRows, calendarRows] = await Promise.all([
       tryFetch('Alunos'),
       tryFetch('Turmas'),
       tryFetch('Presenças'),
       tryFetch('Sessões'),
+      tryFetch('Pedidos'),
+      tryFetch('Packs'),
+      tryFetch('Calendário'),
     ]);
 
     let loaded = 0;
 
-    if (studRows && studRows.length) {
+    if (Array.isArray(studRows)) {
       const s = normaliseStudents(studRows);
-      if (s.length) { STUDENTS.length = 0; s.forEach(x => STUDENTS.push(x)); loaded++; }
+      STUDENTS.length = 0;
+      s.forEach(x => STUDENTS.push(x));
+      loaded++;
     }
 
-    if (classRows && classRows.length) {
+    if (Array.isArray(classRows)) {
       const sched = normaliseClasses(classRows);
-      if (Object.keys(sched).length) {
-        Object.keys(SCHEDULE).forEach(k => delete SCHEDULE[k]);
-        Object.assign(SCHEDULE, sched);
-        loaded++;
-        // Update attendance class dropdown
-        const allClasses = [...new Set(STUDENTS.map(s=>s.class).filter(Boolean))].sort();
-        const sel = document.getElementById('att-class');
-        sel.innerHTML = allClasses.map(c=>`<option value="${c}">${c}</option>`).join('');
-        const selSess = document.getElementById('filter-session-class');
-        selSess.innerHTML = '<option value="" id="opt-all-classes">Todas as turmas</option>' + allClasses.map(c=>`<option value="${c}">${c}</option>`).join('');
-      }
+      Object.keys(SCHEDULE).forEach(k => delete SCHEDULE[k]);
+      Object.assign(SCHEDULE, sched);
+      loaded++;
     }
 
-    if (attRows && attRows.length) {
+    if (Array.isArray(attRows)) {
       const att = normaliseAttendance(attRows);
-      if (Object.keys(att).length) {
-        Object.keys(ATT).forEach(k => delete ATT[k]);
-        Object.assign(ATT, att);
-        loaded++;
-      }
+      ATTENDANCE_ROWS = normaliseAttendanceRows(attRows);
+      Object.keys(ATT).forEach(k => delete ATT[k]);
+      Object.assign(ATT, att);
+      loaded++;
     }
 
-    if (sessRows && sessRows.length) {
+    if (Array.isArray(sessRows)) {
       const sess = normaliseSessions(sessRows);
-      if (sess.length) { SESSIONS.length = 0; sess.forEach(x => SESSIONS.push(x)); loaded++; }
+      SESSIONS.length = 0;
+      sess.forEach(x => SESSIONS.push(x));
+      loaded++;
     }
+    REQUESTS = Array.isArray(requestRows) ? normaliseRequests(requestRows) : [];
+    PACKS = Array.isArray(packRows) ? normalisePacks(packRows) : [];
+    CALENDAR_EVENTS = Array.isArray(calendarRows) ? normaliseCalendarEvents(calendarRows) : [];
 
-    setConnectedUI(`${L().connectedTo} ✓ — ${L().studentCountFn(STUDENTS.length)} carregados`);
+    hydrateRecords();
+    refreshClassSelectors();
+    const mode = sheetsWriteUrl ? (lang === 'pt' ? 'leitura e escrita' : 'read and write') : (lang === 'pt' ? 'leitura' : 'read only');
+    setConnectedUI(`${L().connectedTo} ✓ — ${L().studentCountFn(STUDENTS.filter(isActiveStudent).length)} · ${mode}`);
 
     // Update stats
     document.getElementById('d-students').textContent = STUDENTS.length;
     const totalClasses = Object.values(SCHEDULE).reduce((a,b)=>a+b.length,0);
     document.getElementById('d-classes').textContent = totalClasses;
     document.getElementById('d-sessions').textContent = SESSIONS.length;
-    // Calculate avg attendance from ATT data
-    let totalRec=0, totalP=0;
-    Object.values(ATT).forEach(cls => cls.forEach && cls.forEach(s => { if(Array.isArray(s.records)) { totalRec+=s.records.length; totalP+=s.records.filter(r=>r==='P').length; }}));
-    document.getElementById('d-att').textContent = totalRec ? Math.round(totalP/totalRec*100)+'%' : '—';
-
     // Re-render everything with live data + update all translations
     renderAll();
+    renderRequests();
+    renderPacks();
+    renderCalendar();
+    document.getElementById('att-date').value = document.getElementById('att-date').value || isoToday();
+    renderDailyAttendance();
 
     if (loaded === 0) {
       hideLoadingBanner();
@@ -1265,10 +3245,28 @@ function showError(msg) {
   document.body.appendChild(b);
 }
 
+function showSuccess(msg) {
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed;top:56px;left:0;right:0;background:var(--green-dark);color:#fff;text-align:center;padding:8px;font-size:13px;z-index:220;cursor:pointer;';
+  banner.textContent = '✓ ' + msg;
+  banner.onclick = () => banner.remove();
+  document.body.appendChild(banner);
+  setTimeout(() => banner.remove(), 3500);
+}
+
 function saveSheetsUrl() {
-  sheetsUrl = document.getElementById('sheets-url').value.trim();
-  localStorage.setItem('padel_sheets_url', sheetsUrl);
-  document.getElementById('connection-result').innerHTML = '<span style="color:var(--green-dark)">✓ URL guardado — recarrega a app para carregar os teus dados</span>';
+  const configuredUrl = document.getElementById('sheets-url').value.trim();
+  sheetsToken = document.getElementById('sheets-token').value.trim();
+  if (configuredUrl.includes('script.google.com')) {
+    sheetsWriteUrl = configuredUrl;
+    localStorage.setItem('padel_sheets_write_url', sheetsWriteUrl);
+  } else {
+    sheetsUrl = configuredUrl || DEFAULT_SHEET_URL;
+    localStorage.setItem('padel_sheets_url', sheetsUrl);
+  }
+  localStorage.setItem('padel_sheets_token', sheetsToken);
+  document.getElementById('connection-result').innerHTML = '<span style="color:var(--green-dark)">✓ URL guardado — a carregar os dados...</span>';
+  loadFromSheets();
 }
 
 async function testSheetsConnection() {
@@ -1278,33 +3276,47 @@ async function testSheetsConnection() {
     res.innerHTML = '<span style="color:#A32D2D">Introduz primeiro o URL do Apps Script</span>';
     return;
   }
-  if (!url.includes('script.google.com')) {
-    res.innerHTML = '<span style="color:#A32D2D">O URL não parece ser um Apps Script válido. Deve começar por https://script.google.com/...</span>';
+  if (!url.includes('script.google.com') && !publicSheetId(url)) {
+    res.innerHTML = '<span style="color:#A32D2D">Usa um URL de Google Sheets ou Apps Script válido.</span>';
     return;
   }
   res.innerHTML = '<span class="spinner"></span> A testar ligação ao Google Sheets...';
   try {
     const tempUrl = url;
-    const r = await fetch(tempUrl + '?sheet=Alunos');
-    const text = await r.text();
-    let json;
-    try { json = JSON.parse(text); } catch(e) {
-      res.innerHTML = '<span style="color:#A32D2D">✗ O servidor respondeu mas não com JSON válido.<br>Verifica se o Apps Script está implementado correctamente como Web App.<br>Resposta recebida: <code>' + text.slice(0,120) + '</code></span>';
-      return;
-    }
-    if (json && json.erro) {
-      res.innerHTML = '<span style="color:#A32D2D">✗ O Apps Script respondeu com erro: <strong>' + json.erro + '</strong><br>Confirma que a tab "Alunos" existe no teu Google Sheet.</span>';
-      return;
-    }
+    const previousUrl = sheetsUrl;
+    sheetsUrl = tempUrl;
+    sheetsToken = document.getElementById('sheets-token').value.trim();
+    const json = await fetchSheet('Alunos');
     if (!Array.isArray(json)) {
-      res.innerHTML = '<span style="color:#A32D2D">✗ Resposta inesperada: ' + JSON.stringify(json).slice(0,100) + '</span>';
+      sheetsUrl = previousUrl;
+      const reason = json?._erro || 'resposta inesperada';
+      const deploymentHint = reason.includes('JSON') || reason.includes('<!DOCTYPE')
+        ? '<br>Confirma que a implementação é do tipo <strong>Aplicação Web</strong>, executa como <strong>tu</strong> e permite acesso a <strong>Qualquer pessoa</strong>.'
+        : '';
+      res.innerHTML = '<span style="color:#A32D2D">✗ Não foi possível ler a tab "Alunos": ' + esc(reason) + deploymentHint + '</span>';
       return;
+    }
+    if (tempUrl.includes('script.google.com')) {
+      try {
+        await probeWriteEndpoint(tempUrl, sheetsToken);
+      } catch (writeError) {
+        sheetsUrl = previousUrl;
+        res.innerHTML = '<span style="color:#A32D2D">✗ Leitura disponível, mas escrita falhou: ' + esc(writeError.message) + '</span>';
+        return;
+      }
     }
     // Sucesso!
-    sheetsUrl = tempUrl;
-    localStorage.setItem('padel_sheets_url', tempUrl);
+    if (tempUrl.includes('script.google.com')) {
+      sheetsWriteUrl = tempUrl;
+      localStorage.setItem('padel_sheets_write_url', tempUrl);
+      sheetsUrl = previousUrl && publicSheetId(previousUrl) ? previousUrl : DEFAULT_SHEET_URL;
+    } else {
+      localStorage.setItem('padel_sheets_url', tempUrl);
+    }
+    localStorage.setItem('padel_sheets_token', sheetsToken);
     document.getElementById('sheets-url').value = tempUrl;
-    res.innerHTML = '<span style="color:var(--green-dark)">✓ Ligado com sucesso! ' + json.length + ' alunos encontrados. A carregar todos os dados...</span>';
+    const access = tempUrl.includes('script.google.com') ? 'leitura e escrita' : 'modo de leitura';
+    res.innerHTML = '<span style="color:var(--green-dark)">✓ Ligado com sucesso! ' + json.length + ' alunos encontrados · ' + access + '. A carregar...</span>';
     await loadFromSheets();
   } catch(e) {
     if (e.message.includes('Failed to fetch') || e.message.includes('NetworkError') || e.message.includes('CORS')) {
@@ -1325,48 +3337,35 @@ async function askAI(ctx) {
   if (!q) return;
   input.value = '';
   out.classList.remove('ai-placeholder');
-  out.innerHTML = '<span class="spinner"></span> A pensar...';
-
-  const level = ctx==='ex' ? (document.getElementById('ex-level')||{value:'Intermediate'}).value : '';
-  const cls   = ctx==='att' ? (document.getElementById('att-class')||{value:''}).value : '';
-
-  // Build a rich context string from real loaded data
-  const studentSummary = STUDENTS.slice(0,20).map(s=>`${s.name} (${s.level}, ${s.class}, ${s.att}% att, notes: ${s.notes})`).join('; ');
-  const system = `És um assistente especialista de treinador de padel. O treinador tem ${STUDENTS.length} alunos em ${Object.values(SCHEDULE).reduce((a,b)=>a+b.length,0)} turmas, em 5 níveis: Iniciante, Intermédio, Avançado, Competição, Kids. Dados dos alunos: ${studentSummary}. Responde sempre em português. Dá conselhos práticos e específicos. Máximo 5 frases ou uma lista curta. Sem introduções desnecessárias.`;
-
-  const userMsg = ctx==='ex' ? `Level: ${level}. Request: ${q}`
-    : ctx==='att' ? `Class: ${cls}. Question: ${q}`
-    : ctx==='sess' ? `Planeamento de sessão: ${q}. Formato: Tema → Aquecimento (tempo) → Drills com tempos → Retorno à calma.`
-    : q;
-
-  try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:1000, system, messages:[{role:'user',content:userMsg}] })
-    });
-    const data = await r.json();
-    const text = data.content?.map(b=>b.text||'').join('') || 'Sem resposta.';
-    out.innerHTML = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
-  } catch(e) {
-    out.innerHTML = '<span style="color:#A32D2D">Erro de ligação. Tenta novamente.</span>';
-  }
+  out.textContent = lang === 'pt'
+    ? 'O assistente precisa de um endpoint seguro no servidor antes de ser ativado. O pedido não foi enviado e os dados dos alunos ficaram neste dispositivo.'
+    : 'The assistant needs a secure server endpoint before it can be enabled. Nothing was sent and client data stayed on this device.';
 }
 
 // ─── INIT ─────────────────────────────────────
 (async () => {
+  loadLocalData();
+  hydrateRecords();
+  Object.keys(SCHEDULE).forEach(day => (SCHEDULE[day] || []).forEach(item => ensureAttendanceRoster(item.name)));
   // Set language button correctly: if lang=pt, show 'EN' (to switch to EN)
   document.getElementById('lang-btn').textContent = lang==='en' ? 'PT' : 'EN';
+  document.getElementById('att-date').value = isoToday();
+  document.getElementById('calendar-date').value = isoToday();
+  refreshRequestClassOptions();
   // Render everything in correct language immediately
   renderAll();
   // Load from Sheets if URL saved
   if (sheetsUrl) {
-    document.getElementById('sheets-url').value = sheetsUrl;
+    document.getElementById('sheets-url').value = sheetsWriteUrl || sheetsUrl;
+    document.getElementById('sheets-token').value = sheetsToken;
     setConnectedUI(L().loadingData);
     await loadFromSheets();
     // After loading, re-apply all translations (loadFromSheets only re-renders panels)
     renderAll();
   }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(modal => modal.classList.remove('open'));
+  });
 })()
 </script>
 </body>
