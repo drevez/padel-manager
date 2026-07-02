@@ -65,6 +65,26 @@ Também existe `index.html`, por isso `http://127.0.0.1:8000/` redireciona para 
 
 O projeto é uma app estática. O ficheiro `vercel.json` encaminha o domínio raiz `/` para `padel_coach_app.html`, evitando erro 404 quando se abre o URL principal do deploy.
 
+## Login
+
+A app tem uma barreira de login antes de carregar dados do Google Sheets.
+
+Password inicial:
+
+```text
+padelcoach2026!
+```
+
+Para mudar a password:
+
+```bash
+node -e "crypto=require('crypto'); console.log(crypto.createHash('sha256').update('A_TUA_NOVA_PASSWORD').digest('hex'))"
+```
+
+Depois substitui o valor `passwordHash` em `padel_coach_app.html`.
+
+Nota importante: esta barreira impede o uso normal da app e evita carregar dados antes do login, mas continua a ser uma proteção do lado do browser. Para bloquear mesmo o acesso ao ficheiro HTML no Vercel, ativa também a proteção de acesso/password protection no projeto Vercel.
+
 ## Google Sheets
 
 A app lê e escreve através de um Google Apps Script publicado como Web App. O URL e o token são guardados apenas no `localStorage` do browser.

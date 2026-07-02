@@ -39,6 +39,20 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; background: var(--gra
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-300); }
 .dot.connected { background: var(--green-mid); }
 
+/* LOGIN GATE */
+body.locked { overflow: hidden; }
+.app-shell.locked { filter: blur(3px); pointer-events: none; user-select: none; }
+.login-gate { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, rgba(15,110,86,.96), rgba(44,44,42,.94)); }
+.login-gate.open { display: flex; }
+.login-card { width: min(420px, 100%); background: var(--white); border-radius: 18px; padding: 28px; box-shadow: 0 24px 70px rgba(0,0,0,.25); }
+.login-brand { font-size: 24px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 6px; }
+.login-brand span { color: var(--green-mid); }
+.login-card p { font-size: 13px; color: var(--gray-600); line-height: 1.45; margin-bottom: 18px; }
+.login-card label { display: block; font-size: 12px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+.login-card input { width: 100%; padding: 12px 13px; border: 1px solid var(--gray-300); border-radius: var(--radius-sm); font-size: 15px; margin-bottom: 12px; }
+.login-error { min-height: 18px; font-size: 12px; color: #A32D2D; margin-bottom: 10px; }
+.login-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-200); font-size: 11px !important; }
+
 /* TABS */
 .tabs { background: var(--white); border-bottom: 1px solid var(--gray-300); padding: 0 24px; display: flex; gap: 2px; overflow-x: auto; }
 .tab { padding: 14px 18px; font-size: 13px; font-weight: 500; color: var(--gray-600); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all .15s; }
@@ -590,10 +604,25 @@ body {
 </head>
 <body>
 
+<div class="login-gate" id="login-gate">
+  <form class="login-card" onsubmit="loginApp(event)">
+    <div class="login-brand">padel<span>coach</span></div>
+    <p>Área privada. Inicia sessão para carregar dados, presenças, alunos, packs e calendário.</p>
+    <label for="login-password">Palavra-passe</label>
+    <input id="login-password" type="password" autocomplete="current-password" placeholder="Introduz a palavra-passe" required>
+    <div class="login-error" id="login-error"></div>
+    <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Entrar</button>
+    <p class="login-note">Dica: altera a palavra-passe no código antes de usares em produção.</p>
+  </form>
+</div>
+
+<div class="app-shell" id="app-shell">
+
 <div class="topbar">
   <div class="logo">padel<span>coach</span></div>
   <div style="display:flex;align-items:center;gap:10px">
     <button onclick="toggleLang()" id="lang-btn" class="btn" style="padding:5px 12px;font-size:12px;font-weight:700;min-width:40px">EN</button>
+    <button onclick="logoutApp()" id="logout-btn" class="btn" style="padding:5px 12px;font-size:12px;font-weight:700">Sair</button>
     <div class="sheets-status">
       <div class="dot" id="sheets-dot"></div>
       <span id="sheets-label">Não ligado ao Sheets</span>
@@ -974,6 +1003,7 @@ body {
 </div>
 
 </div><!-- /content -->
+</div><!-- /app-shell -->
 
 <div class="modal-backdrop" id="student-modal" onclick="if(event.target===this)closeModal('student-modal')">
   <form class="modal" onsubmit="saveStudent(event)">
@@ -1196,6 +1226,54 @@ const LANGS = {
 };
 let lang = localStorage.getItem('padel_lang') || 'pt';
 const L = () => LANGS[lang];
+const AUTH_CONFIG = {
+  enabled: true,
+  sessionKey: 'padel_auth_ok',
+  // Password inicial: padelcoach2026!
+  // Para mudar: gera um SHA-256 da nova palavra-passe e substitui este valor.
+  passwordHash: '6f57275274311155d0b3667ff9dfa861c1735c2fd44b093c484c61a2cebac6e5'
+};
+
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function isAuthenticated() {
+  return !AUTH_CONFIG.enabled || sessionStorage.getItem(AUTH_CONFIG.sessionKey) === '1';
+}
+
+function setAuthUI() {
+  const locked = !isAuthenticated();
+  document.body.classList.toggle('locked', locked);
+  document.getElementById('app-shell')?.classList.toggle('locked', locked);
+  document.getElementById('login-gate')?.classList.toggle('open', locked);
+  if (locked) setTimeout(() => document.getElementById('login-password')?.focus(), 50);
+}
+
+async function loginApp(event) {
+  event.preventDefault();
+  const input = document.getElementById('login-password');
+  const error = document.getElementById('login-error');
+  error.textContent = '';
+  const hash = await sha256Hex(input.value);
+  if (hash !== AUTH_CONFIG.passwordHash) {
+    error.textContent = lang === 'pt' ? 'Palavra-passe incorreta.' : 'Wrong password.';
+    input.value = '';
+    input.focus();
+    return;
+  }
+  sessionStorage.setItem(AUTH_CONFIG.sessionKey, '1');
+  input.value = '';
+  setAuthUI();
+  await bootAppAfterLogin();
+}
+
+function logoutApp() {
+  sessionStorage.removeItem(AUTH_CONFIG.sessionKey);
+  setAuthUI();
+}
 
 function toggleLang() {
   lang = lang==='en'?'pt':'en';
@@ -3343,7 +3421,10 @@ async function askAI(ctx) {
 }
 
 // ─── INIT ─────────────────────────────────────
-(async () => {
+let appBooted = false;
+async function bootAppAfterLogin() {
+  if (appBooted) return;
+  appBooted = true;
   loadLocalData();
   hydrateRecords();
   Object.keys(SCHEDULE).forEach(day => (SCHEDULE[day] || []).forEach(item => ensureAttendanceRoster(item.name)));
@@ -3366,6 +3447,12 @@ async function askAI(ctx) {
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(modal => modal.classList.remove('open'));
   });
+}
+
+(async () => {
+  document.getElementById('lang-btn').textContent = lang==='en' ? 'PT' : 'EN';
+  setAuthUI();
+  if (isAuthenticated()) await bootAppAfterLogin();
 })()
 </script>
 </body>
